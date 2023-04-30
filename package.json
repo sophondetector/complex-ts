@@ -1,0 +1,14 @@
+{
+  "name": "complex-ts",
+  "version": "0.0.1",
+  "description": "a complex number graphing app",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "test"
+  },
+  "author": "sophondetector",
+  "license": "ISC",
+  "dependencies": {
+    "tsc": "^2.0.4"
+  }
+}

@@ -1,0 +1,21 @@
+* {
+    font-family: serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100ch;
+}
+
+li {
+    display: inline;
+    margin: 1rem;
+}
