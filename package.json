@@ -1,4 +1,5 @@
 {
+  "type": "module",
   "name": "complex-ts",
   "version": "0.0.1",
   "description": "a complex number graphing app",
