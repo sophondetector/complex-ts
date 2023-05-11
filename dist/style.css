@@ -19,3 +19,10 @@ li {
     display: inline;
     margin: 1rem;
 }
+
+canvas {
+    border: .5rem;
+    border-color: black;
+    border-style: solid;
+    background-color: white;
+}
