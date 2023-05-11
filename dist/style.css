@@ -1,5 +1,7 @@
 * {
     font-family: serif;
+    margin: 1rem;
+    background-color: lightgrey;
 }
 
 body {
@@ -24,5 +26,5 @@ canvas {
     border: .5rem;
     border-color: black;
     border-style: solid;
-    background-color: white;
+    background-color: grey;
 }
