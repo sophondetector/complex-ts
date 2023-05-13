@@ -1,18 +1,11 @@
-import { Q, QQ } from "./utils.js";
-import { StateDef } from "./types.js";
+import { Q } from "./utils.js";
 import { drawDiagonal } from "./drawing.js";
 
 const NUM_CELLS = 200;
 const SIDE_PIXELS = 800;
 const SIDE_CELLS = Math.floor(SIDE_PIXELS / NUM_CELLS);
-
 const BACKGROUND = "grey";
-const BLACK = "black";
-
-export const golStateMap: StateDef[] = [
-    { color: BACKGROUND, name: "DEAD" },
-    { color: BLACK, name: "ALIVE" },
-];
+const FILL = "black";
 
 const app = Q("#app") as HTMLCanvasElement;
 app.width = app.height = SIDE_PIXELS;
@@ -25,7 +18,7 @@ Q("#draw-button").addEventListener("click", () => {
 Q("#reset-button").addEventListener("click", () => {
     ctx.fillStyle = BACKGROUND;
     ctx.fillRect(0, 0, SIDE_PIXELS, SIDE_PIXELS);
-    ctx.fillStyle = BLACK;
+    ctx.fillStyle = FILL;
 });
 
 app.addEventListener("mousemove", (e) => {

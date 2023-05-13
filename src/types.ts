@@ -3,6 +3,13 @@ export interface StateDef {
     name: string;
 }
 
+export type StateMap = StateDef[];
+
+// export const golStateMap: StateMap = [
+//     { color: BACKGROUND, name: "DEAD" },
+//     { color: FILL, name: "ALIVE" },
+// ];
+
 export class Cell {
     x: number;
     y: number;
