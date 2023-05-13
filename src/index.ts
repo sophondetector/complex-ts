@@ -1,35 +1,48 @@
-import {Q, QQ} from "./utils.js"
+import {Q, QQ, TestFuncs} from "./utils.js"
 
 console.log('hello')
 
 const NUM_CELLS = 200
-const SIDE = 800
-const CELL_SIDE = Math.floor(SIDE / NUM_CELLS)
+const SIDE_PIXELS = 800
+const SIDE_CELLS = Math.floor(SIDE_PIXELS / NUM_CELLS)
 
-const app = Q('#app') as HTMLCanvasElement
-app.width = app.height = SIDE
+class Cell {
+    x: number
+    y: number
+    state: number
 
-const ctx = app.getContext("2d") as CanvasRenderingContext2D
-
-function makeDiagonal(): void {
-    for (var i=0; i < NUM_CELLS; i++) {
-        let xy = i * CELL_SIDE
-        ctx.fillRect(xy, xy, CELL_SIDE, CELL_SIDE)
+    constructor(x: number, y: number, state: number = 0) {
+        this.x  = x
+        this.y  = y
+        this.state  = state
     }
 }
 
+class Board {
+    dims: { x: number, y: number }
+    array: Cell[]
+
+    getCell(x: number, y: number): Cell {
+        const idx = (x * this.dims.x) + (this.dims.y % y)
+        return this.array[idx]
+    }
+    
+    constructor(dims: {x: number, y: number}, iterator: Generator<Cell>) {
+        this.dims = dims
+        this.array = Array.from(iterator)
+    }
+}
+
+const app = Q('#app') as HTMLCanvasElement
+app.width = app.height = SIDE_PIXELS
+const ctx = app.getContext("2d") as CanvasRenderingContext2D
+
 Q('#button').addEventListener('click', () => {
-    makeDiagonal()
-    console.log('done!')
+    TestFuncs.createDiagonal(ctx, NUM_CELLS, SIDE_CELLS)
 })
 
 app.addEventListener('click', (e) => {
-    const coords = {
-        x: e.offsetX,
-        y: e.offsetY,
-    }
-    console.log(coords)
-    ctx.fillRect(coords.x, coords.y, CELL_SIDE, CELL_SIDE)
+    ctx.fillRect(e.offsetX, e.offsetY, SIDE_CELLS, SIDE_CELLS)
 })
 
 console.log('script loaded')
