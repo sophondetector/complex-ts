@@ -14,8 +14,8 @@ export function QQ(s: string): NodeListOf<Element> {
     return res
 }
 
-export const TestFuncs = {
-    createDiagonal(ctx: CanvasRenderingContext2D, numCells: number, sideCells: number): void {
+export const DrawFuncs = {
+    drawDiagonal(ctx: CanvasRenderingContext2D, numCells: number, sideCells: number): void {
         for (var i=0; i < numCells; i++) {
             let xy = i * sideCells
             ctx.fillRect(xy, xy, sideCells, sideCells)
