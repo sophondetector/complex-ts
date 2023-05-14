@@ -1,4 +1,4 @@
-const TWOPI = 2 * Math.PI;
+export const TWOPI = 2 * Math.PI;
 
 export type ComplexNumber = {
     x: number;
@@ -57,11 +57,12 @@ export function drawCircle(
     opts: {
         sideCells: number;
         fill: string;
+        num: number;
     }
 ): void {
     console.log(...arguments);
     ctx.fillStyle = opts.fill;
-    for (const xiy of plotCircle(r)) {
+    for (const xiy of plotCircle(r, opts.num)) {
         const loc = complexAdd(xiy, c);
         ctx.fillRect(loc.x, loc.iy, opts.sideCells, opts.sideCells);
     }
