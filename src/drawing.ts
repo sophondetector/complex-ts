@@ -1,9 +1,9 @@
 const TWOPI = 2 * Math.PI;
 
-export interface ComplexNumber {
+export type ComplexNumber = {
     x: number;
     iy: number;
-}
+};
 
 export function drawDiagonal(
     ctx: CanvasRenderingContext2D,
@@ -31,7 +31,7 @@ export function aToC(th: number): ComplexNumber {
 // TODO: somehow make DELTA proportional to SIDE_NUM
 export const plotCircle = function* (
     r: number = 1,
-    num: number = 200
+    num: number = 100
 ): Generator<ComplexNumber> {
     const delta = TWOPI / num;
     for (let i = 0; i < TWOPI; i += delta) {
