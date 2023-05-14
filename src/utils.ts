@@ -13,3 +13,14 @@ export function QQ(s: string): NodeListOf<Element> {
     }
     return res;
 }
+
+export function resetCanvas(
+    ctx: CanvasRenderingContext2D,
+    background: string,
+    canvas_size: number
+): void {
+    const tmp = ctx.fillStyle;
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, canvas_size, canvas_size);
+    ctx.fillStyle = tmp;
+}

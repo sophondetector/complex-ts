@@ -1,9 +1,9 @@
-import { Q } from "./utils.js";
+import { Q, resetCanvas } from "./utils.js";
 import { drawCircle, drawDiagonal, TWOPI } from "./drawing.js";
 
+const CANVAS_SIZE = 800;
 const CELL_SIZE = 10;
-const SIDE_PIXELS = 800;
-const NUM_CELLS = Math.floor(SIDE_PIXELS / CELL_SIZE);
+const NUM_CELLS = Math.floor(CANVAS_SIZE / CELL_SIZE);
 const BACKGROUND = "grey";
 const FILL = "black";
 const ROOT2 = Math.sqrt(2);
@@ -11,11 +11,11 @@ const ROOT2 = Math.sqrt(2);
 var RADIUS = 100;
 
 const app = Q("#app") as HTMLCanvasElement;
-app.width = app.height = SIDE_PIXELS;
+app.width = app.height = CANVAS_SIZE;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 
-const getNum = (r: number) => {
-    return (TWOPI * r) / (ROOT2 * CELL_SIZE);
+const getNum = (r: number, spread: number = 0.8) => {
+    return (TWOPI * r) / (ROOT2 * spread * CELL_SIZE);
 };
 
 app.addEventListener("click", (e) => {
@@ -40,9 +40,7 @@ Q("#draw-button").addEventListener("click", () => {
 });
 
 Q("#reset-button").addEventListener("click", () => {
-    ctx.fillStyle = BACKGROUND;
-    ctx.fillRect(0, 0, SIDE_PIXELS, SIDE_PIXELS);
-    ctx.fillStyle = FILL;
+    resetCanvas(ctx, BACKGROUND, CANVAS_SIZE);
 });
 
 console.log("index loaded");
