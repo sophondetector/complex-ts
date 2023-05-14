@@ -1,5 +1,5 @@
 import { Q } from "./utils.js";
-import { drawDiagonal } from "./drawing.js";
+import { drawDiagonal, drawCircle } from "./drawing.js";
 
 const NUM_CELLS = 200;
 const SIDE_PIXELS = 800;
@@ -12,7 +12,11 @@ app.width = app.height = SIDE_PIXELS;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 
 Q("#draw-button").addEventListener("click", () => {
-    drawDiagonal(ctx, NUM_CELLS, SIDE_CELLS);
+    // drawDiagonal(ctx, NUM_CELLS, SIDE_CELLS);
+    drawCircle(ctx, { x: 200, iy: 300 }, 50, {
+        sideCells: SIDE_CELLS,
+        fill: FILL,
+    });
 });
 
 Q("#reset-button").addEventListener("click", () => {
