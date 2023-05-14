@@ -37,3 +37,7 @@ canvas {
     display: flex;
     flex-direction: column;
 }
+
+#control-panel {
+    font-size: larger;
+}

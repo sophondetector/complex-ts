@@ -16,10 +16,10 @@
 
     <div class="row-flex">
         <div id="control-panel" class="col-flex">
-            <h2>Radius: <span id="show-radius">100</span></h2>
-            <input type="number" id="radius-input" value="100">
-            <button type="submit" id="radius-button">Set Radius</button>
-            <button id="draw-button">Draw Something</button>
+            <h3>Radius: <span id="show-radius">100</span></h3>
+            <div>
+                <span>Input Radius: </span><input id="radius-input" type="text" inputmode="numeric" pattern="\d*" />
+            </div>
             <button id="reset-button">Reset</button>
         </div>
         <canvas id="app"></canvas>
