@@ -28,3 +28,12 @@ canvas {
     border-style: solid;
     background-color: grey;
 }
+
+.row-flex {
+    display: flex;
+}
+
+.col-flex {
+    display: flex;
+    flex-direction: column;
+}

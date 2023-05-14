@@ -6,7 +6,6 @@ const CELL_SIZE = 10;
 const NUM_CELLS = Math.floor(CANVAS_SIZE / CELL_SIZE);
 const BACKGROUND = "grey";
 const FILL = "black";
-const ROOT2 = Math.sqrt(2);
 
 var RADIUS = 100;
 
@@ -14,20 +13,12 @@ const app = Q("#app") as HTMLCanvasElement;
 app.width = app.height = CANVAS_SIZE;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 
-const getNum = (r: number, spread: number = 0.8) => {
-    return (TWOPI * r) / (ROOT2 * spread * CELL_SIZE);
-};
-
 app.addEventListener("click", (e) => {
-    drawCircle(ctx, { x: e.offsetX, iy: e.offsetY }, RADIUS, {
-        sideCells: CELL_SIZE,
-        fill: FILL,
-        num: getNum(RADIUS),
-    });
+    drawCircle(ctx, { x: e.offsetX, iy: e.offsetY }, RADIUS, CELL_SIZE, FILL);
 });
 
 Q("#radius-button").addEventListener("click", () => {
-    RADIUS = parseFloat((Q("#radius-input") as HTMLInputElement).value);
+    RADIUS = parseFloat(Q("#radius-input").value);
     Q("#show-radius").textContent = String(RADIUS);
 });
 

@@ -11,14 +11,19 @@
 </head>
 
 <body>
-    <h1>complexIt</h1>
-    <canvas id="app"></canvas>
-    <button id="draw-button">Draw Something</button>
-    <button id="reset-button">Reset</button>
 
-    <h2 id="show-radius">100</h2>
-    <input type="number" id="radius-input" value="100">
-    <button type="submit" id="radius-button">Set Radius</button>
+    <h1>complexIt</h1>
+
+    <div class="row-flex">
+        <div id="control-panel" class="col-flex">
+            <h2>Radius: <span id="show-radius">100</span></h2>
+            <input type="number" id="radius-input" value="100">
+            <button type="submit" id="radius-button">Set Radius</button>
+            <button id="draw-button">Draw Something</button>
+            <button id="reset-button">Reset</button>
+        </div>
+        <canvas id="app"></canvas>
+    </div>
 </body>
 
 </html>

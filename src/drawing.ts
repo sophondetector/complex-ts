@@ -1,4 +1,5 @@
 export const TWOPI = 2 * Math.PI;
+export const ROOT2 = Math.sqrt(2);
 
 export type ComplexNumber = {
     x: number;
@@ -8,11 +9,11 @@ export type ComplexNumber = {
 export function drawDiagonal(
     ctx: CanvasRenderingContext2D,
     numCells: number,
-    sideCells: number
+    cellSize: number
 ): void {
     for (var i = 0; i < numCells; i++) {
-        let xy = i * sideCells;
-        ctx.fillRect(xy, xy, sideCells, sideCells);
+        let xy = i * cellSize;
+        ctx.fillRect(xy, xy, cellSize, cellSize);
     }
 }
 
@@ -50,21 +51,23 @@ export function complexAdd(a: ComplexNumber, b: ComplexNumber): ComplexNumber {
     };
 }
 
+function _getNum(r: number, cellSize: number, spread: number = 0.8): number {
+    return (TWOPI * r) / (ROOT2 * spread * cellSize);
+}
+
 export function drawCircle(
     ctx: CanvasRenderingContext2D,
     c: ComplexNumber,
     r: number,
-    opts: {
-        sideCells: number;
-        fill: string;
-        num: number;
-    }
+    cellSize: number,
+    fill: string,
+    spread: number = 1
 ): void {
     console.log(...arguments);
-    ctx.fillStyle = opts.fill;
-    for (const xiy of plotCircle(r, opts.num)) {
+    ctx.fillStyle = fill;
+    for (const xiy of plotCircle(r, _getNum(r, cellSize, spread))) {
         const loc = complexAdd(xiy, c);
-        ctx.fillRect(loc.x, loc.iy, opts.sideCells, opts.sideCells);
+        ctx.fillRect(loc.x, loc.iy, cellSize, cellSize);
     }
     console.log("circle done");
 }
