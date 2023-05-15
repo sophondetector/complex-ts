@@ -1,9 +1,9 @@
 import { Q, resetCanvas } from "./utils.js";
-import { drawCircle, drawDiagonal, TWOPI } from "./drawing.js";
+import { ComplexNumber, drawCircle } from "./drawing.js";
 
 const CANVAS_SIZE = 800;
 const CELL_SIZE = 10;
-const NUM_CELLS = Math.floor(CANVAS_SIZE / CELL_SIZE);
+// const NUM_CELLS = Math.floor(CANVAS_SIZE / CELL_SIZE);
 const BACKGROUND = "grey";
 const FILL = "black";
 
@@ -14,7 +14,8 @@ app.width = app.height = CANVAS_SIZE;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 
 app.addEventListener("click", (e) => {
-    drawCircle(ctx, { x: e.offsetX, iy: e.offsetY }, RADIUS, CELL_SIZE, FILL);
+    let z = new ComplexNumber(e.offsetX, e.offsetY);
+    drawCircle(ctx, z, RADIUS, CELL_SIZE, FILL);
 });
 
 Q("#radius-input").addEventListener("keydown", (e) => {

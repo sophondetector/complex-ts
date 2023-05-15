@@ -1,10 +1,25 @@
 export const TWOPI = 2 * Math.PI;
 export const ROOT2 = Math.sqrt(2);
 
-export type ComplexNumber = {
+interface ComplexInterface {
     x: number;
     iy: number;
-};
+    asStr(): string;
+}
+
+export class ComplexNumber implements ComplexInterface {
+    x: number;
+    iy: number;
+
+    constructor(x: number, iy: number) {
+        this.x = x;
+        this.iy = iy;
+    }
+
+    asStr() {
+        return `<${this.x} + i${this.iy}>`;
+    }
+}
 
 export function drawDiagonal(
     ctx: CanvasRenderingContext2D,
@@ -21,22 +36,21 @@ function _closeToZero(x: number, thresh: number = Math.pow(10, -15)): number {
     return Math.abs(x) < thresh ? 0 : x;
 }
 
-export function aToC(th: number): ComplexNumber {
-    return {
-        x: _closeToZero(Math.cos(th)),
-        iy: _closeToZero(Math.sin(th)),
-    };
+export function angToCpx(th: number): ComplexNumber {
+    return new ComplexNumber(
+        _closeToZero(Math.cos(th)),
+        _closeToZero(Math.sin(th))
+    );
 }
 
 // TODO: precompute and cache different sizes and compose later with a multifunction
-// TODO: somehow make DELTA proportional to SIDE_NUM
 export const plotCircle = function* (
     r: number = 1,
     num: number = 100
 ): Generator<ComplexNumber> {
     const delta = TWOPI / num;
     for (let i = 0; i < TWOPI; i += delta) {
-        const ans = aToC(i);
+        const ans = angToCpx(i);
         ans.x *= r;
         ans.iy *= r;
         yield ans;
@@ -45,13 +59,21 @@ export const plotCircle = function* (
 };
 
 export function complexAdd(a: ComplexNumber, b: ComplexNumber): ComplexNumber {
-    return {
-        x: a.x + b.x,
-        iy: a.iy + b.iy,
-    };
+    return new ComplexNumber(a.x + b.x, a.iy + b.iy);
 }
 
-function _getNum(r: number, cellSize: number, spread: number = 0.8): number {
+export function complexMulti(
+    a: ComplexNumber,
+    b: ComplexNumber
+): ComplexNumber {
+    return new ComplexNumber(a.x * b.x + a.iy * b.iy, a.x * b.iy + a.iy * b.x);
+}
+
+function _getCircleDrawNum(
+    r: number,
+    cellSize: number,
+    spread: number = 0.8
+): number {
     return (TWOPI * r) / (ROOT2 * spread * cellSize);
 }
 
@@ -65,7 +87,7 @@ export function drawCircle(
 ): void {
     console.log(...arguments);
     ctx.fillStyle = fill;
-    for (const xiy of plotCircle(r, _getNum(r, cellSize, spread))) {
+    for (const xiy of plotCircle(r, _getCircleDrawNum(r, cellSize, spread))) {
         const loc = complexAdd(xiy, c);
         ctx.fillRect(loc.x, loc.iy, cellSize, cellSize);
     }
