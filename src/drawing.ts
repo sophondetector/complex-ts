@@ -1,6 +1,7 @@
 export const TWOPI = 2 * Math.PI;
 export const ROOT2 = Math.sqrt(2);
 
+// TODO: make |z|cis(theta) the primary rep
 interface ComplexInterface {
     x: number;
     iy: number;
