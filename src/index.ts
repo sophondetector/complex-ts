@@ -6,6 +6,7 @@ const CANVAS_SIZE = 800;
 const CELL_SIZE = 10;
 const BACKGROUND = "grey";
 const FILL = "black";
+const GRID_PRIMARY = "white";
 
 var RADIUS = 100;
 
@@ -14,6 +15,8 @@ app.width = app.height = CANVAS_SIZE;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 const board = new CanvasBoard(CANVAS_SIZE, CELL_SIZE, ctx, BACKGROUND, FILL);
 console.log(board.cellArray.length);
+
+board.drawGrid(GRID_PRIMARY);
 
 Q("#reset-button").addEventListener("click", () => {
     board.reset();

@@ -1,5 +1,3 @@
-import { drawCircle } from "./drawing.js";
-
 // contains basic board types
 
 class Color {
@@ -31,7 +29,7 @@ export class Dims {
 
     constructor(x: number, y?: number) {
         this.x = x;
-        this.y = typeof y === "number" ? y : x;
+        this.y = y ?? x;
     }
 }
 
@@ -51,6 +49,9 @@ export class Cell {
     dims: Dims; // size in pixels
     color: Color; // current color
 
+    // TODO cells should have state not color
+    // "color" is something that should be handled by the Board while
+    // interpretting the state
     constructor(pCoords: Coords, cCoords: Coords, dims: Dims, color: Color) {
         this.pCoords = pCoords;
         this.cCoords = cCoords;
@@ -66,7 +67,7 @@ export class Cell {
 export class Board {
     dims: Dims; // dims in cells
     _cellDims: Dims; // dims OF cells
-    _dimPixels: Dims; // dims in pixels
+    _dimPixels: Dims; // dims in pixels // TODO this should be abstracted away from main board implementation
     cellArray: Cell[];
 
     constructor(boardLen: number, cellLen: number) {
@@ -127,9 +128,9 @@ export class CanvasBoard extends Board {
         this.ctx.fillStyle = tmp;
     }
 
-    stroke(brush: Brush): void {
-        brush.forEach((cb) => {
-            this.fillCell(this.cellByCoords(cb.cellCoords), cb.color);
+    stroke(cb: CellBrush): void {
+        cb.forEach((cba: CellBrushAtom) => {
+            this.fillCell(this.cellByCoords(cba.cellCoords), cba.color);
         });
     }
 
@@ -143,6 +144,24 @@ export class CanvasBoard extends Board {
             cell.dims.y
         );
     }
+
+    drawGrid(color: Color | string = "red"): void {
+        for (let i = 1; i < this._cellDims.x; i++) {
+            this.ctx.beginPath();
+            this.ctx.moveTo(i * this.dims.x, 0);
+            this.ctx.strokeStyle = color;
+            this.ctx.lineTo(i * this.dims.x, this._dimPixels.y);
+            this.ctx.stroke();
+        }
+
+        for (let j = 1; j < this._cellDims.y; j++) {
+            this.ctx.beginPath();
+            this.ctx.strokeStyle = color;
+            this.ctx.moveTo(0, j * this.dims.y); // TODO: make cell dim name property more clear!!
+            this.ctx.lineTo(this._dimPixels.x, j * this.dims.y);
+            this.ctx.stroke();
+        }
+    }
 }
 
 export interface fillCell {
@@ -152,9 +171,11 @@ export interface fillCell {
     h: number;
 }
 
-type CellBrush = {
+type CellBrushAtom = {
     cellCoords: Coords;
     color: Color;
 };
 
-type Brush = CellBrush[];
+type CellBrush = CellBrushAtom[];
+
+type CellStateMap = string[];
