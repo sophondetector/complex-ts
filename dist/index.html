@@ -16,11 +16,10 @@
 
     <div class="row-flex">
         <div id="control-panel" class="col-flex">
-            <h3>Radius: <span id="show-radius">100</span></h3>
-            <div>
-                <span>Input Radius: </span><input id="radius-input" type="text" inputmode="numeric" pattern="\d*" />
-            </div>
+            <h3>Radius: <span id="show-radius"></span></h3>
+            <input type="range" min="1" max="500" value="100" class="slider" id="radius-input">
             <button id="reset-button">Reset</button>
+            <button id="grid-button">Toggle Grid</button>
         </div>
         <canvas id="app"></canvas>
     </div>
