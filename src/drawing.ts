@@ -92,5 +92,4 @@ export function drawCircle(
         const loc = complexAdd(xiy, c);
         ctx.fillRect(loc.x, loc.iy, cellSize, cellSize);
     }
-    console.log("circle done");
 }
