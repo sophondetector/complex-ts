@@ -23,8 +23,6 @@ const board = new Board(
     GRID_PRIMARY
 );
 
-SHOW_GRID && board.showGrid();
-
 Q("#show-radius").textContent = String(RADIUS);
 
 Q("#reset-button").addEventListener("click", () => {
@@ -43,10 +41,10 @@ Q("#radius-input").oninput = function () {
 };
 
 app.addEventListener("click", (e) => {
-    // let z = new ComplexNumber(e.offsetX, e.offsetY);
-    // drawCircle(board.ctx, z, RADIUS, CANVAS_RES / CELL_NUM, FILL);
     const xy = { x: e.offsetX, y: e.offsetY };
     board.fillAtPixels(xy);
 });
 
-console.log("index loaded");
+window.addEventListener("load", () => {
+    SHOW_GRID && board.showGrid();
+});
