@@ -56,8 +56,8 @@ export class Board {
      * @param res the side len of the Board measured in pixels
      * @param num this side len of the Board measured in cells
      * @param fillColor the default cell fill color
-     * @param backgroundColor the default cell background color
      * @param gridColor the color of the grid
+     * @param backgroundColor the default cell background color
      * @param lineWidth default lineWidth
      */
     constructor(
@@ -65,8 +65,8 @@ export class Board {
         res: number = 1000,
         num: number = 10,
         fillColor: string = "red",
-        backgroundColor: string = "grey",
         gridColor: string = "lightgrey",
+        backgroundColor: string = "grey",
         lineWidth: number = 2
     ) {
         this.ctx = ctx;
