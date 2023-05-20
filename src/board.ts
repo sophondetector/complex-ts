@@ -1,12 +1,14 @@
 // contains basic board and cell types
 
-/**
- * if not y; y = x
- */
 class XY {
     x: number;
     y: number;
 
+    /**
+     * your classic xy vector; if y is not given assumed to = x
+     * @param x x dimension
+     * @param y y dimension
+     */
     constructor(x: number, y?: number) {
         this.x = x;
         this.y = y ?? x;
@@ -15,15 +17,27 @@ class XY {
 
 class Cell {
     state: number;
-    constructor(state: number = 0) {
+    loc: XY;
+
+    constructor(coords: XY, state: number = 0) {
         this.state = state;
+        this.loc = coords;
+    }
+
+    setState(newState: number) {
+        console.log(`changing state from ${this.state} -> ${newState}`);
+        this.state = newState;
+    }
+
+    fill(ctx: CanvasRenderingContext2D, side: number, color: string) {
+        console.log(`filling cell <${this.loc.x}, ${this.loc.y}>`);
+        const tmp = ctx.fillStyle;
+        ctx.fillStyle = color;
+        ctx.fillRect(this.loc.x * side, this.loc.y * side, side, side);
+        ctx.fillStyle = tmp;
     }
 }
 
-/**
- * Stores and manages Cell states
- * Provides Cells to requesters
- */
 export class Board {
     ctx: CanvasRenderingContext2D;
     res: number;
@@ -34,6 +48,16 @@ export class Board {
     gridColor: string;
     cellArray: Cell[];
 
+    /**
+     * A square shaped HTML canvas which can be divided into some number of cells
+     *
+     * @param ctx the html canvas context
+     * @param res the side len of the Board measured in pixels
+     * @param num this side len of the Board measured in cells
+     * @param fillColor the default cell fill color
+     * @param backgroundColor the default cell background color
+     * @param gridColor the color of the grid
+     */
     constructor(
         ctx: CanvasRenderingContext2D,
         res: number = 1000,
@@ -52,13 +76,32 @@ export class Board {
         this.num = num;
         this.cRes = Math.floor(this.res / this.num);
 
-        this.cellArray = Array.from(this.initCells(this.num));
+        this.cellArray = Array.from(this._initCells());
     }
 
-    *initCells(n: number): Generator<Cell> {
-        for (let i = 0; i < n; i++) {
-            yield new Cell();
+    *_initCells(): Generator<Cell> {
+        for (let j = 0; j < this.num; j++) {
+            for (let i = 0; i < this.num; i++) {
+                yield new Cell({ x: i, y: j });
+            }
         }
+    }
+
+    /**
+     *
+     * @param pixelCoords the coordinate pixels that point to some cell
+     * @returns and XY rep of the cells whole number cell coordinates
+     */
+    _coordsFromPixels(pixelCoords: XY): XY {
+        return {
+            x: Math.floor(pixelCoords.x / this.cRes),
+            y: Math.floor(pixelCoords.y / this.cRes),
+        };
+    }
+
+    cellByPixels(pixelCoords: XY): Cell {
+        const cellCoords = this._coordsFromPixels(pixelCoords);
+        return this.cellByCoords(cellCoords);
     }
 
     cellByCoords(coords: XY): Cell {
@@ -68,7 +111,7 @@ export class Board {
 
     reset(): void {
         const tmp = this.ctx.fillStyle;
-        this.ctx.fillStyle = this.backgroundColor as string;
+        this.ctx.fillStyle = this.backgroundColor;
         this.ctx.fillRect(0, 0, this.res, this.res);
         this.ctx.fillStyle = tmp;
     }
@@ -95,5 +138,18 @@ export class Board {
 
     hideGrid(): void {
         this.showGrid(this.backgroundColor);
+    }
+
+    fillAtPixels(pixelCoords: XY, color?: string): void {
+        const cellCoords = this._coordsFromPixels(pixelCoords);
+        this.fillAtCoords(cellCoords, color);
+    }
+
+    fillAtCoords(coords: XY, color?: string): void {
+        this.cellByCoords(coords).fill(
+            this.ctx,
+            this.cRes,
+            color || this.fillColor
+        );
     }
 }
