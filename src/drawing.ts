@@ -59,17 +59,6 @@ export class ComplexNumber implements ComplexInterface {
     }
 }
 
-// function _closeToZero(x: number, thresh: number = Math.pow(10, -15)): number {
-//     return Math.abs(x) < thresh ? 0 : x;
-// }
-
-// export function rad2Cx(th: number): ComplexNumber {
-//     return new ComplexNumber(
-//         _closeToZero(Math.cos(th)),
-//         _closeToZero(Math.sin(th))
-//     );
-// }
-
 /**
  *
  * @param th angle in radians
