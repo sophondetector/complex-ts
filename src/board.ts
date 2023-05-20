@@ -1,4 +1,5 @@
-import { Coord } from "./complex";
+import { Coord } from "./complex.js";
+import { drawLine } from "./drawing.js";
 
 // contains basic board and cell types
 class Cell {
@@ -98,15 +99,15 @@ export class Board {
         this.ctx.fillStyle = tmp;
     }
 
-    _drawLine(start: Coord, end: Coord, color?: string, width?: number): void {
-        this.ctx.strokeStyle = color || this.gridColor;
-        this.ctx.lineWidth = width || this.lineWidth;
+    // _drawLine(start: Coord, end: Coord, color?: string, width?: number): void {
+    //     this.ctx.strokeStyle = color || this.gridColor;
+    //     this.ctx.lineWidth = width || this.lineWidth;
 
-        this.ctx.beginPath();
-        this.ctx.moveTo(start.x, start.y);
-        this.ctx.lineTo(end.x, end.y);
-        this.ctx.stroke();
-    }
+    //     this.ctx.beginPath();
+    //     this.ctx.moveTo(start.x, start.y);
+    //     this.ctx.lineTo(end.x, end.y);
+    //     this.ctx.stroke();
+    // }
 
     /**
      * show grid lines around the cells
@@ -114,14 +115,16 @@ export class Board {
      */
     showGrid(color?: string, lineWidth?: number): void {
         for (let i = 1; i < this.num; i++) {
-            this._drawLine(
+            drawLine(
+                this.ctx,
                 { x: i * this.cRes, y: 0 },
                 { x: i * this.cRes, y: this.res },
                 color || this.gridColor,
                 lineWidth || this.lineWidth
             );
 
-            this._drawLine(
+            drawLine(
+                this.ctx,
                 { x: 0, y: i * this.cRes },
                 { x: this.res, y: i * this.cRes },
                 color || this.gridColor,

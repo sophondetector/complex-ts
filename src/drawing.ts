@@ -1,4 +1,4 @@
-import { ComplexNumber, TWOPI, ROOT2, Coord } from "./complex";
+import { ComplexNumber, TWOPI, ROOT2, Coord } from "./complex.js";
 
 export function drawLine(
     ctx: CanvasRenderingContext2D,
