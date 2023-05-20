@@ -47,6 +47,7 @@ export class Board {
     backgroundColor: string;
     gridColor: string;
     cellArray: Cell[];
+    lineWidth: number;
 
     /**
      * A square shaped HTML canvas which can be divided into some number of cells
@@ -57,6 +58,7 @@ export class Board {
      * @param fillColor the default cell fill color
      * @param backgroundColor the default cell background color
      * @param gridColor the color of the grid
+     * @param lineWidth default lineWidth
      */
     constructor(
         ctx: CanvasRenderingContext2D,
@@ -64,13 +66,15 @@ export class Board {
         num: number = 10,
         fillColor: string = "red",
         backgroundColor: string = "grey",
-        gridColor: string = "lightgrey"
+        gridColor: string = "lightgrey",
+        lineWidth: number = 2
     ) {
         this.ctx = ctx;
 
         this.fillColor = fillColor;
         this.backgroundColor = backgroundColor;
         this.gridColor = gridColor;
+        this.lineWidth = lineWidth;
 
         this.res = res;
         this.num = num;
@@ -116,23 +120,35 @@ export class Board {
         this.ctx.fillStyle = tmp;
     }
 
+    _drawLine(start: XY, end: XY, color?: string, width?: number): void {
+        this.ctx.strokeStyle = color || this.gridColor;
+        this.ctx.lineWidth = width || this.lineWidth;
+
+        this.ctx.beginPath();
+        this.ctx.moveTo(start.x, start.y);
+        this.ctx.lineTo(end.x, end.y);
+        this.ctx.stroke();
+    }
+
     /**
      * show grid lines around the cells
      * @param color the color of the primary lines
      */
-    showGrid(color?: string): void {
-        this.ctx.strokeStyle = color || this.gridColor;
-        this.ctx.lineWidth = 2;
+    showGrid(color?: string, lineWidth?: number): void {
         for (let i = 1; i < this.num; i++) {
-            this.ctx.beginPath();
-            this.ctx.moveTo(i * this.cRes, 0);
-            this.ctx.lineTo(i * this.cRes, this.res);
-            this.ctx.stroke();
+            this._drawLine(
+                { x: i * this.cRes, y: 0 },
+                { x: i * this.cRes, y: this.res },
+                color || this.gridColor,
+                lineWidth || this.lineWidth
+            );
 
-            this.ctx.beginPath();
-            this.ctx.moveTo(0, i * this.cRes);
-            this.ctx.lineTo(this.res, i * this.cRes);
-            this.ctx.stroke();
+            this._drawLine(
+                { x: 0, y: i * this.cRes },
+                { x: this.res, y: i * this.cRes },
+                color || this.gridColor,
+                lineWidth || this.lineWidth
+            );
         }
     }
 

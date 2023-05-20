@@ -1,5 +1,4 @@
 import { Q } from "./utils.js";
-import { ComplexNumber, drawCircle } from "./drawing.js";
 import { Board } from "./board.js";
 
 const CELL_NUM = 20;
@@ -23,7 +22,7 @@ const board = new Board(
     GRID_PRIMARY
 );
 
-Q("#show-radius").textContent = String(RADIUS);
+Q("#show-radius").textContent = `${RADIUS}`;
 
 Q("#reset-button").addEventListener("click", () => {
     board.reset();
@@ -47,4 +46,5 @@ app.addEventListener("click", (e) => {
 
 window.addEventListener("load", () => {
     SHOW_GRID && board.showGrid();
+    console.log(`loading done`);
 });
