@@ -44,8 +44,8 @@ export class Board {
     num: number;
     cRes: number;
     fillColor: string;
-    backgroundColor: string;
     gridColor: string;
+    backgroundColor: string;
     cellArray: Cell[];
     lineWidth: number;
 
