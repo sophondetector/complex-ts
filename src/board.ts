@@ -1,40 +1,18 @@
+import { Coord } from "./complex";
+
 // contains basic board and cell types
-
-class XY {
-    x: number;
-    y: number;
-
-    /**
-     * your classic xy vector; if y is not given assumed to = x
-     * @param x x dimension
-     * @param y y dimension
-     */
-    constructor(x: number, y?: number) {
-        this.x = x;
-        this.y = y ?? x;
-    }
-}
-
 class Cell {
     state: number;
-    loc: XY;
+    coords: Coord;
 
-    constructor(coords: XY, state: number = 0) {
+    constructor(coords: Coord, state: number = 0) {
         this.state = state;
-        this.loc = coords;
+        this.coords = coords;
     }
 
     setState(newState: number) {
         console.log(`changing state from ${this.state} -> ${newState}`);
         this.state = newState;
-    }
-
-    fill(ctx: CanvasRenderingContext2D, side: number, color: string) {
-        console.log(`filling cell <${this.loc.x}, ${this.loc.y}>`);
-        const tmp = ctx.fillStyle;
-        ctx.fillStyle = color;
-        ctx.fillRect(this.loc.x * side, this.loc.y * side, side, side);
-        ctx.fillStyle = tmp;
     }
 }
 
@@ -94,21 +72,21 @@ export class Board {
     /**
      *
      * @param pixelCoords the coordinate pixels that point to some cell
-     * @returns and XY rep of the cells whole number cell coordinates
+     * @returns and Coord rep of the cells whole number cell coordinates
      */
-    _coordsFromPixels(pixelCoords: XY): XY {
+    _coordsFromPixels(pixelCoords: Coord): Coord {
         return {
             x: Math.floor(pixelCoords.x / this.cRes),
             y: Math.floor(pixelCoords.y / this.cRes),
         };
     }
 
-    cellByPixels(pixelCoords: XY): Cell {
+    cellByPixels(pixelCoords: Coord): Cell {
         const cellCoords = this._coordsFromPixels(pixelCoords);
         return this.cellByCoords(cellCoords);
     }
 
-    cellByCoords(coords: XY): Cell {
+    cellByCoords(coords: Coord): Cell {
         const idx = coords.x * this.num + (this.num % coords.y);
         return this.cellArray[idx];
     }
@@ -120,7 +98,7 @@ export class Board {
         this.ctx.fillStyle = tmp;
     }
 
-    _drawLine(start: XY, end: XY, color?: string, width?: number): void {
+    _drawLine(start: Coord, end: Coord, color?: string, width?: number): void {
         this.ctx.strokeStyle = color || this.gridColor;
         this.ctx.lineWidth = width || this.lineWidth;
 
@@ -156,16 +134,24 @@ export class Board {
         this.showGrid(this.backgroundColor);
     }
 
-    fillAtPixels(pixelCoords: XY, color?: string): void {
+    fillCellPx(pixelCoords: Coord, color?: string): void {
         const cellCoords = this._coordsFromPixels(pixelCoords);
-        this.fillAtCoords(cellCoords, color);
+        this.fillCell(cellCoords, color);
     }
 
-    fillAtCoords(coords: XY, color?: string): void {
-        this.cellByCoords(coords).fill(
-            this.ctx,
+    fillCell(coords: Coord, color?: string): void {
+        console.log(`filling cell <${coords.x}, ${coords.y}>`);
+
+        const tmp = this.ctx.fillStyle;
+        this.ctx.fillStyle = color || this.fillColor;
+
+        this.ctx.fillRect(
+            coords.x * this.cRes,
+            coords.y * this.cRes,
             this.cRes,
-            color || this.fillColor
+            this.cRes
         );
+
+        this.ctx.fillStyle = tmp;
     }
 }

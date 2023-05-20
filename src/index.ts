@@ -36,12 +36,12 @@ Q("#grid-button").addEventListener("click", () => {
 
 Q("#radius-input").oninput = function () {
     RADIUS = this.value;
-    Q("#show-radius").textContent = String(RADIUS);
+    Q("#show-radius").textContent = `${RADIUS}`;
 };
 
 app.addEventListener("click", (e) => {
-    const xy = { x: e.offsetX, y: e.offsetY };
-    board.fillAtPixels(xy);
+    const Coord = { x: e.offsetX, y: e.offsetY };
+    board.fillCellPx(Coord);
 });
 
 window.addEventListener("load", () => {
