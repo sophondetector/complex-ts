@@ -44,7 +44,7 @@ Q("#radius-input").oninput = function () {
 
 app.addEventListener("click", (e) => {
     let z = new ComplexNumber(e.offsetX, e.offsetY);
-    drawCircle(board.ctx, z, RADIUS, CELL_NUM, FILL);
+    drawCircle(board.ctx, z, RADIUS, CANVAS_RES / CELL_NUM, FILL);
 });
 
 console.log("index loaded");
