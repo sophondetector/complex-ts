@@ -1,11 +1,13 @@
 import { Q } from "./utils.js";
 import { Board } from "./board.js";
 
-const CELL_NUM = 20;
+const CELL_NUM = 50;
 const CANVAS_RES = 800;
 const FILL = "black";
 const BACKGROUND = "grey";
 const GRID_PRIMARY = "lightgrey";
+const GRID_WIDTH = 1;
+const GRID_MARGIN = true;
 
 var RADIUS = 100;
 var SHOW_GRID = true;
@@ -18,11 +20,11 @@ const board = new Board(
     CANVAS_RES,
     CELL_NUM,
     FILL,
+    GRID_PRIMARY,
     BACKGROUND,
-    GRID_PRIMARY
+    GRID_WIDTH,
+    GRID_MARGIN
 );
-
-Q("#show-radius").textContent = `${RADIUS}`;
 
 Q("#reset-button").addEventListener("click", () => {
     board.reset();
@@ -46,5 +48,8 @@ app.addEventListener("click", (e) => {
 
 window.addEventListener("load", () => {
     SHOW_GRID && board.showGrid();
+
+    Q("#show-radius").textContent = `${RADIUS}`;
+
     console.log(`loading done`);
 });

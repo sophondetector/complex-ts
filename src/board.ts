@@ -24,6 +24,7 @@ export class Board {
     cRes: number;
     fillColor: string;
     gridColor: string;
+    gridMargin: boolean;
     backgroundColor: string;
     cellArray: Cell[];
     lineWidth: number;
@@ -38,15 +39,17 @@ export class Board {
      * @param gridColor the color of the grid
      * @param backgroundColor the default cell background color
      * @param lineWidth default lineWidth
+     * @param gridMargin default false
      */
     constructor(
         ctx: CanvasRenderingContext2D,
-        res: number = 1000,
-        num: number = 10,
+        res: number,
+        num: number,
         fillColor: string = "red",
         gridColor: string = "lightgrey",
         backgroundColor: string = "grey",
-        lineWidth: number = 2
+        lineWidth: number = 2,
+        gridMargin: boolean = false
     ) {
         this.ctx = ctx;
 
@@ -54,6 +57,7 @@ export class Board {
         this.backgroundColor = backgroundColor;
         this.gridColor = gridColor;
         this.lineWidth = lineWidth;
+        this.gridMargin = gridMargin;
 
         this.res = res;
         this.num = num;
@@ -73,7 +77,7 @@ export class Board {
     /**
      *
      * @param pixelCoords the coordinate pixels that point to some cell
-     * @returns and Coord rep of the cells whole number cell coordinates
+     * @returns Coord rep of the cells whole number cell coordinates
      */
     _coordsFromPixels(pixelCoords: Coord): Coord {
         return {
@@ -99,16 +103,6 @@ export class Board {
         this.ctx.fillStyle = tmp;
     }
 
-    // _drawLine(start: Coord, end: Coord, color?: string, width?: number): void {
-    //     this.ctx.strokeStyle = color || this.gridColor;
-    //     this.ctx.lineWidth = width || this.lineWidth;
-
-    //     this.ctx.beginPath();
-    //     this.ctx.moveTo(start.x, start.y);
-    //     this.ctx.lineTo(end.x, end.y);
-    //     this.ctx.stroke();
-    // }
-
     /**
      * show grid lines around the cells
      * @param color the color of the primary lines
@@ -133,8 +127,9 @@ export class Board {
         }
     }
 
+    // TODO: hideGrid no work at high resolution
     hideGrid(): void {
-        this.showGrid(this.backgroundColor);
+        this.showGrid(this.backgroundColor, this.lineWidth);
     }
 
     fillCellPx(pixelCoords: Coord, color?: string): void {
@@ -148,12 +143,17 @@ export class Board {
         const tmp = this.ctx.fillStyle;
         this.ctx.fillStyle = color || this.fillColor;
 
-        this.ctx.fillRect(
-            coords.x * this.cRes,
-            coords.y * this.cRes,
-            this.cRes,
-            this.cRes
-        );
+        var x = coords.x * this.cRes;
+        var y = coords.y * this.cRes;
+        var s = this.cRes;
+        if (this.gridMargin) {
+            const margin = this.lineWidth / 2;
+            x += margin;
+            y += margin;
+            s -= this.lineWidth;
+        }
+
+        this.ctx.fillRect(x, y, s, s);
 
         this.ctx.fillStyle = tmp;
     }
