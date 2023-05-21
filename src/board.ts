@@ -22,12 +22,13 @@ export class Board {
     res: number;
     num: number;
     cRes: number;
-    fillColor: string;
-    gridColor: string;
+    cellFill: string | CanvasGradient;
+    gridColor: string | CanvasGradient;
     gridMargin: boolean;
-    backgroundColor: string;
+    bgFill: string | CanvasGradient;
     cellArray: Cell[];
     lineWidth: number;
+    gridOn: boolean;
 
     /**
      * A square shaped HTML canvas which can be divided into some number of cells
@@ -35,9 +36,10 @@ export class Board {
      * @param ctx the html canvas context
      * @param res the side len of the Board measured in pixels
      * @param num this side len of the Board measured in cells
-     * @param fillColor the default cell fill color
+     * @param cellFill the default cell fill color
      * @param gridColor the color of the grid
-     * @param backgroundColor the default cell background color
+     * @param gridMargin whether or not to add a margin to the cells
+     * @param bgFill the default cell background color
      * @param lineWidth default lineWidth
      * @param gridMargin default false
      */
@@ -45,16 +47,17 @@ export class Board {
         ctx: CanvasRenderingContext2D,
         res: number,
         num: number,
-        fillColor: string = "red",
-        gridColor: string = "lightgrey",
-        backgroundColor: string = "grey",
+        cellFill: string | CanvasGradient = "red",
+        gridColor: string | CanvasGradient = "lightgrey",
+        bgFill: string | CanvasGradient = "grey",
         lineWidth: number = 2,
-        gridMargin: boolean = false
+        gridMargin: boolean = false,
+        gridOn: boolean = false
     ) {
         this.ctx = ctx;
 
-        this.fillColor = fillColor;
-        this.backgroundColor = backgroundColor;
+        this.cellFill = cellFill;
+        this.bgFill = bgFill;
         this.gridColor = gridColor;
         this.lineWidth = lineWidth;
         this.gridMargin = gridMargin;
@@ -64,6 +67,7 @@ export class Board {
         this.cRes = Math.floor(this.res / this.num);
 
         this.cellArray = Array.from(this._initCells());
+        this.gridOn = gridOn;
     }
 
     *_initCells(): Generator<Cell> {
@@ -97,7 +101,7 @@ export class Board {
     }
 
     reset(): void {
-        this.ctx.fillStyle = this.backgroundColor;
+        this.ctx.fillStyle = this.bgFill;
         this.ctx.fillRect(0, 0, this.res, this.res);
     }
 
@@ -105,29 +109,27 @@ export class Board {
      * show grid lines around the cells
      * @param color the color of the primary lines
      */
-    showGrid(color?: string, lineWidth?: number): void {
+    toggleGrid(): void {
+        this.gridOn = !this.gridOn;
+        const gridStroke = this.gridOn ? this.gridColor : this.bgFill;
+
         for (let i = 1; i < this.num; i++) {
             drawLine(
                 this.ctx,
                 { x: i * this.cRes, y: 0 },
                 { x: i * this.cRes, y: this.res },
-                color ? color : this.gridColor,
-                lineWidth ? lineWidth : this.lineWidth * 2
+                gridStroke,
+                this.lineWidth * 2
             );
 
             drawLine(
                 this.ctx,
                 { x: 0, y: i * this.cRes },
                 { x: this.res, y: i * this.cRes },
-                color ? color : this.gridColor,
-                lineWidth ? lineWidth : this.lineWidth * 2
+                gridStroke,
+                this.lineWidth * 2
             );
         }
-    }
-
-    // TODO: hideGrid no work at high resolution
-    hideGrid(): void {
-        this.showGrid(this.backgroundColor);
     }
 
     fillCellPx(pixelCoords: Coord, color?: string): void {
@@ -138,7 +140,7 @@ export class Board {
     fillCell(coords: Coord, color?: string): void {
         console.log(`filling cell <${coords.x}, ${coords.y}>`);
 
-        this.ctx.fillStyle = color ? color : this.fillColor;
+        this.ctx.fillStyle = color ? color : this.cellFill;
 
         var x = coords.x * this.cRes;
         var y = coords.y * this.cRes;
@@ -152,6 +154,6 @@ export class Board {
 
         this.ctx.fillRect(x, y, s, s);
 
-        this.ctx.fillStyle = this.fillColor;
+        this.ctx.fillStyle = this.cellFill;
     }
 }

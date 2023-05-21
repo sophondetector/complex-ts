@@ -4,7 +4,7 @@ export function drawLine(
     ctx: CanvasRenderingContext2D,
     start: Coord,
     end: Coord,
-    color: string,
+    color: string | CanvasGradient,
     width: number
 ): void {
     // console.log(...arguments);

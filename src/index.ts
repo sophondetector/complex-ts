@@ -1,40 +1,49 @@
 import { Q } from "./utils.js";
 import { Board } from "./board.js";
-import { testDraw } from "./drawing.js";
+// import { testDraw } from "./drawing.js";
 
+var CELL_FILL: string | CanvasGradient = "lightblue";
 const CELL_NUM = 20;
 const CANVAS_RES = 800;
-const FILL = "black";
 const BACKGROUND = "grey";
 const GRID_PRIMARY = "rgba(255, 255, 255, 700)";
 const GRID_WIDTH = 1;
 const GRID_MARGIN = true;
 
 var RADIUS = 100;
-var SHOW_GRID = true;
 
 const app = Q("#app") as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
+
+const getGrad = () => {
+    const g = ctx.createLinearGradient(0, 0, CANVAS_RES, CANVAS_RES);
+    g.addColorStop(0.0, "green");
+    g.addColorStop(1.0, "blue");
+    return g;
+};
+CELL_FILL = getGrad();
+
 const board = new Board(
     ctx,
     CANVAS_RES,
     CELL_NUM,
-    FILL,
+    CELL_FILL,
     GRID_PRIMARY,
     BACKGROUND,
     GRID_WIDTH,
-    GRID_MARGIN
+    GRID_MARGIN,
+    false
 );
 
 Q("#reset-button").addEventListener("click", () => {
+    board.toggleGrid();
     board.reset();
-    SHOW_GRID && board.showGrid();
+    board.toggleGrid();
 });
 
 Q("#grid-button").addEventListener("click", () => {
-    SHOW_GRID ? board.hideGrid() : board.showGrid();
-    SHOW_GRID = !SHOW_GRID;
+    board.toggleGrid();
 });
 
 Q("#radius-input").oninput = function () {
@@ -43,16 +52,14 @@ Q("#radius-input").oninput = function () {
 };
 
 app.addEventListener("click", (e) => {
-    const Coord = { x: e.offsetX, y: e.offsetY };
-    board.fillCellPx(Coord);
+    board.fillCellPx({ x: e.offsetX, y: e.offsetY });
 });
 
 window.addEventListener("load", () => {
-    SHOW_GRID && board.showGrid();
-
     Q("#show-radius").textContent = `${RADIUS}`;
 
     // testDraw(ctx);
+    // ctx.stroke(new Path2D("M10 10 h 80 v 80 h -80 Z"));
 
     console.log(`loading done`);
 });
