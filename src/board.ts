@@ -97,10 +97,8 @@ export class Board {
     }
 
     reset(): void {
-        const tmp = this.ctx.fillStyle;
         this.ctx.fillStyle = this.backgroundColor;
         this.ctx.fillRect(0, 0, this.res, this.res);
-        this.ctx.fillStyle = tmp;
     }
 
     /**
@@ -113,23 +111,23 @@ export class Board {
                 this.ctx,
                 { x: i * this.cRes, y: 0 },
                 { x: i * this.cRes, y: this.res },
-                color || this.gridColor,
-                lineWidth || this.lineWidth
+                color ? color : this.gridColor,
+                lineWidth ? lineWidth : this.lineWidth * 2
             );
 
             drawLine(
                 this.ctx,
                 { x: 0, y: i * this.cRes },
                 { x: this.res, y: i * this.cRes },
-                color || this.gridColor,
-                lineWidth || this.lineWidth
+                color ? color : this.gridColor,
+                lineWidth ? lineWidth : this.lineWidth * 2
             );
         }
     }
 
     // TODO: hideGrid no work at high resolution
     hideGrid(): void {
-        this.showGrid(this.backgroundColor, this.lineWidth);
+        this.showGrid(this.backgroundColor);
     }
 
     fillCellPx(pixelCoords: Coord, color?: string): void {
@@ -140,21 +138,20 @@ export class Board {
     fillCell(coords: Coord, color?: string): void {
         console.log(`filling cell <${coords.x}, ${coords.y}>`);
 
-        const tmp = this.ctx.fillStyle;
-        this.ctx.fillStyle = color || this.fillColor;
+        this.ctx.fillStyle = color ? color : this.fillColor;
 
         var x = coords.x * this.cRes;
         var y = coords.y * this.cRes;
         var s = this.cRes;
         if (this.gridMargin) {
-            const margin = this.lineWidth / 2;
+            const margin = this.lineWidth;
             x += margin;
             y += margin;
-            s -= this.lineWidth;
+            s -= this.lineWidth * 2;
         }
 
         this.ctx.fillRect(x, y, s, s);
 
-        this.ctx.fillStyle = tmp;
+        this.ctx.fillStyle = this.fillColor;
     }
 }

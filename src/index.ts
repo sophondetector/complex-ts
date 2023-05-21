@@ -1,11 +1,12 @@
 import { Q } from "./utils.js";
 import { Board } from "./board.js";
+import { testDraw } from "./drawing.js";
 
-const CELL_NUM = 50;
+const CELL_NUM = 20;
 const CANVAS_RES = 800;
 const FILL = "black";
 const BACKGROUND = "grey";
-const GRID_PRIMARY = "lightgrey";
+const GRID_PRIMARY = "rgba(255, 255, 255, 700)";
 const GRID_WIDTH = 1;
 const GRID_MARGIN = true;
 
@@ -50,6 +51,8 @@ window.addEventListener("load", () => {
     SHOW_GRID && board.showGrid();
 
     Q("#show-radius").textContent = `${RADIUS}`;
+
+    // testDraw(ctx);
 
     console.log(`loading done`);
 });
