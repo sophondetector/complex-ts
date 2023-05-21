@@ -105,10 +105,6 @@ export class Board {
         this.ctx.fillRect(0, 0, this.res, this.res);
     }
 
-    /**
-     * show grid lines around the cells
-     * @param color the color of the primary lines
-     */
     toggleGrid(): void {
         this.gridOn = !this.gridOn;
         const gridStroke = this.gridOn ? this.gridColor : this.bgFill;
