@@ -43,7 +43,7 @@ export function* plotNGon(
     }
 }
 
-export function testDraw(ctx) {
+export function testDraw(ctx: CanvasRenderingContext2D) {
     for (let i = 0; i < 4; i++) {
         for (let j = 0; j < 3; j++) {
             ctx.beginPath();
