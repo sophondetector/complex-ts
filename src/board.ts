@@ -29,9 +29,9 @@ export class Board {
     gridColor: string | CanvasGradient;
     gridMargin: boolean;
     bgFill: string | CanvasGradient;
-    cellArray: Cell[];
     lineWidth: number;
     gridOn: boolean;
+    cellArray: Cell[];
 
     /**
      * A square shaped HTML canvas which can be divided into some number of cells
