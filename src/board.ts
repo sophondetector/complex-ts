@@ -19,6 +19,7 @@ class Cell {
 
 // TODO convert Board to interface
 // TODO implement BoardOpts interface
+// TODO abstract Board and Canvas Board from eachother
 export class Board {
     ctx: CanvasRenderingContext2D;
     res: number;
