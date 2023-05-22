@@ -2,79 +2,55 @@ import math
 import json
 
 OUTPUT = "lib/validation-data.json"
-I_ROOT2 = 1/math.sqrt(2)
-# ROOT3_2 = math.sqrt(3)/2
 NUM = 8
 
 
-def _zero(n: float, err: float = 1e-14) -> float:
+def c_round(z: complex, ndigits: int = 5) -> complex:
+    return complex(round(z.real, ndigits), round(z.imag, ndigits))
+
+
+def _zero(n: float, err: float = 1e-10):
     return 0 if abs(n) < err else n
 
 
-def _czero(c: complex) -> complex:
-    return complex(_zero(c.real), _zero(c.imag))
+def c_zero(z: complex, err: float = 1e-10) -> complex:
+    return complex(_zero(z.real, err), _zero(z.imag, err))
+
+
+def c_as_dict(z: complex, check_zero: bool = True) -> dict:
+    return {
+        "real": _zero(z.real) if check_zero else z.real,
+        "imag": _zero(z.imag) if check_zero else z.imag
+    }
 
 
 def get_add_result(z: complex, w: complex) -> dict:
-    z = _czero(z)
-    w = _czero(w)
-    ans = _czero(z + w)
+    ans = z + w
     return {
-        "test": f'{str(z)} + {str(w)}',
-        "z": {
-            "real": z.real,
-            "imag": z.imag
-        },
-        "w": {
-            "real": w.real,
-            "imag": w.imag
-        },
-        "ans": {
-            "real": ans.real,
-            "imag": ans.imag
-        }
+        "test": f'{c_round(z)} + {c_round(w)}',
+        "z": c_as_dict(z),
+        "w": c_as_dict(w),
+        "ans": c_as_dict(ans),
     }
 
 
 def get_mul_result(z: complex, w: complex) -> dict:
-    z = _czero(z)
-    w = _czero(w)
-    ans = _czero(z * w)
+    ans = z * w
     return {
-        "test": f'{str(z)} * {str(w)}',
-        "z": {
-            "real": z.real,
-            "imag": z.imag
-        },
-        "w": {
-            "real": w.real,
-            "imag": w.imag
-        },
-        "ans": {
-            "real": ans.real,
-            "imag": ans.imag
-        }
+        "test": f'{c_round(z)} * {c_round(w)}',
+        "z": c_as_dict(z),
+        "w": c_as_dict(w),
+        "ans": c_as_dict(ans),
     }
 
 
 def get_div_result(z: complex, w: complex) -> dict:
-    z = _czero(z)
-    w = _czero(w)
-    ans = _czero(z / w)
+    ans = z / w
     return {
-        "test": f'{str(z)} / {str(w)}',
-        "z": {
-            "real": z.real,
-            "imag": z.imag
-        },
-        "w": {
-            "real": w.real,
-            "imag": w.imag
-        },
-        "ans": {
-            "real": ans.real,
-            "imag": ans.imag
-        }
+        "test": f'{c_round(z)} / {c_round(w)}',
+        "z": c_as_dict(z),
+        "w": c_as_dict(w),
+        "ans": c_as_dict(ans),
     }
 
 
