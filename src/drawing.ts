@@ -12,8 +12,6 @@ export function drawLine(
     color: string | CanvasGradient,
     width: number
 ): void {
-    // console.log(...arguments);
-
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
 
@@ -21,6 +19,17 @@ export function drawLine(
     ctx.moveTo(start.x, start.y);
     ctx.lineTo(end.x, end.y);
     ctx.stroke();
+}
+
+export function resetCanvas(
+    ctx: CanvasRenderingContext2D,
+    background: string | CanvasGradient,
+    canvas_size: number
+): void {
+    const tmp = ctx.fillStyle;
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, canvas_size, canvas_size);
+    ctx.fillStyle = tmp;
 }
 
 export function* plotNGon(
