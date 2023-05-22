@@ -17,3 +17,8 @@ for (let i = 0; i < 8; i++) {
     console.log(`INPUT: ${cth}, ${sth}`);
     console.log(JSON.stringify(zc, undefined, " "), "\n");
 }
+
+console.log("\n\n\n");
+
+const a = cxCoord(1, 1);
+console.log(a.print(), "->", a.Conj().print());

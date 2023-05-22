@@ -11,6 +11,7 @@ export interface ComplexInterface {
     Div(z: ComplexInterface): ComplexInterface;
     Exp(z: ComplexInterface): ComplexInterface;
     Eq(z: ComplexInterface): boolean;
+    Conj(): ComplexInterface;
     print(): string;
     printPolar(): string;
     printCoord(): string;
@@ -44,6 +45,10 @@ function _complexFactory(
 
         Exp(z: ComplexInterface): ComplexInterface {
             throw Error("Exp not implemented");
+        },
+
+        Conj(): ComplexInterface {
+            return cxCoord(this.x, -this.y);
         },
 
         Eq(z: ComplexInterface): boolean {
