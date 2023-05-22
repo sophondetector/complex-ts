@@ -1,7 +1,7 @@
 export const TWOPI = 2 * Math.PI;
 export const ROOT2 = Math.sqrt(2);
 
-interface ComplexInterface {
+export interface ComplexInterface {
     x: number;
     y: number;
     r: number;
@@ -10,9 +10,26 @@ interface ComplexInterface {
     Mul(z: ComplexInterface): ComplexInterface;
     Div(z: ComplexInterface): ComplexInterface;
     Exp(z: ComplexInterface): ComplexInterface;
-    // print(): string;
-    // printPolar(): string;
-    // printCoords(): string;
+    Eq(z: ComplexInterface): boolean;
+    print(): string;
+    printPolar(): string;
+    printCoord(): string;
+}
+
+function _printPolar(z: ComplexInterface) {
+    return `${z.r} cis(${z.th})`;
+}
+
+function _printCoord(z: ComplexInterface) {
+    return `${z.x} + i${z.y}`;
+}
+
+function _print(z: ComplexInterface) {
+    return `${_printCoord(z)} | ${_printPolar(z)}`;
+}
+
+function _eq(z: ComplexInterface, w: ComplexInterface): boolean {
+    return z.x === w.x && z.y === w.y;
 }
 
 export function cxPolar(r: number, th: number): ComplexInterface {
@@ -23,19 +40,38 @@ export function cxPolar(r: number, th: number): ComplexInterface {
         th: th,
 
         Sum(z: ComplexInterface): ComplexInterface {
-            return cxPolar(this.r * z.r, (this.th + this.th) % TWOPI);
+            return cxCoord(this.x + z.x, this.y + z.y);
         },
 
         Mul(z: ComplexInterface): ComplexInterface {
-            throw Error("Mul not implemented");
+            return cxCoord(
+                this.x * z.x - this.y * z.y,
+                this.x * z.y + this.y * z.x
+            );
         },
 
         Div(z: ComplexInterface): ComplexInterface {
-            throw Error("Div not implemented");
+            return cxPolar(this.r / z.r, this.th - z.th);
         },
 
         Exp(z: ComplexInterface): ComplexInterface {
             throw Error("Exp not implemented");
+        },
+
+        Eq(z: ComplexInterface): boolean {
+            return _eq(this, z);
+        },
+
+        print(): string {
+            return _print(this);
+        },
+
+        printPolar(): string {
+            return _printPolar(this);
+        },
+
+        printCoord(): string {
+            return _printCoord(this);
         },
     };
 }
@@ -59,11 +95,27 @@ export function cxCoord(x: number, y: number): ComplexInterface {
         },
 
         Div(z: ComplexInterface): ComplexInterface {
-            throw Error("Div not implemented");
+            return cxPolar(this.r / z.r, this.th - z.th);
         },
 
         Exp(z: ComplexInterface): ComplexInterface {
             throw Error("Exp not implemented");
+        },
+
+        Eq(z: ComplexInterface): boolean {
+            return _eq(this, z);
+        },
+
+        print(): string {
+            return _print(this);
+        },
+
+        printPolar(): string {
+            return _printPolar(this);
+        },
+
+        printCoord(): string {
+            return _printCoord(this);
         },
     };
 }

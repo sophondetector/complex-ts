@@ -5,7 +5,7 @@
   "description": "a complex number graphing app",
   "main": "dist/index.js",
   "scripts": {
-    "test": "test"
+    "test": "node dist/test.js"
   },
   "author": "sophondetector",
   "license": "ISC",

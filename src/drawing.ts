@@ -1,4 +1,9 @@
-import { ComplexNumber, TWOPI, ROOT2, Coord } from "./complex.js";
+import { cxCoord, TWOPI, ROOT2, ComplexInterface } from "./complex.js";
+
+interface Coord {
+    x: number;
+    y: number;
+}
 
 export function drawLine(
     ctx: CanvasRenderingContext2D,
@@ -19,20 +24,20 @@ export function drawLine(
 }
 
 export function* plotNGon(
-    c: ComplexNumber,
+    c: ComplexInterface,
     r: number = 1,
     n: number = 100
-): Generator<ComplexNumber> {
+): Generator<ComplexInterface> {
     const ddt = TWOPI / n;
     for (let i = 0; i < TWOPI; i += ddt) {
-        yield c.Sum(new ComplexNumber(Math.cos(i) * r, Math.sin(i) * r));
+        yield c.Sum(cxCoord(Math.cos(i) * r, Math.sin(i) * r));
     }
 }
 
 // TODO: transition to drawNGon
 // export function drawCircle(
 //     ctx: CanvasRenderingContext2D,
-//     c: ComplexNumber,
+//     c: ComplexInterface,
 //     r: number,
 //     cellSize: number,
 //     fill: string,
