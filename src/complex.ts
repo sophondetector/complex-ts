@@ -10,11 +10,13 @@ export interface Complex {
     Mul(z: Complex): Complex;
     Div(z: Complex): Complex;
     Exp(z: Complex): Complex;
+    Pow(exp: number): Complex;
+    NthRoots(n: number): Array<Complex>;
     Eq(z: Complex): boolean;
     Conj(): Complex;
     print(): string;
     printPolar(): string;
-    printCoord(): string;
+    printBoth(): string;
 }
 
 function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
@@ -43,24 +45,39 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
             throw Error("Exp not implemented");
         },
 
-        Conj(): Complex {
-            return coordC(this.x, -this.y);
+        Pow(exp: number): Complex {
+            if (exp === 0) {
+                return coordC(1);
+            }
+            var ans = coordC(this.x, this.y);
+            for (let i = 1; i < exp; i++) {
+                ans = ans.Mul(this);
+            }
+            return ans;
+        },
+
+        NthRoots(n: number): Array<Complex> {
+            throw new Error("nth roots not implemented");
         },
 
         Eq(z: Complex): boolean {
             return z.x === this.x && z.y === this.y;
         },
 
+        Conj(): Complex {
+            return coordC(this.x, -this.y);
+        },
+
         print(): string {
-            return `${this.printCoord()} | ${this.printPolar()}`;
+            return `${this.x} ${this.y < 0 ? "-" : "+"} ${Math.abs(this.y)} j`;
         },
 
         printPolar(): string {
             return `(${this.r})cis(${this.th})`;
         },
 
-        printCoord(): string {
-            return `${this.x} ${this.y < 0 ? "-" : "+"} i${this.y}`;
+        printBoth(): string {
+            return `${this.print()} | ${this.printPolar()}`;
         },
     };
 }

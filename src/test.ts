@@ -18,7 +18,12 @@ for (let i = 0; i < 8; i++) {
     console.log(JSON.stringify(zc, undefined, " "), "\n");
 }
 
-console.log("----");
-
 const a = coordC(1, 1);
-console.log(a.print(), "->", a.Conj().print());
+console.log("----");
+console.log(a.print(), "Conj->", a.Conj().print());
+
+console.log("----");
+console.log(a.print(), "Pow(2)->", a.Pow(2).print());
+
+console.log("----");
+console.log(a.print(), "Pow(5)->", a.Pow(5).print());
