@@ -1,88 +1,73 @@
 export const TWOPI = 2 * Math.PI;
 export const ROOT2 = Math.sqrt(2);
 
-interface PolarInput {
-    r: number;
-    th: number;
-}
-
-interface CoordInput {
-    x: number;
-    y: number;
-}
-
-export class Coord implements CoordInput {
-    x: number;
-    y: number;
-
-    /**
-     * your classic Coord vector; if y is not given assumed to = x
-     * @param x x dimension
-     * @param y y dimension
-     */
-    constructor(x: number, y?: number) {
-        this.x = x;
-        this.y = y ?? x;
-    }
-}
-
-// TODO: implement Polar/ComplexInput
-interface ComplexInterface {
+export interface ComplexInterface {
     x: number;
     y: number;
     r: number;
     th: number;
-    Sum(z: ComplexNumber): ComplexNumber;
-    Mul(z: ComplexNumber): ComplexNumber;
-    Div(z: ComplexNumber): ComplexNumber;
-    Exp(z: ComplexNumber): ComplexNumber;
+    Sum(z: ComplexInterface): ComplexInterface;
+    Mul(z: ComplexInterface): ComplexInterface;
+    Div(z: ComplexInterface): ComplexInterface;
+    Exp(z: ComplexInterface): ComplexInterface;
+    Eq(z: ComplexInterface): boolean;
     print(): string;
     printPolar(): string;
-    printCoords(): string;
+    printCoord(): string;
 }
 
-// TODO: make ComplexNumber props read only
-export class ComplexNumber implements ComplexInterface {
-    x: number;
-    y: number;
-    r: number;
-    th: number;
+function _complexFactory(
+    a: number,
+    b: number,
+    isPolar: boolean
+): ComplexInterface {
+    return {
+        x: isPolar ? a * Math.cos(b) : a,
+        y: isPolar ? b * Math.sin(b) : b,
+        r: isPolar ? a : Math.sqrt(a * a + b * b),
+        th: isPolar ? b : Math.atan(b / a),
 
-    constructor(x: number, y: number) {
-        this.x = x;
-        this.y = y;
-        this.r = Math.sqrt(x * x + y * y);
-        this.th = Math.atan(y / x);
-    }
+        Sum(z: ComplexInterface): ComplexInterface {
+            return cxCoord(this.x + z.x, this.y + z.y);
+        },
 
-    print() {
-        return `${this.printCoords()} | ${this.printPolar()}`;
-    }
+        Mul(z: ComplexInterface): ComplexInterface {
+            return cxCoord(
+                this.x * z.x - this.y * z.y,
+                this.x * z.y + this.y * z.x
+            );
+        },
 
-    printCoords() {
-        return `<${this.x} + i${this.y}>`;
-    }
+        Div(z: ComplexInterface): ComplexInterface {
+            return cxPolar(this.r / z.r, this.th - z.th);
+        },
 
-    printPolar() {
-        return `<${this.r}cis( ${this.th})>`;
-    }
+        Exp(z: ComplexInterface): ComplexInterface {
+            throw Error("Exp not implemented");
+        },
 
-    Sum(z: ComplexNumber): ComplexNumber {
-        return new ComplexNumber(this.x + z.x, this.y + z.y);
-    }
+        Eq(z: ComplexInterface): boolean {
+            return z.x === this.x && z.y === this.y;
+        },
 
-    Mul(z: ComplexNumber): ComplexNumber {
-        return new ComplexNumber(
-            this.x * z.x - this.y * z.y,
-            this.x * z.y + this.y * z.x
-        );
-    }
+        print(): string {
+            return `${this.printCoord()} | ${this.printPolar()}`;
+        },
 
-    Div(z: ComplexNumber): ComplexNumber {
-        throw new Error("Div not implemented");
-    }
+        printPolar(): string {
+            return `(${this.r})cis(${this.th})`;
+        },
 
-    Exp(z: ComplexNumber): ComplexNumber {
-        throw new Error("Exp not implemented");
-    }
+        printCoord(): string {
+            return `${this.x} ${this.y < 0 ? "-" : "+"} i${this.y}`;
+        },
+    };
+}
+
+export function cxPolar(th: number, r: number = 1): ComplexInterface {
+    return _complexFactory(r, th, true);
+}
+
+export function cxCoord(x: number, y: number = 0): ComplexInterface {
+    return _complexFactory(x, y, false);
 }

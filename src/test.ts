@@ -1,19 +1,19 @@
-// import { ComplexNumber, ROOT2, complexMulti } from "./complex";
+import { cxCoord, cxPolar, TWOPI } from "./complex.js";
 
-//TODO: make a test framework for God's sake
-// export function testComplexMutli(): void {
-//     const a = new ComplexNumber(1, -5);
-//     const b = new ComplexNumber(ROOT2 / 2, ROOT2 / 2);
-//     const c = new ComplexNumber(-1, -7);
-//     const d = new ComplexNumber(1, 1);
-//     const arr = [a, b, c, d];
+for (let i = 0; i < 8; i++) {
+    const th = i * (TWOPI / 8);
+    const zp = cxPolar(1, th);
+    console.log(`INPUT: ${th}, 1`);
+    console.log(JSON.stringify(zp, undefined, " "), "\n");
+}
 
-//     for (let i = 0; i < arr.length; i++) {
-//         let a = arr[i];
-//         for (let j = 0; j < arr.length; j++) {
-//             let b = arr[j];
-//             let ans = complexMulti(a, b);
-//             console.log(`${a.asStr()} x ${b.asStr()} = ${ans.asStr()}`);
-//         }
-//     }
-// }
+console.log("\n\n\n");
+
+for (let i = 0; i < 8; i++) {
+    const th = i * (TWOPI / 8);
+    const cth = Math.cos(th);
+    const sth = Math.sin(th);
+    const zc = cxCoord(Math.cos(th), Math.sin(th));
+    console.log(`INPUT: ${cth}, ${sth}`);
+    console.log(JSON.stringify(zc, undefined, " "), "\n");
+}
