@@ -1,4 +1,4 @@
-import { cxCoord, cxPolar, ROOT2, TWOPI } from "./complex.js";
+import { cxCoord, cxPolar, TWOPI } from "./complex.js";
 
 for (let i = 0; i < 8; i++) {
     const th = i * (TWOPI / 8);

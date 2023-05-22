@@ -16,28 +16,16 @@ export interface ComplexInterface {
     printCoord(): string;
 }
 
-function _printPolar(z: ComplexInterface) {
-    return `${z.r} cis(${z.th})`;
-}
-
-function _printCoord(z: ComplexInterface) {
-    return `${z.x} + i${z.y}`;
-}
-
-function _print(z: ComplexInterface) {
-    return `${_printCoord(z)} | ${_printPolar(z)}`;
-}
-
-function _eq(z: ComplexInterface, w: ComplexInterface): boolean {
-    return z.x === w.x && z.y === w.y;
-}
-
-export function cxPolar(r: number, th: number): ComplexInterface {
+function _complexFactory(
+    a: number,
+    b: number,
+    isPolar: boolean
+): ComplexInterface {
     return {
-        x: Math.cos(th),
-        y: Math.sin(th),
-        r: r,
-        th: th,
+        x: isPolar ? a * Math.cos(b) : a,
+        y: isPolar ? b * Math.sin(b) : b,
+        r: isPolar ? a : Math.sqrt(a * a + b * b),
+        th: isPolar ? b : Math.atan(b / a),
 
         Sum(z: ComplexInterface): ComplexInterface {
             return cxCoord(this.x + z.x, this.y + z.y);
@@ -59,63 +47,27 @@ export function cxPolar(r: number, th: number): ComplexInterface {
         },
 
         Eq(z: ComplexInterface): boolean {
-            return _eq(this, z);
+            return z.x === this.x && z.y === this.y;
         },
 
         print(): string {
-            return _print(this);
+            return `${this.printCoord()} | ${this.printPolar()}`;
         },
 
         printPolar(): string {
-            return _printPolar(this);
+            return `(${this.r})cis(${this.th})`;
         },
 
         printCoord(): string {
-            return _printCoord(this);
+            return `${this.x} ${this.y < 0 ? "-" : "+"} i${this.y}`;
         },
     };
 }
 
-export function cxCoord(x: number, y: number): ComplexInterface {
-    return {
-        x: x,
-        y: y,
-        r: Math.sqrt(x * x + y * y),
-        th: Math.atan(y / x),
+export function cxPolar(th: number, r: number = 1): ComplexInterface {
+    return _complexFactory(r, th, true);
+}
 
-        Sum(z: ComplexInterface): ComplexInterface {
-            return cxCoord(this.x + z.x, this.y + z.y);
-        },
-
-        Mul(z: ComplexInterface): ComplexInterface {
-            return cxCoord(
-                this.x * z.x - this.y * z.y,
-                this.x * z.y + this.y * z.x
-            );
-        },
-
-        Div(z: ComplexInterface): ComplexInterface {
-            return cxPolar(this.r / z.r, this.th - z.th);
-        },
-
-        Exp(z: ComplexInterface): ComplexInterface {
-            throw Error("Exp not implemented");
-        },
-
-        Eq(z: ComplexInterface): boolean {
-            return _eq(this, z);
-        },
-
-        print(): string {
-            return _print(this);
-        },
-
-        printPolar(): string {
-            return _printPolar(this);
-        },
-
-        printCoord(): string {
-            return _printCoord(this);
-        },
-    };
+export function cxCoord(x: number, y: number = 0): ComplexInterface {
+    return _complexFactory(x, y, false);
 }

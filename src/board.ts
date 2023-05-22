@@ -1,6 +1,6 @@
-import { Coord } from "./complex.js";
-import { drawLine } from "./drawing.js";
+import { drawLine, Coord } from "./drawing.js";
 
+// TODO convert Cell to interface
 // contains basic board and cell types
 class Cell {
     state: number;
@@ -17,6 +17,8 @@ class Cell {
     }
 }
 
+// TODO convert Board to interface
+// TODO implement BoardOpts interface
 export class Board {
     ctx: CanvasRenderingContext2D;
     res: number;
@@ -83,7 +85,7 @@ export class Board {
      * @param pixelCoords the coordinate pixels that point to some cell
      * @returns Coord rep of the cells whole number cell coordinates
      */
-    _coordsFromPixels(pixelCoords: Coord): Coord {
+    private _coordsFromPixels(pixelCoords: Coord): Coord {
         return {
             x: Math.floor(pixelCoords.x / this.cRes),
             y: Math.floor(pixelCoords.y / this.cRes),

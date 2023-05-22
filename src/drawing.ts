@@ -1,6 +1,6 @@
-import { cxCoord, TWOPI, ROOT2, ComplexInterface } from "./complex.js";
+import { cxCoord, TWOPI, ComplexInterface } from "./complex.js";
 
-interface Coord {
+export interface Coord {
     x: number;
     y: number;
 }
@@ -33,23 +33,6 @@ export function* plotNGon(
         yield c.Sum(cxCoord(Math.cos(i) * r, Math.sin(i) * r));
     }
 }
-
-// TODO: transition to drawNGon
-// export function drawCircle(
-//     ctx: CanvasRenderingContext2D,
-//     c: ComplexInterface,
-//     r: number,
-//     cellSize: number,
-//     fill: string,
-//     spread: number = 1
-// ): void {
-//     ctx.fillStyle = fill;
-//     const drawNum = (TWOPI * r) / (ROOT2 * spread * cellSize);
-//     for (const Coord of plotCircle(r, drawNum)) {
-//         const loc = cxSum(Coord, c);
-//         ctx.fillRect(loc.x, loc.y, cellSize, cellSize);
-//     }
-// }
 
 export function testDraw(ctx) {
     for (let i = 0; i < 4; i++) {
