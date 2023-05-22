@@ -2,7 +2,7 @@ import math
 import json
 
 OUTPUT = "lib/validation-data.json"
-NUM = 8
+NUM = 16
 
 
 def c_round(z: complex, ndigits: int = 5) -> complex:
@@ -63,7 +63,7 @@ def main() -> int:
     d = (2 * math.pi) / NUM
     for i in range(NUM):
         _id = i * d
-        _jd = -i * d
+        _jd = -(i + 5) * d
 
         z = complex(math.cos(_id), math.sin(_id))
         w = complex(math.cos(_jd), math.sin(_jd))
