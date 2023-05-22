@@ -1,4 +1,4 @@
-import { cxCoord, TWOPI, ComplexInterface } from "./complex.js";
+import { coordC, TWOPI, Complex } from "./complex.js";
 
 export interface Coord {
     x: number;
@@ -33,13 +33,13 @@ export function resetCanvas(
 }
 
 export function* plotNGon(
-    c: ComplexInterface,
+    c: Complex,
     r: number = 1,
     n: number = 100
-): Generator<ComplexInterface> {
+): Generator<Complex> {
     const ddt = TWOPI / n;
     for (let i = 0; i < TWOPI; i += ddt) {
-        yield c.Sum(cxCoord(Math.cos(i) * r, Math.sin(i) * r));
+        yield c.Sum(coordC(Math.cos(i) * r, Math.sin(i) * r));
     }
 }
 

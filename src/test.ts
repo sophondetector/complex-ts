@@ -1,8 +1,8 @@
-import { cxCoord, cxPolar, TWOPI } from "./complex.js";
+import { coordC, polarC, TWOPI } from "./complex.js";
 
 for (let i = 0; i < 8; i++) {
     const th = i * (TWOPI / 8);
-    const zp = cxPolar(1, th);
+    const zp = polarC(1, th);
     console.log(`INPUT: ${th}, 1`);
     console.log(JSON.stringify(zp, undefined, " "), "\n");
 }
@@ -13,12 +13,12 @@ for (let i = 0; i < 8; i++) {
     const th = i * (TWOPI / 8);
     const cth = Math.cos(th);
     const sth = Math.sin(th);
-    const zc = cxCoord(Math.cos(th), Math.sin(th));
+    const zc = coordC(Math.cos(th), Math.sin(th));
     console.log(`INPUT: ${cth}, ${sth}`);
     console.log(JSON.stringify(zc, undefined, " "), "\n");
 }
 
-console.log("\n\n\n");
+console.log("----");
 
-const a = cxCoord(1, 1);
+const a = coordC(1, 1);
 console.log(a.print(), "->", a.Conj().print());
