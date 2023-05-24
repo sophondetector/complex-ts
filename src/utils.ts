@@ -6,12 +6,12 @@ export function Q(s: string): Element {
     return res;
 }
 
-export function QQ(s: string): NodeListOf<Element> {
+export function QQ(s: string): Array<Element> {
     const res = document.querySelectorAll(s);
     if (!res) {
         throw new Error(`no selector ${s}`);
     }
-    return res;
+    return Array.from(res);
 }
 
 export function resetCanvas(
@@ -23,4 +23,16 @@ export function resetCanvas(
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, canvas_size, canvas_size);
     ctx.fillStyle = tmp;
+}
+
+/** if alt_id not passed, id prop defaults to label */
+export function createPanelButton(
+    label: string,
+    alt_id?: string,
+    parentSelector: string = "#control-panel"
+): void {
+    const bEle = document.createElement("button");
+    bEle.textContent = label;
+    bEle.id = alt_id ? alt_id : `${label}-button`;
+    Q(parentSelector).appendChild(bEle);
 }
