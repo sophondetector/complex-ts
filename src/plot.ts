@@ -1,6 +1,6 @@
 import { Q, QQ, resetCanvas, createPanelButton } from "./utils.js";
 import { Board } from "./board.js";
-import { xy, rcis, Complex, TWOPI } from "./complex.js";
+import { xy, rcis, TWOPI } from "./complex.js";
 
 const TITLE = "SchemeSchemePlotPlot";
 const BACKGROUND = "grey";
