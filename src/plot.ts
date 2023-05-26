@@ -11,7 +11,17 @@ const CENTER = xy(CANVAS_RES / 2, CANVAS_RES / 2);
 const app = Q("#app") as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
-const board = new Board(ctx, CANVAS_RES, GRID_LINE_NUM);
+const board = new Board(
+    ctx,
+    CANVAS_RES,
+    GRID_LINE_NUM,
+    undefined,
+    undefined,
+    undefined,
+    1,
+    false,
+    true
+);
 
 const plot = (f: CallableFunction) => {
     ctx.fillStyle = "red";
@@ -40,10 +50,12 @@ createPanelButton("polarPlot", () => {
 
 createPanelButton("reset", () => {
     resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
 });
 
 createPanelButton("grid", () => {
     board.toggleGrid();
+    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
 });
 
 window.addEventListener("load", () => {
