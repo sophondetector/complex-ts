@@ -30,30 +30,25 @@ const polarPlot = (zeta: CallableFunction) => {
     }
 };
 
-createPanelButton("plot");
-createPanelButton("reset");
-createPanelButton("grid");
+createPanelButton("plotXy", () => {
+    plot((x: number) => (x * x) / 1000);
+});
 
-Q("#reset-button").addEventListener("click", () => {
+createPanelButton("polarPlot", () => {
+    polarPlot((th: number) => rcis(300, th));
+});
+
+createPanelButton("reset", () => {
     resetCanvas(ctx, BACKGROUND, CANVAS_RES);
 });
 
-Q("#grid-button").addEventListener("click", () => {
+createPanelButton("grid", () => {
     board.toggleGrid();
 });
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
-
     ctx.fillStyle = "white";
-    ctx.fillRect(CENTER.x, CENTER.y, 2, 2);
-
-    const f = (x: number, a: number = 1000) => (x * x) / a;
-    const g = (th: number) => {
-        return rcis(300, th);
-    };
-
-    plot(f);
-    polarPlot(g);
+    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
     console.log(`loading done`);
 });

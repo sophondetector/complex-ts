@@ -28,11 +28,15 @@ export function resetCanvas(
 /** if alt_id not passed, id prop defaults to label */
 export function createPanelButton(
     label: string,
+    callback: () => void,
     alt_id?: string,
     parentSelector: string = "#control-panel"
 ): void {
     const bEle = document.createElement("button");
     bEle.textContent = label;
     bEle.id = alt_id ? alt_id : `${label}-button`;
+
     Q(parentSelector).appendChild(bEle);
+
+    bEle.addEventListener("click", callback);
 }
