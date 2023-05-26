@@ -22,23 +22,20 @@ export interface Complex {
 function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
     return {
         x: isPolar ? a * Math.cos(b) : a,
-        y: isPolar ? b * Math.sin(b) : b,
+        y: isPolar ? a * Math.sin(b) : b,
         r: isPolar ? a : Math.sqrt(a * a + b * b),
         th: isPolar ? b : Math.atan(b / a),
 
         Sum(z: Complex): Complex {
-            return coordC(this.x + z.x, this.y + z.y);
+            return xy(this.x + z.x, this.y + z.y);
         },
 
         Mul(z: Complex): Complex {
-            return coordC(
-                this.x * z.x - this.y * z.y,
-                this.x * z.y + this.y * z.x
-            );
+            return xy(this.x * z.x - this.y * z.y, this.x * z.y + this.y * z.x);
         },
 
         Div(z: Complex): Complex {
-            return polarC(this.r / z.r, this.th - z.th);
+            return rcis(this.r / z.r, this.th - z.th);
         },
 
         Exp(z: Complex): Complex {
@@ -47,9 +44,9 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
 
         Pow(exp: number): Complex {
             if (exp === 0) {
-                return coordC(1);
+                return xy(1);
             }
-            var ans = coordC(this.x, this.y);
+            var ans = xy(this.x, this.y);
             for (let i = 1; i < exp; i++) {
                 ans = ans.Mul(this);
             }
@@ -65,7 +62,7 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
         },
 
         Conj(): Complex {
-            return coordC(this.x, -this.y);
+            return xy(this.x, -this.y);
         },
 
         print(): string {
@@ -82,10 +79,10 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
     };
 }
 
-export function polarC(th: number, r: number = 1): Complex {
+export function rcis(r: number = 1, th: number = 0): Complex {
     return _complexFactory(r, th, true);
 }
 
-export function coordC(x: number, y: number = 0): Complex {
+export function xy(x: number = 0, y: number = 0): Complex {
     return _complexFactory(x, y, false);
 }
