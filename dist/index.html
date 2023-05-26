@@ -5,23 +5,24 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>complecxity</title>
+    <title class="title"></title>
     <link rel="stylesheet" href="style.css">
-    <script defer src="index.js" type="module"></script>
+    <!-- <script defer src="index.js" type="module"></script> -->
+    <script defer src="plot.js" type="module"></script>
 </head>
 
 <body>
 
-    <div class="row-flex">
+    <div class="row-flex" style="margin-top: 2px">
+
         <div id="control-panel" class="col-flex">
-            <h2>complecxity</h2>
-            <h3>Radius: <span id="show-radius"></span></h3>
-            <input type="range" min="1" max="500" value="100" class="slider" id="radius-input">
-            <button id="reset-button">Reset</button>
-            <button id="grid-button">Toggle Grid</button>
+            <h2 class="title"></h2>
         </div>
+
         <canvas id="app"></canvas>
+
     </div>
+
 </body>
 
 </html>
