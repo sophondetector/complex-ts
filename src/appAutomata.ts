@@ -1,7 +1,8 @@
-import { Q } from "./utils.js";
+import { Q, QQ, createPanelButton, resetCanvas } from "./utils.js";
 import { Board } from "./board.js";
-// import { testDraw } from "./drawing.js";
+import { xy } from "./complex.js";
 
+const TITLE = "automatamata";
 var CELL_FILL: string | CanvasGradient = "lightblue";
 const CELL_NUM = 20;
 const CANVAS_RES = 800;
@@ -9,20 +10,15 @@ const BACKGROUND = "grey";
 const GRID_PRIMARY = "rgba(255, 255, 255, 700)";
 const GRID_WIDTH = 1;
 const GRID_MARGIN = true;
-
-var RADIUS = 100;
+const CENTER = xy(CANVAS_RES / 2, CANVAS_RES / 2);
 
 const app = Q("#app") as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 
-const getGrad = () => {
-    const g = ctx.createLinearGradient(0, 0, CANVAS_RES, CANVAS_RES);
-    g.addColorStop(0.0, "green");
-    g.addColorStop(1.0, "blue");
-    return g;
-};
-CELL_FILL = getGrad();
+CELL_FILL = ctx.createLinearGradient(0, 0, CANVAS_RES, CANVAS_RES);
+CELL_FILL.addColorStop(0.0, "green");
+CELL_FILL.addColorStop(1.0, "blue");
 
 const board = new Board(
     ctx,
@@ -36,30 +32,21 @@ const board = new Board(
     false
 );
 
-Q("#reset-button").addEventListener("click", () => {
-    board.toggleGrid();
-    board.reset();
-    board.toggleGrid();
+createPanelButton("reset", () => {
+    resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
 });
 
-Q("#grid-button").addEventListener("click", () => {
+createPanelButton("grid", () => {
     board.toggleGrid();
+    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
 });
-
-Q("#radius-input").oninput = function () {
-    RADIUS = this.value;
-    Q("#show-radius").textContent = `${RADIUS}`;
-};
 
 app.addEventListener("click", (e) => {
     board.fillCellPx({ x: e.offsetX, y: e.offsetY });
 });
 
 window.addEventListener("load", () => {
-    Q("#show-radius").textContent = `${RADIUS}`;
-
-    // testDraw(ctx);
-    // ctx.stroke(new Path2D("M10 10 h 80 v 80 h -80 Z"));
-
+    QQ(".title").forEach((n) => (n.textContent = TITLE));
     console.log(`loading done`);
 });
