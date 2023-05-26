@@ -1,6 +1,6 @@
 import { Q, QQ, resetCanvas, createPanelButton } from "./utils.js";
 import { Board } from "./board.js";
-import { xy, rcis, TWOPI } from "./complex.js";
+import { xy, rcis, TWOPI, Complex } from "./complex.js";
 
 const TITLE = "SchemeSchemePlotPlot";
 const BACKGROUND = "grey";
@@ -23,18 +23,18 @@ const board = new Board(
     true
 );
 
-const plot = (f: CallableFunction) => {
+const plot = (f: (x: number) => number) => {
     ctx.fillStyle = "red";
     for (var i = 0; i < CANVAS_RES; i++) {
         ctx.fillRect(i, CANVAS_RES - f(i), 1, 1);
     }
 };
 
-const polarPlot = (zeta: CallableFunction) => {
+const polarPlot = (g: (th: number) => Complex) => {
     ctx.fillStyle = "blue";
     const dthdt = TWOPI / 1000;
     for (let th = 0; th < TWOPI; th += dthdt) {
-        const inner = zeta(th).Conj();
+        const inner = g(th).Conj();
         const ans = CENTER.Sum(inner);
         ctx.fillRect(ans.x, ans.y, 2, 2);
     }
