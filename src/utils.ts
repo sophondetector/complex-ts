@@ -25,7 +25,7 @@ export function resetCanvas(
     ctx.fillStyle = tmp;
 }
 
-/** if alt_id not passed, id prop defaults to label */
+/** if altId not passed, id prop defaults to label */
 export function createPanelButton(
     label: string,
     callback: () => void,
