@@ -64,7 +64,7 @@ createPanelButton("plot nth roots", () => {
     const n = 3;
     const c = rcis(27000000, 0);
     console.log(`the ${n}th roots of ${c.print()} are:`);
-    c.NthRoots(n).forEach((w) => {
+    c.NthRootsArr(n).forEach((w) => {
         console.log(w.print());
         const s = CENTER.Sum(w);
         ctx.fillRect(s.x, s.y, 6, 6);

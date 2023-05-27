@@ -11,7 +11,8 @@ export interface Complex {
     Div(z: Complex): Complex;
     Exp(z: Complex): Complex;
     Pow(exp: number): Complex;
-    NthRoots(n: number): Array<Complex>;
+    NthRoots(n: number): Generator<Complex>;
+    NthRootsArr(n: number): Array<Complex>;
     Eq(z: Complex): boolean;
     Conj(): Complex;
     print(): string;
@@ -56,14 +57,16 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
             return ans;
         },
 
-        NthRoots(n: number): Array<Complex> {
-            const acc = [];
+        *NthRoots(n: number): Generator<Complex> {
             const start = this.th / n;
             const r = Math.pow(this.r, 1 / n);
             for (let k = 0; k < n; k++) {
-                acc.push(rcis(r, start + (k * TWOPI) / n));
+                yield rcis(r, start + (k * TWOPI) / n);
             }
-            return acc;
+        },
+
+        NthRootsArr(n: number): Array<Complex> {
+            return Array.from(this.NthRoots(n));
         },
 
         Eq(z: Complex): boolean {
