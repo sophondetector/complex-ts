@@ -1,12 +1,12 @@
 import { Q, QQ, resetCanvas, createPanelButton } from "./utils.js";
 import { Board } from "./board.js";
-import { xy, rcis, TWOPI, Complex } from "./complex.js";
+import { abi, rcis, TWOPI, Complex } from "./complex.js";
 
 const TITLE = "SchemeSchemePlotPlot";
 const BACKGROUND = "grey";
 const GRID_LINE_NUM = 20;
 const CANVAS_RES = 800;
-const CENTER = xy(CANVAS_RES / 2, CANVAS_RES / 2);
+const CENTER = abi(CANVAS_RES / 2, CANVAS_RES / 2);
 
 const app = Q("#app") as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
@@ -48,17 +48,33 @@ createPanelButton("polarPlot", () => {
     polarPlot((th: number) => rcis(300, th));
 });
 
-createPanelButton("reset", () => {
-    resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+createPanelButton("plot nth roots", () => {
     const tmp = ctx.fillStyle;
-    ctx.fillStyle = "white";
-    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+    ctx.fillStyle = "darkred";
+
+    const n = 3;
+    const c = rcis(27000000, 0);
+    console.log(`the ${n}th roots of ${c.print()} are:`);
+    c.NthRoots(n).forEach((w) => {
+        console.log(w.print());
+        const s = CENTER.Sum(w);
+        ctx.fillRect(s.x, s.y, 6, 6);
+    });
+
     ctx.fillStyle = tmp;
 });
 
 createPanelButton("grid", () => {
     board.toggleGrid();
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+});
+
+createPanelButton("reset", () => {
+    resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+    const tmp = ctx.fillStyle;
+    ctx.fillStyle = "white";
+    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+    ctx.fillStyle = tmp;
 });
 
 window.addEventListener("load", () => {

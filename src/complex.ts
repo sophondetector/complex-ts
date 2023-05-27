@@ -27,11 +27,14 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
         th: isPolar ? b : Math.atan(b / a),
 
         Sum(z: Complex): Complex {
-            return xy(this.x + z.x, this.y + z.y);
+            return abi(this.x + z.x, this.y + z.y);
         },
 
         Mul(z: Complex): Complex {
-            return xy(this.x * z.x - this.y * z.y, this.x * z.y + this.y * z.x);
+            return abi(
+                this.x * z.x - this.y * z.y,
+                this.x * z.y + this.y * z.x
+            );
         },
 
         Div(z: Complex): Complex {
@@ -44,9 +47,9 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
 
         Pow(exp: number): Complex {
             if (exp === 0) {
-                return xy(1);
+                return abi(1);
             }
-            var ans = xy(this.x, this.y);
+            var ans = abi(this.x, this.y);
             for (let i = 1; i < exp; i++) {
                 ans = ans.Mul(this);
             }
@@ -54,7 +57,13 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
         },
 
         NthRoots(n: number): Array<Complex> {
-            throw new Error("nth roots not implemented");
+            const acc = [];
+            const start = this.th / n;
+            const r = Math.pow(this.r, 1 / n);
+            for (let k = 0; k < n; k++) {
+                acc.push(rcis(r, start + (k * TWOPI) / n));
+            }
+            return acc;
         },
 
         Eq(z: Complex): boolean {
@@ -62,7 +71,7 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
         },
 
         Conj(): Complex {
-            return xy(this.x, -this.y);
+            return abi(this.x, -this.y);
         },
 
         print(): string {
@@ -83,6 +92,6 @@ export function rcis(r: number = 1, th: number = 0): Complex {
     return _complexFactory(r, th, true);
 }
 
-export function xy(x: number = 0, y: number = 0): Complex {
+export function abi(x: number = 0, y: number = 0): Complex {
     return _complexFactory(x, y, false);
 }
