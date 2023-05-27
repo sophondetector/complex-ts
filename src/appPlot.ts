@@ -5,7 +5,7 @@ import { xy, rcis, TWOPI, Complex } from "./complex.js";
 const TITLE = "SchemeSchemePlotPlot";
 const BACKGROUND = "grey";
 const GRID_LINE_NUM = 20;
-const CANVAS_RES = 700;
+const CANVAS_RES = 800;
 const CENTER = xy(CANVAS_RES / 2, CANVAS_RES / 2);
 
 const app = Q("#app") as HTMLCanvasElement;
@@ -50,7 +50,10 @@ createPanelButton("polarPlot", () => {
 
 createPanelButton("reset", () => {
     resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+    const tmp = ctx.fillStyle;
+    ctx.fillStyle = "white";
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+    ctx.fillStyle = tmp;
 });
 
 createPanelButton("grid", () => {
@@ -60,6 +63,7 @@ createPanelButton("grid", () => {
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
+    app.style.backgroundColor = BACKGROUND;
     ctx.fillStyle = "white";
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
     console.log(`loading done`);

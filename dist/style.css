@@ -1,6 +1,6 @@
 * {
-    font-family: serif;
-    margin: 1rem;
+    font-family: monospace;
+    margin: .5rem;
     background-color: lightgrey;
 }
 
@@ -8,25 +8,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    max-width: 100ch;
-}
-
-li {
-    display: inline;
-    margin: 1rem;
-}
-
-canvas {
-    border: .5rem;
-    border-color: black;
-    border-style: solid;
-    background-color: grey;
+    margin: 0;
 }
 
 .row-flex {
@@ -36,6 +18,12 @@ canvas {
 .col-flex {
     display: flex;
     flex-direction: column;
+}
+
+canvas#app {
+    border: .5rem;
+    border-color: black;
+    border-style: solid;
 }
 
 #control-panel {

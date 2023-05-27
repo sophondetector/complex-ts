@@ -5,7 +5,7 @@ import { xy } from "./complex.js";
 const TITLE = "automatamata";
 var CELL_FILL: string | CanvasGradient = "lightblue";
 const CELL_NUM = 20;
-const CANVAS_RES = 800;
+const CANVAS_RES = 900;
 const BACKGROUND = "grey";
 const GRID_PRIMARY = "rgba(255, 255, 255, 700)";
 const GRID_WIDTH = 1;
@@ -48,5 +48,6 @@ app.addEventListener("click", (e) => {
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
+    app.style.backgroundColor = BACKGROUND;
     console.log(`loading done`);
 });
