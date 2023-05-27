@@ -29,12 +29,12 @@ export function resetCanvas(
 export function createPanelButton(
     label: string,
     callback: () => void,
-    alt_id?: string,
+    altId?: string,
     parentSelector: string = "#control-panel"
 ): void {
     const bEle = document.createElement("button");
     bEle.textContent = label;
-    bEle.id = alt_id ? alt_id : `${label}-button`;
+    bEle.id = altId ? altId : `${label}-button`;
 
     Q(parentSelector).appendChild(bEle);
 
