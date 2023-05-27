@@ -24,11 +24,11 @@ export function drawLine(
 export function resetCanvas(
     ctx: CanvasRenderingContext2D,
     background: string | CanvasGradient,
-    canvas_size: number
+    canvasSize: number
 ): void {
     const tmp = ctx.fillStyle;
     ctx.fillStyle = background;
-    ctx.fillRect(0, 0, canvas_size, canvas_size);
+    ctx.fillRect(0, 0, canvasSize, canvasSize);
     ctx.fillStyle = tmp;
 }
 
