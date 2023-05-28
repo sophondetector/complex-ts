@@ -1,5 +1,5 @@
 import { abi, rcis } from "../src/complex";
-import { describe, assert, it } from "../node_modules/vitest";
+import { describe, expect, it } from "../node_modules/vitest";
 
 const ROOT2 = Math.sqrt(2);
 const ROOT3 = Math.sqrt(3);
@@ -26,38 +26,38 @@ describe("method-tests", () => {
     it("Conj", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const z = w.Conj();
-        assert(w.x === z.x && w.y === -z.y);
+        expect(w.x === z.x && w.y === -z.y);
     });
 
     it("Mul", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const z = abi(1 / 2, ROOT3 / 2);
         const ans = w.Mul(z);
-        assert(closeEq(ans.r, w.r * z.r));
-        assert(closeEq(ans.th, w.th + z.th));
+        expect(closeEq(ans.r, w.r * z.r));
+        expect(closeEq(ans.th, w.th + z.th));
     });
 
     it("Div", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const z = abi(1 / 2, ROOT3 / 2);
         const ans = w.Div(z);
-        assert(closeEq(ans.r, w.r / z.r));
-        assert(closeEq(ans.th, w.th - z.th));
+        expect(closeEq(ans.r, w.r / z.r));
+        expect(closeEq(ans.th, w.th - z.th));
     });
 
     it("Sum", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const z = abi(1 / 2, ROOT3 / 2);
         const ans = w.Sum(z);
-        assert(closeEq(ans.x, w.x + z.x));
-        assert(closeEq(ans.y, w.y + z.y));
+        expect(closeEq(ans.x, w.x + z.x));
+        expect(closeEq(ans.y, w.y + z.y));
     });
 
     it("Pow", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const ans = w.Pow(4);
-        assert(closeEq(ans.x, -1));
-        assert(closeEq(ans.y, 0));
+        expect(closeEq(ans.x, -1));
+        expect(closeEq(ans.y, 0));
     });
 
     it("Exp", () => {
