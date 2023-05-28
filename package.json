@@ -5,7 +5,8 @@
   "description": "a complex number graphing app",
   "main": "dist/appPlot.js",
   "scripts": {
-    "test": "vitest"
+    "test": "vitest",
+    "test-data": "python create-test-data.py"
   },
   "author": "sophondetector",
   "license": "ISC",
