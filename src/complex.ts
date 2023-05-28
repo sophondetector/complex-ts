@@ -11,13 +11,14 @@ export interface Complex {
     Div(z: Complex): Complex;
     Exp(z: Complex): Complex;
     Pow(exp: number): Complex;
-    NthRoots(n: number): Generator<Complex>;
-    NthRootsArr(n: number): Array<Complex>;
+    NthRoots(n: number, asGen?: boolean): Generator<Complex> | Array<Complex>;
+    _NthRootsGen(n: number): Generator<Complex>;
+    _NthRootsArr(n: number): Array<Complex>;
     Eq(z: Complex): boolean;
     Conj(): Complex;
-    print(): string;
-    printPolar(): string;
-    printBoth(): string;
+    print(asPolar?: boolean): string;
+    _printPolar(): string;
+    _printCoord(): string;
 }
 
 function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
@@ -57,7 +58,14 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
             return ans;
         },
 
-        *NthRoots(n: number): Generator<Complex> {
+        NthRoots(
+            n: number,
+            asGen: boolean = false
+        ): Generator<Complex> | Array<Complex> {
+            return asGen ? this._NthRootsGen(n) : this._NthRootsArr(n);
+        },
+
+        *_NthRootsGen(n: number): Generator<Complex> {
             const start = this.th / n;
             const r = Math.pow(this.r, 1 / n);
             for (let k = 0; k < n; k++) {
@@ -65,8 +73,8 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
             }
         },
 
-        NthRootsArr(n: number): Array<Complex> {
-            return Array.from(this.NthRoots(n));
+        _NthRootsArr(n: number): Array<Complex> {
+            return Array.from(this._NthRootsGen(n));
         },
 
         Eq(z: Complex): boolean {
@@ -77,16 +85,16 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
             return abi(this.x, -this.y);
         },
 
-        print(): string {
+        print(asPolar: boolean = false): string {
+            return asPolar ? this._printPolar() : this._printCoord();
+        },
+
+        _printCoord(): string {
             return `${this.x} ${this.y < 0 ? "-" : "+"} ${Math.abs(this.y)} j`;
         },
 
-        printPolar(): string {
+        _printPolar(): string {
             return `(${this.r})cis(${this.th})`;
-        },
-
-        printBoth(): string {
-            return `${this.print()} | ${this.printPolar()}`;
         },
     };
 }
