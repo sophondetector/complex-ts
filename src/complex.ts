@@ -43,6 +43,7 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
             return rcis(this.r / z.r, this.th - z.th);
         },
 
+        // @ts-ignore
         Exp(z: Complex): Complex {
             throw Error("Exp not implemented");
         },

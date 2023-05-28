@@ -3,13 +3,17 @@
   "name": "complex-ts",
   "version": "0.0.1",
   "description": "a complex number graphing app",
-  "main": "dist/index.js",
+  "main": "dist/appPlot.js",
   "scripts": {
-    "test": "node dist/test.js"
+    "test": "vitest",
+    "test-data": "python create-test-data.py"
   },
   "author": "sophondetector",
   "license": "ISC",
   "dependencies": {
     "tsc": "^2.0.4"
+  },
+  "devDependencies": {
+    "vitest": "^0.31.1"
   }
 }

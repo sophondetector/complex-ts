@@ -54,12 +54,23 @@ def get_div_result(z: complex, w: complex) -> dict:
     }
 
 
+def get_conj_result(z: complex) -> dict:
+    ans = z.conjugate()
+    return {
+        "test": f'{z}.conjugate()',
+        "z": c_as_dict(z),
+        "ans": c_as_dict(ans),
+    }
+
+
 def main() -> int:
     output = {
         "add": [],
         "mul": [],
         "div": [],
+        "conj": []
     }
+
     d = (2 * math.pi) / NUM
     for i in range(NUM):
         _id = i * d
@@ -71,6 +82,7 @@ def main() -> int:
         output["add"].append(get_add_result(z, w))
         output["mul"].append(get_mul_result(z, w))
         output["div"].append(get_div_result(z, w))
+        output["conj"].append(get_conj_result(z))
 
     with open(OUTPUT, 'w') as fh:
         json.dump(output, fh, indent=4)
