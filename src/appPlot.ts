@@ -1,12 +1,13 @@
 import { Q, QQ, resetCanvas, createPanelButton } from "./utils.js";
 import { Board } from "./board.js";
-import { xy, rcis, TWOPI, Complex } from "./complex.js";
+import { abi, rcis, TWOPI, Complex } from "./complex.js";
 
-const TITLE = "SchemeSchemePlotPlot";
+const TITLE = "SchemePlot";
 const BACKGROUND = "grey";
 const GRID_LINE_NUM = 20;
-const CANVAS_RES = 800;
-const CENTER = xy(CANVAS_RES / 2, CANVAS_RES / 2);
+const CANVAS_RES = 900;
+const CENTER = abi(CANVAS_RES / 2, CANVAS_RES / 2);
+const DEFAULT_COLOR = "white";
 
 const app = Q("#app") as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
@@ -24,20 +25,28 @@ const board = new Board(
 );
 
 const plot = (f: (x: number) => number) => {
+    const tmp = ctx.fillStyle;
     ctx.fillStyle = "red";
+
     for (var i = 0; i < CANVAS_RES; i++) {
         ctx.fillRect(i, CANVAS_RES - f(i), 1, 1);
     }
+
+    ctx.fillStyle = tmp;
 };
 
 const polarPlot = (g: (th: number) => Complex) => {
+    const tmp = ctx.fillStyle;
     ctx.fillStyle = "blue";
+
     const dthdt = TWOPI / 1000;
     for (let th = 0; th < TWOPI; th += dthdt) {
         const inner = g(th).Conj();
         const ans = CENTER.Sum(inner);
         ctx.fillRect(ans.x, ans.y, 2, 2);
     }
+
+    ctx.fillStyle = tmp;
 };
 
 createPanelButton("plotXy", () => {
@@ -48,11 +57,19 @@ createPanelButton("polarPlot", () => {
     polarPlot((th: number) => rcis(300, th));
 });
 
-createPanelButton("reset", () => {
-    resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+createPanelButton("plot nth roots", () => {
     const tmp = ctx.fillStyle;
-    ctx.fillStyle = "white";
-    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+    ctx.fillStyle = "darkred";
+
+    const n = 3;
+    const c = rcis(27000000, 0);
+    console.log(`the ${n}th roots of ${c.print()} are:`);
+    (c.NthRoots(n) as Array<Complex>).forEach((w) => {
+        console.log(w.print());
+        const s = CENTER.Sum(w);
+        ctx.fillRect(s.x, s.y, 6, 6);
+    });
+
     ctx.fillStyle = tmp;
 });
 
@@ -61,10 +78,18 @@ createPanelButton("grid", () => {
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
 });
 
+createPanelButton("reset", () => {
+    resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+    const tmp = ctx.fillStyle;
+    ctx.fillStyle = DEFAULT_COLOR;
+    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+    ctx.fillStyle = tmp;
+});
+
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
     app.style.backgroundColor = BACKGROUND;
-    ctx.fillStyle = "white";
+    ctx.fillStyle = DEFAULT_COLOR;
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
     console.log(`loading done`);
 });

@@ -1,4 +1,4 @@
-import { xy, rcis, TWOPI } from "./complex.js";
+import { abi, rcis, TWOPI } from "./complex.js";
 
 for (let i = 0; i < 8; i++) {
     const th = i * (TWOPI / 8);
@@ -13,12 +13,12 @@ for (let i = 0; i < 8; i++) {
     const th = i * (TWOPI / 8);
     const cth = Math.cos(th);
     const sth = Math.sin(th);
-    const zc = xy(Math.cos(th), Math.sin(th));
+    const zc = abi(Math.cos(th), Math.sin(th));
     console.log(`INPUT: ${cth}, ${sth}`);
     console.log(JSON.stringify(zc, undefined, " "), "\n");
 }
 
-const a = xy(1, 1);
+const a = abi(1, 1);
 console.log("----");
 console.log(a.print(), "Conj->", a.Conj().print());
 

@@ -1,6 +1,6 @@
 import { Q, QQ, createPanelButton, resetCanvas } from "./utils.js";
 import { Board } from "./board.js";
-import { xy } from "./complex.js";
+import { abi } from "./complex.js";
 
 const TITLE = "automatamata";
 var CELL_FILL: string | CanvasGradient = "lightblue";
@@ -10,7 +10,7 @@ const BACKGROUND = "grey";
 const GRID_PRIMARY = "rgba(255, 255, 255, 700)";
 const GRID_WIDTH = 1;
 const GRID_MARGIN = true;
-const CENTER = xy(CANVAS_RES / 2, CANVAS_RES / 2);
+const CENTER = abi(CANVAS_RES / 2, CANVAS_RES / 2);
 
 const app = Q("#app") as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;

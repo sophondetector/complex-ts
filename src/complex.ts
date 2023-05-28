@@ -11,12 +11,14 @@ export interface Complex {
     Div(z: Complex): Complex;
     Exp(z: Complex): Complex;
     Pow(exp: number): Complex;
-    NthRoots(n: number): Array<Complex>;
+    NthRoots(n: number, asGen?: boolean): Generator<Complex> | Array<Complex>;
+    _NthRootsGen(n: number): Generator<Complex>;
+    _NthRootsArr(n: number): Array<Complex>;
     Eq(z: Complex): boolean;
     Conj(): Complex;
-    print(): string;
-    printPolar(): string;
-    printBoth(): string;
+    print(asPolar?: boolean): string;
+    _printPolar(): string;
+    _printCoord(): string;
 }
 
 function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
@@ -27,11 +29,14 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
         th: isPolar ? b : Math.atan(b / a),
 
         Sum(z: Complex): Complex {
-            return xy(this.x + z.x, this.y + z.y);
+            return abi(this.x + z.x, this.y + z.y);
         },
 
         Mul(z: Complex): Complex {
-            return xy(this.x * z.x - this.y * z.y, this.x * z.y + this.y * z.x);
+            return abi(
+                this.x * z.x - this.y * z.y,
+                this.x * z.y + this.y * z.x
+            );
         },
 
         Div(z: Complex): Complex {
@@ -44,17 +49,32 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
 
         Pow(exp: number): Complex {
             if (exp === 0) {
-                return xy(1);
+                return abi(1);
             }
-            var ans = xy(this.x, this.y);
+            var ans = abi(this.x, this.y);
             for (let i = 1; i < exp; i++) {
                 ans = ans.Mul(this);
             }
             return ans;
         },
 
-        NthRoots(n: number): Array<Complex> {
-            throw new Error("nth roots not implemented");
+        NthRoots(
+            n: number,
+            asGen: boolean = false
+        ): Generator<Complex> | Array<Complex> {
+            return asGen ? this._NthRootsGen(n) : this._NthRootsArr(n);
+        },
+
+        *_NthRootsGen(n: number): Generator<Complex> {
+            const start = this.th / n;
+            const r = Math.pow(this.r, 1 / n);
+            for (let k = 0; k < n; k++) {
+                yield rcis(r, start + (k * TWOPI) / n);
+            }
+        },
+
+        _NthRootsArr(n: number): Array<Complex> {
+            return Array.from(this._NthRootsGen(n));
         },
 
         Eq(z: Complex): boolean {
@@ -62,19 +82,19 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
         },
 
         Conj(): Complex {
-            return xy(this.x, -this.y);
+            return abi(this.x, -this.y);
         },
 
-        print(): string {
+        print(asPolar: boolean = false): string {
+            return asPolar ? this._printPolar() : this._printCoord();
+        },
+
+        _printCoord(): string {
             return `${this.x} ${this.y < 0 ? "-" : "+"} ${Math.abs(this.y)} j`;
         },
 
-        printPolar(): string {
+        _printPolar(): string {
             return `(${this.r})cis(${this.th})`;
-        },
-
-        printBoth(): string {
-            return `${this.print()} | ${this.printPolar()}`;
         },
     };
 }
@@ -83,6 +103,6 @@ export function rcis(r: number = 1, th: number = 0): Complex {
     return _complexFactory(r, th, true);
 }
 
-export function xy(x: number = 0, y: number = 0): Complex {
+export function abi(x: number = 0, y: number = 0): Complex {
     return _complexFactory(x, y, false);
 }

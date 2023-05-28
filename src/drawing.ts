@@ -1,4 +1,4 @@
-import { xy, TWOPI, Complex } from "./complex.js";
+import { abi, TWOPI, Complex } from "./complex.js";
 
 export interface Coord {
     x: number;
@@ -39,7 +39,7 @@ export function* plotNGon(
 ): Generator<Complex> {
     const ddt = TWOPI / n;
     for (let i = 0; i < TWOPI; i += ddt) {
-        yield c.Sum(xy(Math.cos(i) * r, Math.sin(i) * r));
+        yield c.Sum(abi(Math.cos(i) * r, Math.sin(i) * r));
     }
 }
 
