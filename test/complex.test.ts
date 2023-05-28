@@ -29,12 +29,16 @@ describe("method-tests", () => {
         expect(w.x === z.x && w.y === -z.y);
     });
 
+    it("Eq", () => {
+        expect(abi(1, 1).Eq(abi(1, 1)));
+    });
+
     it("Mul", () => {
-        const w = abi(1 / ROOT2, 1 / ROOT2);
-        const z = abi(1 / 2, ROOT3 / 2);
-        const ans = w.Mul(z);
-        expect(closeEq(ans.r, w.r * z.r));
-        expect(closeEq(ans.th, w.th + z.th));
+        const q = abi(1, 1);
+        const p = abi(3, 4);
+        const ans = q.Mul(p);
+        const expected = abi(-1, 7);
+        expect(ans.Eq(expected));
     });
 
     it("Div", () => {
