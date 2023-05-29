@@ -7,6 +7,7 @@ const ACCURACY = 14;
 
 // TODO: see if there is something in api for closeEq
 // TODO: refactor this using toFixed, expect, toBe
+// TODO: keep this around to test performence against other methods
 function closeEq(a: number, b: number, err: number = 1e-10) {
     if (Math.abs(a - b) > err) {
         throw new Error(`${a} != ${b}`);
