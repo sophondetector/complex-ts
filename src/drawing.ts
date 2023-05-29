@@ -1,4 +1,6 @@
-import { abi, TWOPI, Complex } from "./complex.js";
+import { abi, Complex } from "./complex.js";
+
+const TWOPI = Math.PI * 2;
 
 export interface Coord {
     x: number;

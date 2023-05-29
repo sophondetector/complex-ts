@@ -67,13 +67,16 @@ describe("method-tests", () => {
         expect(closeEq(ans.y, 0)).toBe(true);
     });
 
-    it("Pow-Complex", () => {
+    it("ComplexPow", () => {
         // (-0.7530458367485594, -0.9864287886477446j) [from Python]
         const a = abi(2, 3);
         const b = abi(4, 5);
-        const ans = a.Pow(b);
+
         const expected = abi(-0.7530458367485594, -0.9864287886477446);
-        expect(ans.Eq(expected)).toBe(true);
+        const ans = a.Pow(b);
+
+        expect(ans.x).toBe(expected.x);
+        expect(ans.y).toBe(expected.y);
     });
 
     it("Exp", () => {

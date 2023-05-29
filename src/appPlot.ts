@@ -1,6 +1,8 @@
 import { Q, QQ, resetCanvas, createPanelButton } from "./utils.js";
 import { Board } from "./board.js";
-import { abi, rcis, TWOPI, Complex } from "./complex.js";
+import { abi, rcis, Complex } from "./complex.js";
+
+const TWOPI = Math.PI * 2;
 
 const TITLE = "SchemePlot";
 const BACKGROUND = "grey";

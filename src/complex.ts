@@ -1,7 +1,8 @@
-export const TWOPI = 2 * Math.PI;
-export const ROOT2 = Math.sqrt(2);
+const TWOPI = 2 * Math.PI;
+const E = Math.E;
 
 // TODO: add _round()
+// TODO: make methods able to handle number | Complex
 export interface Complex {
     x: number;
     y: number;
@@ -11,7 +12,8 @@ export interface Complex {
     Mul(z: Complex): Complex;
     Div(z: Complex): Complex;
     Exp(): Complex;
-    Pow(exp: number): Complex;
+    Pow(exp: number | Complex): Complex;
+    _PowComplex(exp: Complex): Complex;
     NthRoots(n: number, asGen?: boolean): Generator<Complex> | Array<Complex>;
     _NthRootsGen(n: number): Generator<Complex>;
     _NthRootsArr(n: number): Array<Complex>;
@@ -49,10 +51,9 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
             return rcis(Math.pow(Math.E, this.x), this.y);
         },
 
-        // TODO: overload this to accept complex numbers
-        Pow(exp: number): Complex {
+        Pow(exp: number | Complex): Complex {
             if (typeof exp !== "number") {
-                throw new Error("complex exponentiation not implemented");
+                return this._PowComplex(exp);
             } else if (Math.floor(exp) !== exp) {
                 throw new Error("only integer exponents supported");
             }
@@ -66,6 +67,13 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
                 ans = ans.Mul(this);
             }
             return ans;
+        },
+
+        _PowComplex(exp: Complex): Complex {
+            return rcis(
+                Math.pow(this.r, exp.x) * Math.pow(E, -exp.y * this.th),
+                exp.y * Math.log(this.r) + exp.x * this.th
+            );
         },
 
         NthRoots(
