@@ -26,11 +26,11 @@ describe("method-tests", () => {
     it("Conj", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const z = w.Conj();
-        expect(w.x === z.x && w.y === -z.y);
+        expect(w.x === z.x && w.y === -z.y).toBe(true);
     });
 
     it("Eq", () => {
-        expect(abi(1, 1).Eq(abi(1, 1)));
+        expect(abi(1, 1).Eq(abi(1, 1))).toBe(true);
     });
 
     it("Mul", () => {
@@ -38,34 +38,47 @@ describe("method-tests", () => {
         const p = abi(3, 4);
         const ans = q.Mul(p);
         const expected = abi(-1, 7);
-        expect(ans.Eq(expected));
+        expect(ans.Eq(expected)).toBe(true);
     });
 
     it("Div", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const z = abi(1 / 2, ROOT3 / 2);
         const ans = w.Div(z);
-        expect(closeEq(ans.r, w.r / z.r));
-        expect(closeEq(ans.th, w.th - z.th));
+        expect(closeEq(ans.r, w.r / z.r)).toBe(true);
+        expect(closeEq(ans.th, w.th - z.th)).toBe(true);
     });
 
     it("Sum", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const z = abi(1 / 2, ROOT3 / 2);
         const ans = w.Sum(z);
-        expect(closeEq(ans.x, w.x + z.x));
-        expect(closeEq(ans.y, w.y + z.y));
+        expect(closeEq(ans.x, w.x + z.x)).toBe(true);
+        expect(closeEq(ans.y, w.y + z.y)).toBe(true);
     });
 
     it("Pow", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const ans = w.Pow(4);
-        expect(closeEq(ans.x, -1));
-        expect(closeEq(ans.y, 0));
+        expect(closeEq(ans.x, -1)).toBe(true);
+        expect(closeEq(ans.y, 0)).toBe(true);
+    });
+
+    it("Pow-Complex", () => {
+        // (-0.7530458367485594, -0.9864287886477446j) [from Python]
+        const a = abi(2, 3);
+        const b = abi(4, 5);
+        const ans = a.Pow(b);
+        const expected = abi(-0.7530458367485594, -0.9864287886477446);
+        expect(ans.Eq(expected)).toBe(true);
     });
 
     it("Exp", () => {
-        const w = abi(1 / ROOT2, 1 / ROOT2);
-        w.Exp(w);
+        const ipi = rcis(1, Math.PI);
+        const ans = ipi.Exp();
+        const ex = abi(-1, 0);
+
+        expect(ans.x).toBe(ex.x);
+        expect(ans.y).toBe(ex.y);
     });
 });

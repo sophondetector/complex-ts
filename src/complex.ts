@@ -9,7 +9,7 @@ export interface Complex {
     Sum(z: Complex): Complex;
     Mul(z: Complex): Complex;
     Div(z: Complex): Complex;
-    Exp(z: Complex): Complex;
+    Exp(): Complex;
     Pow(exp: number): Complex;
     NthRoots(n: number, asGen?: boolean): Generator<Complex> | Array<Complex>;
     _NthRootsGen(n: number): Generator<Complex>;
@@ -43,15 +43,23 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
             return rcis(this.r / z.r, this.th - z.th);
         },
 
-        // @ts-ignore
-        Exp(z: Complex): Complex {
-            throw Error("Exp not implemented");
+        Exp(): Complex {
+            // e^(a + bi) = e^a * e^bi
+            return rcis(Math.pow(Math.E, this.x), this.y);
         },
 
+        // TODO: overload this to accept complex numbers
         Pow(exp: number): Complex {
-            if (exp === 0) {
-                return abi(1);
+            if (typeof exp !== "number") {
+                throw new Error("complex exponentiation not implemented");
+            } else if (Math.floor(exp) !== exp) {
+                throw new Error("only integer exponents supported");
             }
+
+            if (exp === 0) {
+                return abi(1, 0);
+            }
+
             var ans = abi(this.x, this.y);
             for (let i = 1; i < exp; i++) {
                 ans = ans.Mul(this);
