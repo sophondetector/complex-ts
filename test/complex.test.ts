@@ -5,7 +5,7 @@ const ROOT2 = Math.sqrt(2);
 const ROOT3 = Math.sqrt(3);
 const TWOPI = Math.PI * 2;
 
-// TODO: see if there is something in api for this
+// TODO: see if there is something in api for closeEq
 function closeEq(a: number, b: number, err: number = 1e-10) {
     if (Math.abs(a - b) > err) {
         throw new Error(`${a} != ${b}`);
@@ -13,6 +13,7 @@ function closeEq(a: number, b: number, err: number = 1e-10) {
     return true;
 }
 
+// TODO: add expected values for complex factory tests
 describe("factory-tests", () => {
     it("rcis", () => {
         rcis(1, 1);
