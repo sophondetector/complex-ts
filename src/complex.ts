@@ -1,6 +1,7 @@
 export const TWOPI = 2 * Math.PI;
 export const ROOT2 = Math.sqrt(2);
 
+// TODO: add _round()
 export interface Complex {
     x: number;
     y: number;

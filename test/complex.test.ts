@@ -5,6 +5,7 @@ const ROOT2 = Math.sqrt(2);
 const ROOT3 = Math.sqrt(3);
 const TWOPI = Math.PI * 2;
 
+// TODO: see if there is something in api for this
 function closeEq(a: number, b: number, err: number = 1e-10) {
     if (Math.abs(a - b) > err) {
         throw new Error(`${a} != ${b}`);
@@ -26,7 +27,8 @@ describe("method-tests", () => {
     it("Conj", () => {
         const w = abi(1 / ROOT2, 1 / ROOT2);
         const z = w.Conj();
-        expect(w.x === z.x && w.y === -z.y).toBe(true);
+        expect(w.x).toBe(z.x);
+        expect(w.y).toBe(-z.y);
     });
 
     it("Eq", () => {
