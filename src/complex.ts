@@ -109,7 +109,7 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
     };
 }
 
-export function rcis(r: number = 1, th: number = 0): Complex {
+export function rcis(r: number = 0, th: number = 0): Complex {
     return _complexFactory(r, th, true);
 }
 
