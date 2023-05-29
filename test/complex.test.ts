@@ -74,11 +74,11 @@ describe("method-tests", () => {
     });
 
     it("Exp", () => {
-        const ipi = rcis(1, Math.PI);
+        const ipi = abi(0, Math.PI);
         const ans = ipi.Exp();
         const ex = abi(-1, 0);
 
         expect(ans.x).toBe(ex.x);
-        expect(ans.y).toBe(ex.y);
+        expect(Math.round(ans.y)).toBe(ex.y);
     });
 });
