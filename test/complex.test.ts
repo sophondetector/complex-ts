@@ -3,9 +3,10 @@ import { describe, expect, it } from "../node_modules/vitest";
 
 const ROOT2 = Math.sqrt(2);
 const ROOT3 = Math.sqrt(3);
-const TWOPI = Math.PI * 2;
+const ACCURACY = 14;
 
 // TODO: see if there is something in api for closeEq
+// TODO: refactor this using toFixed, expect, toBe
 function closeEq(a: number, b: number, err: number = 1e-10) {
     if (Math.abs(a - b) > err) {
         throw new Error(`${a} != ${b}`);
@@ -67,13 +68,16 @@ describe("method-tests", () => {
         expect(closeEq(ans.y, 0)).toBe(true);
     });
 
-    it("Pow-Complex", () => {
+    it("ComplexPow", () => {
         // (-0.7530458367485594, -0.9864287886477446j) [from Python]
         const a = abi(2, 3);
         const b = abi(4, 5);
-        const ans = a.Pow(b);
+
         const expected = abi(-0.7530458367485594, -0.9864287886477446);
-        expect(ans.Eq(expected)).toBe(true);
+        const ans = a.Pow(b);
+
+        expect(ans.x.toFixed(ACCURACY)).toBe(expected.x.toFixed(ACCURACY));
+        expect(ans.y.toFixed(ACCURACY)).toBe(expected.y.toFixed(ACCURACY));
     });
 
     it("Exp", () => {
@@ -81,7 +85,7 @@ describe("method-tests", () => {
         const ans = ipi.Exp();
         const ex = abi(-1, 0);
 
-        expect(ans.x).toBe(ex.x);
-        expect(Math.round(ans.y)).toBe(ex.y);
+        expect(ans.x.toFixed(ACCURACY)).toBe(ex.x.toFixed(ACCURACY));
+        expect(ans.y.toFixed(ACCURACY)).toBe(ex.y.toFixed(ACCURACY));
     });
 });
