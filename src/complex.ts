@@ -1,6 +1,7 @@
 const TWOPI = 2 * Math.PI;
 const E = Math.E;
 
+// TODO: add Comp(z)
 // TODO: add _round()
 // TODO: make methods able to handle number | Complex
 export interface Complex {
