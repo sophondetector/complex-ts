@@ -1,4 +1,4 @@
-import { Board } from "../src/board";
+import { Board } from "../src/mods/board";
 import { describe, it } from "../node_modules/vitest";
 
 describe("constructor test", () => {

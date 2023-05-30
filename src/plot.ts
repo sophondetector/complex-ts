@@ -1,6 +1,6 @@
-import { Q, QQ, resetCanvas, createPanelButton } from "./utils.js";
-import { Board } from "./board.js";
-import { abi, rcis, Complex } from "./complex.js";
+import { Q, QQ, resetCanvas, createPanelButton } from "./mods/utils.js";
+import { Board } from "./mods/board.js";
+import { abi, rcis, Complex } from "./mods/complex.js";
 
 const TWOPI = Math.PI * 2;
 

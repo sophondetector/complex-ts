@@ -1,6 +1,6 @@
-import { Q, QQ, createPanelButton, resetCanvas } from "./utils.js";
-import { Board } from "./board.js";
-import { abi } from "./complex.js";
+import { Q, QQ, createPanelButton, resetCanvas } from "./mods/utils.js";
+import { Board } from "./mods/board.js";
+import { abi } from "./mods/complex.js";
 
 const TITLE = "automatamata";
 var CELL_FILL: string | CanvasGradient = "lightblue";

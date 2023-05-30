@@ -1,4 +1,4 @@
-import { abi, rcis } from "../src/complex";
+import { abi, rcis } from "../src/mods/complex";
 import { describe, expect, it } from "../node_modules/vitest";
 
 const ROOT2 = Math.sqrt(2);
