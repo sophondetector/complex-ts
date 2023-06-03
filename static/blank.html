@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title class="title"></title>
     <link rel="stylesheet" href="style.css">
-    <!-- <script src="../dist/<some-app>.js" type="module"></script> -->
+    <script src="../dist/blank.js" type="module"></script>
 </head>
 
 <body>
@@ -19,19 +19,6 @@
         <canvas id="app"></canvas>
 
     </div>
-
-    <script type="module">
-        import { Q, QQ } from "../dist/mods/utils.js";
-
-        const TITLE = "blank .app"
-        const app = Q("#app")
-        const ctx = app.getContext("2d")
-
-        app.width = 1500;
-        app.height = 900;
-
-        QQ(".title").forEach(n => n.textContent = TITLE)
-    </script>
 
 </body>
 
