@@ -5,24 +5,30 @@ import { abi } from "./mods/complex.js";
 const TITLE = "automatamata";
 var CELL_FILL: string | CanvasGradient = "lightblue";
 const CELL_NUM = 20;
-const CANVAS_RES = 900;
+
+// const CANVAS_RES = 900;
+const WIDTH = 1500;
+const HEIGHT = 900;
+
 const BACKGROUND = "grey";
 const GRID_PRIMARY = "rgba(255, 255, 255, 700)";
 const GRID_WIDTH = 1;
 const GRID_MARGIN = true;
-const CENTER = abi(CANVAS_RES / 2, CANVAS_RES / 2);
+const CENTER = abi(WIDTH / 2, HEIGHT / 2);
 
 const app = Q("#app") as HTMLCanvasElement;
-app.width = app.height = CANVAS_RES;
+app.width = WIDTH;
+app.height = HEIGHT;
+
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 
-CELL_FILL = ctx.createLinearGradient(0, 0, CANVAS_RES, CANVAS_RES);
+CELL_FILL = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
 CELL_FILL.addColorStop(0.0, "green");
 CELL_FILL.addColorStop(1.0, "blue");
 
 const board = new Board(
     ctx,
-    CANVAS_RES,
+    [WIDTH, HEIGHT],
     CELL_NUM,
     CELL_FILL,
     GRID_PRIMARY,
@@ -33,7 +39,7 @@ const board = new Board(
 );
 
 createPanelButton("reset", () => {
-    resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+    resetCanvas(ctx, BACKGROUND, [WIDTH, HEIGHT]);
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
 });
 

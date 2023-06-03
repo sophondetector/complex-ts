@@ -17,11 +17,11 @@ export function QQ(s: string): Array<Element> {
 export function resetCanvas(
     ctx: CanvasRenderingContext2D,
     background: string,
-    canvasSize: number
+    canvasSize: Array<number>
 ): void {
     const tmp = ctx.fillStyle;
     ctx.fillStyle = background;
-    ctx.fillRect(0, 0, canvasSize, canvasSize);
+    ctx.fillRect(0, 0, canvasSize[0], canvasSize[1]);
     ctx.fillStyle = tmp;
 }
 

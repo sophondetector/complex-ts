@@ -22,9 +22,9 @@ class Cell {
 // TODO abstract Board and Canvas Board from eachother
 export class Board {
     ctx: CanvasRenderingContext2D;
-    res: number;
+    res: Array<number>;
     num: number;
-    cRes: number;
+    cRes: Array<number>;
     cellFill: string | CanvasGradient;
     gridColor: string | CanvasGradient;
     gridMargin: boolean;
@@ -48,7 +48,7 @@ export class Board {
      */
     constructor(
         ctx: CanvasRenderingContext2D,
-        res: number,
+        res: Array<number>,
         num: number,
         cellFill: string | CanvasGradient = "red",
         gridColor: string | CanvasGradient = "lightgrey",
@@ -67,7 +67,10 @@ export class Board {
 
         this.res = res;
         this.num = num;
-        this.cRes = Math.floor(this.res / this.num);
+        this.cRes = [
+            Math.floor(this.res[0] / this.num),
+            Math.floor(this.res[1] / this.num),
+        ];
 
         this.cellArray = Array.from(this._initCells());
         this.gridOn = gridOn;
@@ -88,8 +91,8 @@ export class Board {
      */
     private _coordsFromPixels(pixelCoords: Coord): Coord {
         return {
-            x: Math.floor(pixelCoords.x / this.cRes),
-            y: Math.floor(pixelCoords.y / this.cRes),
+            x: Math.floor(pixelCoords.x / this.cRes[0]),
+            y: Math.floor(pixelCoords.y / this.cRes[1]),
         };
     }
 
@@ -105,7 +108,7 @@ export class Board {
 
     reset(): void {
         this.ctx.fillStyle = this.bgFill;
-        this.ctx.fillRect(0, 0, this.res, this.res);
+        this.ctx.fillRect(0, 0, this.res[0], this.res[1]);
     }
 
     toggleGrid(): void {
@@ -115,16 +118,16 @@ export class Board {
         for (let i = 1; i < this.num; i++) {
             drawLine(
                 this.ctx,
-                { x: i * this.cRes, y: 0 },
-                { x: i * this.cRes, y: this.res },
+                { x: i * this.cRes[0], y: 0 },
+                { x: i * this.cRes[0], y: this.res[1] },
                 gridStroke,
                 this.lineWidth * 2
             );
 
             drawLine(
                 this.ctx,
-                { x: 0, y: i * this.cRes },
-                { x: this.res, y: i * this.cRes },
+                { x: 0, y: i * this.cRes[1] },
+                { x: this.res[0], y: i * this.cRes[1] },
                 gridStroke,
                 this.lineWidth * 2
             );
@@ -141,17 +144,17 @@ export class Board {
 
         this.ctx.fillStyle = color ? color : this.cellFill;
 
-        var x = coords.x * this.cRes;
-        var y = coords.y * this.cRes;
-        var s = this.cRes;
+        var x = coords.x * this.cRes[0];
+        var y = coords.y * this.cRes[1];
+        // var s = this.cRes;
         if (this.gridMargin) {
             const margin = this.lineWidth;
             x += margin;
             y += margin;
-            s -= this.lineWidth * 2;
+            // s -= this.lineWidth * 2;
         }
 
-        this.ctx.fillRect(x, y, s, s);
+        this.ctx.fillRect(x, y, this.cRes[0], this.cRes[1]);
 
         this.ctx.fillStyle = this.cellFill;
     }
