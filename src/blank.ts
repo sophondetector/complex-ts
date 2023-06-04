@@ -41,7 +41,7 @@ const g = () => {
             ctx.arc(
                 SCALEX / 2 + j * SCALEX,
                 SCALEY / 2 + i * SCALEY,
-                10,
+                SCALEY / 2,
                 0,
                 2 * Math.PI,
                 true
