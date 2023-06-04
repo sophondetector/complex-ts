@@ -1,4 +1,4 @@
-import { Q, QQ } from "./mods/utils.js";
+import { Q, QQ, createPanelButton } from "./mods/utils.js";
 
 type Vec2 = [number, number];
 
@@ -7,6 +7,7 @@ const DIMS: Vec2 = [1500, 900];
 const NUM = 8;
 const [SCALEX, SCALEY] = DIMS.map((d) => Math.floor(d / NUM));
 const DELTA = Math.floor(255 / NUM);
+const BACKGROUND = "white";
 // const CENTER: Vec2 = DIMS.map((n) => n / 2);
 
 const app = Q("#app") as HTMLCanvasElement;
@@ -52,8 +53,14 @@ const g = () => {
 };
 
 window.addEventListener("load", () => {
-    app.style.backgroundColor = "white";
+    app.style.backgroundColor = BACKGROUND;
     QQ(".title").forEach((n) => (n.textContent = TITLE));
-    f();
-    g();
+    createPanelButton("f", f);
+    createPanelButton("g", g);
+    createPanelButton("reset", () => {
+        const tmp = ctx.fillStyle;
+        ctx.fillStyle = BACKGROUND;
+        ctx.fillRect(0, 0, ...DIMS);
+        ctx.fillStyle = tmp;
+    });
 });
