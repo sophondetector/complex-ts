@@ -26,11 +26,20 @@ const f = () => {
 };
 
 const g = () => {
-    for (let i = 0; i < 6; i++) {
-        for (let j = 0; j < 6; j++) {
-            ctx.strokeStyle = `rgb(0, ${Math.floor(
-                255 - 42.5 * i
-            )}, ${Math.floor(255 - 42.5 * j)})`;
+    const n = 6;
+    const cd = Math.floor(255 / n);
+
+    const getCvec = (r, g) => {
+        return [255 - cd * r, 255 - cd * g];
+    };
+    const getStyle = (r, g) => {
+        const cv = getCvec(r, g);
+        return `rgb(0, ${cv[0]}, ${cv[1]})`;
+    };
+
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+            ctx.strokeStyle = getStyle(i, j);
             ctx.beginPath();
             ctx.arc(12.5 + j * 25, 12.5 + i * 25, 10, 0, 2 * Math.PI, true);
             ctx.stroke();
@@ -40,6 +49,6 @@ const g = () => {
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
-    f();
+    // f();
     g();
 });
