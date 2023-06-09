@@ -26,17 +26,32 @@ export function resetCanvas(
 }
 
 /** if altId not passed, id prop defaults to label */
-export function createPanelButton(
+export function button(
     label: string,
     callback: () => void,
-    altId?: string,
-    parentSelector: string = "#control-panel"
-): void {
-    const bEle = document.createElement("button");
-    bEle.textContent = label;
-    bEle.id = altId ? altId : `${label}-button`;
-
-    Q(parentSelector).appendChild(bEle);
-
+    id?: string
+): HTMLButtonElement {
+    const bEle = ele("button", {
+        innerText: label,
+        id: id ? id : `${label}-button`,
+    }) as HTMLButtonElement;
     bEle.addEventListener("click", callback);
+    return bEle;
+}
+
+export function ele(name: string, opts: object) {
+    const ele = document.createElement(name);
+
+    for (let k in opts) {
+        let v = opts[k];
+
+        if (k === "innerText") {
+            ele.innerText = v;
+            continue;
+        }
+
+        ele.setAttribute(k, v);
+    }
+
+    return ele;
 }

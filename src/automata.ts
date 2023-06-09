@@ -1,4 +1,4 @@
-import { Q, QQ, createPanelButton, resetCanvas } from "./mods/utils.js";
+import { Q, QQ, button, resetCanvas } from "./mods/utils.js";
 import { Board } from "./mods/board.js";
 import { abi } from "./mods/complex.js";
 
@@ -32,15 +32,19 @@ const board = new Board(
     false
 );
 
-createPanelButton("reset", () => {
-    resetCanvas(ctx, BACKGROUND, CANVAS_RES);
-    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
-});
+Q("#control-panel").appendChild(
+    button("reset", () => {
+        resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+        ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+    })
+);
 
-createPanelButton("grid", () => {
-    board.toggleGrid();
-    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
-});
+Q("#control-panel").appendChild(
+    button("grid", () => {
+        board.toggleGrid();
+        ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+    })
+);
 
 app.addEventListener("click", (e) => {
     board.fillCellPx({ x: e.offsetX, y: e.offsetY });
