@@ -1,4 +1,4 @@
-import { Q, QQ, makeEle, createPanelButton } from "./mods/utils.js";
+import { Q, QQ, ele, button } from "./mods/utils.js";
 
 type Vec2 = [number, number];
 
@@ -25,12 +25,8 @@ const f = () => {
 };
 
 const g = () => {
-    const getCvec = (r, g) => {
-        return [255 - DELTA * r, 255 - DELTA * g];
-    };
-
     const getStyle = (r, g) => {
-        const cv = getCvec(r, g);
+        const cv = [255 - DELTA * r, 255 - DELTA * g];
         return `rgb(0, ${cv[0]}, ${cv[1]})`;
     };
 
@@ -56,16 +52,18 @@ window.addEventListener("load", () => {
 
     QQ(".title").forEach((n) => (n.textContent = TITLE));
 
-    createPanelButton("f", f);
-    createPanelButton("g", g);
-    createPanelButton("reset", () => {
-        const tmp = ctx.fillStyle;
-        ctx.fillStyle = BACKGROUND;
-        ctx.fillRect(0, 0, ...DIMS);
-        ctx.fillStyle = tmp;
-    });
+    Q("#control-panel").append(
+        button("f", f),
+        button("g", g),
+        button("reset", () => {
+            const tmp = ctx.fillStyle;
+            ctx.fillStyle = BACKGROUND;
+            ctx.fillRect(0, 0, ...DIMS);
+            ctx.fillStyle = tmp;
+        })
+    );
 
-    const slider = makeEle("input", {
+    const slider = ele("input", {
         type: "range",
         min: 0,
         max: 100,
@@ -73,7 +71,7 @@ window.addEventListener("load", () => {
         id: "theta",
     });
 
-    const sliderValue = makeEle("span", {
+    const sliderValue = ele("span", {
         innerText: slider.value,
     });
 
