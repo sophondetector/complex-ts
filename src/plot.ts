@@ -1,4 +1,4 @@
-import { Q, QQ, resetCanvas, createPanelButton } from "./mods/utils.js";
+import { Q, QQ, resetCanvas, button } from "./mods/utils.js";
 import { Board } from "./mods/board.js";
 import { abi, rcis, Complex } from "./mods/complex.js";
 
@@ -51,42 +51,52 @@ const polarPlot = (g: (th: number) => Complex) => {
     ctx.fillStyle = tmp;
 };
 
-createPanelButton("plotXy", () => {
-    plot((x: number) => (x * x) / 1000);
-});
+Q("#control-panel").appendChild(
+    button("plotXy", () => {
+        plot((x: number) => (x * x) / 1000);
+    })
+);
 
-createPanelButton("polarPlot", () => {
-    polarPlot((th: number) => rcis(300, th));
-});
+Q("#control-panel").appendChild(
+    button("polarPlot", () => {
+        polarPlot((th: number) => rcis(300, th));
+    })
+);
 
-createPanelButton("plot nth roots", () => {
-    const tmp = ctx.fillStyle;
-    ctx.fillStyle = "darkred";
+Q("#control-panel").appendChild(
+    button("plot nth roots", () => {
+        const tmp = ctx.fillStyle;
+        ctx.fillStyle = "darkred";
 
-    const n = 3;
-    const c = rcis(27000000, 0);
-    console.log(`the ${n}th roots of ${c.print()} are:`);
-    (c.NthRoots(n) as Array<Complex>).forEach((w) => {
-        console.log(w.print());
-        const s = CENTER.Sum(w);
-        ctx.fillRect(s.x, s.y, 6, 6);
-    });
+        const n = 3;
+        const c = rcis(27000000, 0);
+        console.log(`the ${n}th roots of ${c.print()} are:`);
+        (c.NthRoots(n) as Array<Complex>).forEach((w) => {
+            console.log(w.print());
+            const s = CENTER.Sum(w);
+            ctx.fillRect(s.x, s.y, 6, 6);
+        });
 
-    ctx.fillStyle = tmp;
-});
+        ctx.fillStyle = tmp;
+    })
+);
 
-createPanelButton("grid", () => {
-    board.toggleGrid();
-    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
-});
+Q("#control-panel").appendChild(
+    button("grid", () => {
+        board.toggleGrid();
+        ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+    })
+);
 
-createPanelButton("reset", () => {
-    resetCanvas(ctx, BACKGROUND, CANVAS_RES);
-    const tmp = ctx.fillStyle;
-    ctx.fillStyle = DEFAULT_COLOR;
-    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
-    ctx.fillStyle = tmp;
-});
+Q("#control-panel").appendChild(
+    button("reset", () => {
+        resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+        const tmp = ctx.fillStyle;
+        ctx.fillStyle = DEFAULT_COLOR;
+        ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+        ctx.fillStyle = tmp;
+    })
+);
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
