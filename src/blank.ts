@@ -1,4 +1,4 @@
-import { Q, QQ, createPanelButton } from "./mods/utils.js";
+import { Q, QQ, makeEle, createPanelButton } from "./mods/utils.js";
 
 type Vec2 = [number, number];
 
@@ -8,7 +8,6 @@ const NUM = 8;
 const [SCALEX, SCALEY] = DIMS.map((d) => Math.floor(d / NUM));
 const DELTA = Math.floor(255 / NUM);
 const BACKGROUND = "white";
-// const CENTER: Vec2 = DIMS.map((n) => n / 2);
 
 const app = Q("#app") as HTMLCanvasElement;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
@@ -54,7 +53,9 @@ const g = () => {
 
 window.addEventListener("load", () => {
     app.style.backgroundColor = BACKGROUND;
+
     QQ(".title").forEach((n) => (n.textContent = TITLE));
+
     createPanelButton("f", f);
     createPanelButton("g", g);
     createPanelButton("reset", () => {
@@ -62,5 +63,25 @@ window.addEventListener("load", () => {
         ctx.fillStyle = BACKGROUND;
         ctx.fillRect(0, 0, ...DIMS);
         ctx.fillStyle = tmp;
+    });
+
+    const slider = makeEle("input", {
+        type: "range",
+        min: 0,
+        max: 100,
+        value: 50,
+        id: "theta",
+    });
+
+    const sliderValue = makeEle("span", {
+        innerText: slider.value,
+    });
+
+    slider.addEventListener("input", () => {
+        sliderValue.textContent = slider.value;
+    });
+
+    [slider, sliderValue].forEach((e) => {
+        Q("#control-panel").appendChild(e);
     });
 });

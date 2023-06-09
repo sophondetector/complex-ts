@@ -40,3 +40,20 @@ export function createPanelButton(
 
     bEle.addEventListener("click", callback);
 }
+
+export function makeEle(name: string, opts: object) {
+    const ele = document.createElement(name);
+
+    for (let k in opts) {
+        let v = opts[k];
+
+        if (k === "innerText") {
+            ele.innerText = v;
+            continue;
+        }
+
+        ele.setAttribute(k, v);
+    }
+
+    return ele;
+}
