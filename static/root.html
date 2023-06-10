@@ -19,29 +19,17 @@
         l
     </div>
 
-    <footer class="row-flex">
-        <a href="plot.html">
-            <h2>plot</h2>
-        </a>
-        <a href="blank.html">
-            <h2>blank</h2>
-        </a>
-        <a href="automata.html">
-            <h2>automata</h2>
-        </a>
-        <a href="root.html">
-            <h2>root</h2>
-        </a>
-    </footer>
+    <footer class="row-flex"></footer>
 
-    <script>
+    <script type="module">
+        import { makeFooter, QQ } from '../dist/mods/utils.js'
         const TITLE = "ROOT DIR"
-        window.addEventListener("load", () => {
-            document.querySelectorAll('.title').forEach((e) => {
-                e.textContent = TITLE
-            })
+        makeFooter()
+        QQ('.title').forEach((e) => {
+            e.textContent = TITLE
         })
     </script>
+
 </body>
 
 </html>

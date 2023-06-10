@@ -1,4 +1,4 @@
-import { Q, QQ, resetCanvas, button } from "./mods/utils.js";
+import { Q, QQ, resetCanvas, button, makeFooter } from "./mods/utils.js";
 import { Board } from "./mods/board.js";
 import { abi, rcis, Complex } from "./mods/complex.js";
 
@@ -100,6 +100,7 @@ Q("#control-panel").appendChild(
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
+    makeFooter();
     app.style.backgroundColor = BACKGROUND;
     ctx.fillStyle = DEFAULT_COLOR;
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);

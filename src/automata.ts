@@ -1,4 +1,4 @@
-import { Q, QQ, button, resetCanvas } from "./mods/utils.js";
+import { Q, QQ, button, resetCanvas, makeFooter } from "./mods/utils.js";
 import { Board } from "./mods/board.js";
 import { abi } from "./mods/complex.js";
 
@@ -52,6 +52,7 @@ app.addEventListener("click", (e) => {
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
+    makeFooter();
     app.style.backgroundColor = BACKGROUND;
     console.log(`loading done`);
 });

@@ -1,3 +1,5 @@
+import { SITES } from "./sites.js";
+
 export function Q(s: string): Element {
     const res = document.querySelector(s);
     if (!res) {
@@ -54,4 +56,13 @@ export function ele(name: string, opts?: object): HTMLElement {
     }
 
     return ele;
+}
+
+export function makeFooter(): void {
+    for (let site in SITES) {
+        const a = ele("a", { href: SITES[site] });
+        const h2 = ele("h2", { text: site });
+        a.appendChild(h2);
+        Q("footer").appendChild(a);
+    }
 }

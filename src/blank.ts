@@ -1,4 +1,4 @@
-import { Q, QQ, ele, button } from "./mods/utils.js";
+import { Q, QQ, ele, button, makeFooter } from "./mods/utils.js";
 
 type Vec2 = [number, number];
 
@@ -51,6 +51,8 @@ window.addEventListener("load", () => {
     app.style.backgroundColor = BACKGROUND;
 
     QQ(".title").forEach((n) => (n.textContent = TITLE));
+
+    makeFooter();
 
     Q("#control-panel").append(
         button("f", f),
