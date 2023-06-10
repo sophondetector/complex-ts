@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title class="title"></title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="row-flex">
+
+        <div id="control-panel" class="col-flex">
+            <h2 id="main-title" class="title"></h2>
+        </div>
+        l
+    </div>
+
+    <footer class="row-flex">
+        <a href="plot.html">
+            <h2>plot</h2>
+        </a>
+        <a href="blank.html">
+            <h2>blank</h2>
+        </a>
+        <a href="automata.html">
+            <h2>automata</h2>
+        </a>
+        <a href="root.html">
+            <h2>root</h2>
+        </a>
+    </footer>
+
+    <script>
+        const TITLE = "ROOT DIR"
+        window.addEventListener("load", () => {
+            document.querySelectorAll('.title').forEach((e) => {
+                e.textContent = TITLE
+            })
+        })
+    </script>
+</body>
+
+</html>

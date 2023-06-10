@@ -72,7 +72,7 @@ window.addEventListener("load", () => {
     });
 
     const sliderValue = ele("span", {
-        innerText: slider.value,
+        text: slider.value,
     });
 
     slider.addEventListener("input", () => {

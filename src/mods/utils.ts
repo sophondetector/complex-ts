@@ -32,20 +32,20 @@ export function button(
     id?: string
 ): HTMLButtonElement {
     const bEle = ele("button", {
-        innerText: label,
+        text: label,
         id: id ? id : `${label}-button`,
     }) as HTMLButtonElement;
     bEle.addEventListener("click", callback);
     return bEle;
 }
 
-export function ele(name: string, opts: object) {
+export function ele(name: string, opts?: object): HTMLElement {
     const ele = document.createElement(name);
 
     for (let k in opts) {
         let v = opts[k];
 
-        if (k === "innerText") {
+        if (k === "text") {
             ele.innerText = v;
             continue;
         }
