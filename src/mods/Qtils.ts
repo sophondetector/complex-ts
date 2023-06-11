@@ -24,16 +24,16 @@ export type Q_App = {
     ctx: CanvasRenderingContext2D;
 };
 
-type Q_Ele = HTMLElement & {
-    evlQ: (eventType: string, cb: EventListener) => Q_Ele;
-    appQ: (...eles: Array<HTMLElement | Q_Ele>) => Q_Ele;
+type Q_Tag = HTMLElement & {
+    evlQ: (eventType: string, cb: EventListener) => Q_Tag;
+    appQ: (...eles: Array<HTMLElement | Q_Tag>) => Q_Tag;
     // TODO: parQ which returns element parent
     // TODO: clkQ, shortcut for evlQ("click", () => etc)
 };
 
 type Q_Opts = Record<string, any>;
 
-// TODO make Q and QQ return a Q_Ele with the QtagFrom(HTMLElement) factory
+// TODO make Q and QQ return a Q_Tag with the QtagFrom(HTMLElement) factory
 
 export function Q(s: string): Element {
     const res = document.querySelector(s);
@@ -52,22 +52,22 @@ export function QQ(s: string): Array<Element> {
 }
 
 // TODO: Qa, Qp, Qimg, Qinp, Qdiv
-export function Qbtn(label: string, cb: () => void, id?: string): Q_Ele {
+export function Qbtn(label: string, cb: () => void, id?: string): Q_Tag {
     return Qtag("button", label, { id: id ? id : `${label}-button` }).evlQ(
         "click",
         cb
     );
 }
-export function Qtag(name: string): Q_Ele;
-export function Qtag(name: string, text: string): Q_Ele;
-export function Qtag(name: string, opts: Q_Opts): Q_Ele;
-export function Qtag(name: string, text: string, opts: Q_Opts): Q_Ele;
+export function Qtag(name: string): Q_Tag;
+export function Qtag(name: string, text: string): Q_Tag;
+export function Qtag(name: string, opts: Q_Opts): Q_Tag;
+export function Qtag(name: string, text: string, opts: Q_Opts): Q_Tag;
 export function Qtag(
     name: string,
     textOrOpts?: Q_Opts | string,
     opts?: Q_Opts
-): Q_Ele {
-    const ele = document.createElement(name) as Q_Ele;
+): Q_Tag {
+    const ele = document.createElement(name) as Q_Tag;
     switch (typeof textOrOpts) {
         case "string":
             ele.innerText = textOrOpts;
@@ -90,13 +90,13 @@ export function Qtag(
         }
     }
 
-    ele.evlQ = function (type: string, cb: EventListener): Q_Ele {
+    ele.evlQ = function (type: string, cb: EventListener): Q_Tag {
         cb.bind(this);
         this.addEventListener(type, cb);
         return this;
     };
 
-    ele.appQ = function (...eles: Array<HTMLElement | Q_Ele>): Q_Ele {
+    ele.appQ = function (...eles: Array<HTMLElement | Q_Tag>): Q_Tag {
         this.append(...eles);
         return this;
     };
