@@ -36,6 +36,7 @@ Q("#Qcontrols").append(
         value: 50,
         id: "angle-slider",
     }).evlQ("input", function () {
+        //@ts-ignore
         Q("#angle-slider-display").textContent = this.value;
     }),
 
