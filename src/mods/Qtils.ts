@@ -119,6 +119,7 @@ export function initQapp(qfig: Q_Fig): Q_App {
     qvs.style.backgroundColor = qfig.background;
     [qvs.width, qvs.height] = qfig.dims;
 
+    //@ts-ignore
     QQ(".Qtitle").forEach((n) => (n.innerText = qfig.Qtitle));
     initQfooter();
 

@@ -26,6 +26,7 @@ function anim() {
     const { dims, background } = Q_FIG;
 
     ctx.fillStyle = background;
+    //@ts-ignore
     ctx.fillRect(0, 0, ...dims);
 
     const m = 500;
@@ -38,7 +39,8 @@ function anim() {
     ctx.fillStyle = "red";
     ctx.fillRect(x, y, s, s);
 
-    Q("#S-display").innerText = `${s}`;
+    //@ts-ignore
+    Q("#S-display").innerText = `${Math.round(s)}`;
 }
 
 Q("#Qcontrols").append(
@@ -76,6 +78,7 @@ Q("#Qcontrols").append(
         .evlQ("input", function () {
             //@ts-ignore
             K = this.value;
+            //@ts-ignore
             Q("#slider-display").innerText = K;
         })
         .evlQ("mousedown", () => {
