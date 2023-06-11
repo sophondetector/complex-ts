@@ -4,6 +4,28 @@ const Q_FIG = getQfig("blank .app", [1500, 900], 8, "white");
 
 const Q_APP = initQapp(Q_FIG);
 
+anim();
+
+function anim() {
+    requestAnimationFrame(anim);
+    const { ctx } = Q_APP;
+    const { dims, background } = Q_FIG;
+
+    ctx.fillStyle = background;
+    ctx.fillRect(0, 0, ...dims);
+
+    const k = 500;
+    const m = 800;
+    const d = 200;
+    const s = m - d * Math.abs(Math.sin(Date.now() / k));
+    const [x, y] = dims.map((n) => {
+        return (n - s) / 2;
+    });
+
+    ctx.fillStyle = "red";
+    ctx.fillRect(x, y, s, s);
+}
+
 Q("#Qcontrols").append(
     Qbtn("f", () => {
         const delta = Math.floor(255 / Q_FIG.cellsPerSide);
