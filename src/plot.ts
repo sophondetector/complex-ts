@@ -1,7 +1,7 @@
 import { Board } from "./mods/board.js";
 import { resetCanvas } from "./mods/drawing.js";
 import { abi, rcis, Complex } from "./mods/complex.js";
-import { Q, QQ, Qbutton, makeFooter } from "./mods/qutils.js";
+import { Q, QQ, Qbutton, Qfooter } from "./mods/Qtils.js";
 
 const TWOPI = Math.PI * 2;
 
@@ -12,7 +12,7 @@ const CANVAS_RES = 900;
 const CENTER = abi(CANVAS_RES / 2, CANVAS_RES / 2);
 const DEFAULT_COLOR = "white";
 
-const app = Q("#app") as HTMLCanvasElement;
+const app = Q("#Qcanvas") as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 const board = new Board(
@@ -52,19 +52,19 @@ const polarPlot = (g: (th: number) => Complex) => {
     ctx.fillStyle = tmp;
 };
 
-Q("#control-panel").appendChild(
+Q("#Qcontrols").appendChild(
     Qbutton("plotXy", () => {
         plot((x: number) => (x * x) / 1000);
     })
 );
 
-Q("#control-panel").appendChild(
+Q("#Qcontrols").appendChild(
     Qbutton("polarPlot", () => {
         polarPlot((th: number) => rcis(300, th));
     })
 );
 
-Q("#control-panel").appendChild(
+Q("#Qcontrols").appendChild(
     Qbutton("plot nth roots", () => {
         const tmp = ctx.fillStyle;
         ctx.fillStyle = "darkred";
@@ -82,14 +82,14 @@ Q("#control-panel").appendChild(
     })
 );
 
-Q("#control-panel").appendChild(
+Q("#Qcontrols").appendChild(
     Qbutton("grid", () => {
         board.toggleGrid();
         ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
     })
 );
 
-Q("#control-panel").appendChild(
+Q("#Qcontrols").appendChild(
     Qbutton("reset", () => {
         resetCanvas(ctx, BACKGROUND, CANVAS_RES);
         const tmp = ctx.fillStyle;
@@ -101,7 +101,7 @@ Q("#control-panel").appendChild(
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
-    makeFooter();
+    Qfooter();
     app.style.backgroundColor = BACKGROUND;
     ctx.fillStyle = DEFAULT_COLOR;
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);

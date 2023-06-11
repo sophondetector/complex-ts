@@ -20,12 +20,12 @@ body {
     flex-direction: column;
 }
 
-canvas#app {
-    border: .5rem;
-    border-color: black;
+#Qcanvas {
+    border: .3rem;
     border-style: solid;
+    border-color: black;
 }
 
-#control-panel {
+#Qcontrols {
     font-size: larger;
 }

@@ -1,31 +1,32 @@
-import { Q, Qtag, Qbutton, getQfig, initQapp } from "./mods/qutils.js";
+import { Q, Qtag, Qbutton, getQfig, initQapp } from "./mods/Qtils.js";
 
-const QFIG = getQfig("blank .app", [1500, 900], 8, "white");
+const Q_FIG = getQfig("blank .app", [1500, 900], 8, "white");
 
-const QAPP = initQapp(QFIG);
+const Q_APP = initQapp(Q_FIG);
 
-Q("#control-panel").append(
+Q("#Qcontrols").append(
     Qbutton("f", () => {
-        for (let i = 0; i < QFIG.numCells; i++) {
-            for (let j = 0; j < QFIG.numCells; j++) {
-                QAPP.ctx.fillStyle = `rgb(${Math.floor(
-                    255 - QFIG.delta * i
-                )}, ${Math.floor(255 - QFIG.delta * j)}, 0)`;
-                QAPP.ctx.fillRect(
-                    j * QFIG.dimsScaled[0],
-                    i * QFIG.dimsScaled[1],
-                    QFIG.dimsScaled[0],
-                    QFIG.dimsScaled[1]
+        const delta = Math.floor(255 / Q_FIG.numCells);
+        for (let i = 0; i < Q_FIG.numCells; i++) {
+            for (let j = 0; j < Q_FIG.numCells; j++) {
+                Q_APP.ctx.fillStyle = `rgb(${Math.floor(
+                    255 - delta * i
+                )}, ${Math.floor(255 - delta * j)}, 0)`;
+                Q_APP.ctx.fillRect(
+                    j * Q_FIG.dimsScaled[0],
+                    i * Q_FIG.dimsScaled[1],
+                    Q_FIG.dimsScaled[0],
+                    Q_FIG.dimsScaled[1]
                 );
             }
         }
     }),
 
     Qbutton("reset", () => {
-        const tmp = QAPP.ctx.fillStyle;
-        QAPP.ctx.fillStyle = QFIG.background;
-        QAPP.ctx.fillRect(0, 0, QFIG.dims[0], QFIG.dims[1]);
-        QAPP.ctx.fillStyle = tmp;
+        const tmp = Q_APP.ctx.fillStyle;
+        Q_APP.ctx.fillStyle = Q_FIG.background;
+        Q_APP.ctx.fillRect(0, 0, Q_FIG.dims[0], Q_FIG.dims[1]);
+        Q_APP.ctx.fillStyle = tmp;
     }),
 
     Qtag("input", {
@@ -43,11 +44,11 @@ Q("#control-panel").append(
     })
 
     // Qbutton("click me!", () => {
-    //     Q("#control-panel").append(Qtag("p", "clicked!"));
+    //     Q("#Qcontrols").append(Qtag("p", "clicked!"));
     // }),
 
     // Qbutton("reset-paras", () => {
-    //     QQ("#control-panel > p").forEach((e) => {
+    //     QQ("#Qcontrols > p").forEach((e) => {
     //         e.remove();
     //     });
     // }),

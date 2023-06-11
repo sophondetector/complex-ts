@@ -1,7 +1,7 @@
 import { Board } from "./mods/board.js";
 import { abi } from "./mods/complex.js";
 import { resetCanvas } from "./mods/drawing.js";
-import { Q, QQ, Qbutton, makeFooter } from "./mods/qutils.js";
+import { Q, QQ, Qbutton, Qfooter } from "./mods/Qtils.js";
 
 const TITLE = "automatamata";
 var CELL_FILL: string | CanvasGradient = "lightblue";
@@ -13,7 +13,7 @@ const GRID_WIDTH = 1;
 const GRID_MARGIN = true;
 const CENTER = abi(CANVAS_RES / 2, CANVAS_RES / 2);
 
-const app = Q("#app") as HTMLCanvasElement;
+const app = Q("#Qcanvas") as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 
@@ -33,14 +33,14 @@ const board = new Board(
     false
 );
 
-Q("#control-panel").appendChild(
+Q("#Qcontrols").appendChild(
     Qbutton("reset", () => {
         resetCanvas(ctx, BACKGROUND, CANVAS_RES);
         ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
     })
 );
 
-Q("#control-panel").appendChild(
+Q("#Qcontrols").appendChild(
     Qbutton("grid", () => {
         board.toggleGrid();
         ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
@@ -53,7 +53,7 @@ app.addEventListener("click", (e) => {
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
-    makeFooter();
+    Qfooter();
     app.style.backgroundColor = BACKGROUND;
     console.log(`loading done`);
 });

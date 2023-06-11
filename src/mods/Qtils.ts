@@ -1,4 +1,9 @@
-import { Q_SITES } from "./qsites.js";
+const Q_SITES: Record<string, string> = {
+    root: "root.html",
+    automata: "automata.html",
+    plot: "plot.html",
+    blank: "blank.html",
+};
 
 // TODO add make Qele from Element factory function
 // TODO Q should return Q eles and Qtages should be able to call Q or QQ on themselves
@@ -84,9 +89,9 @@ export function Qtag(
     return ele;
 }
 
-export function makeFooter(): void {
+export function Qfooter(): void {
     for (let site in Q_SITES) {
-        Q("footer").appendChild(
+        Q("#Qfooter").appendChild(
             Qtag("a", { href: Q_SITES[site] }).apQ(Qtag("h2", site))
         );
     }
@@ -97,7 +102,6 @@ export type Qfig = {
     dims: number[];
     dimsScaled: number[];
     numCells: number;
-    delta: number;
     background: string;
 };
 
@@ -107,14 +111,14 @@ export type Qapp = {
 };
 
 export function initQapp(qfig: Qfig): Qapp {
-    const qvs = Q("#app") as HTMLCanvasElement;
+    const qvs = Q("#Qcanvas") as HTMLCanvasElement;
     const ctx = qvs.getContext("2d") as CanvasRenderingContext2D;
 
     qvs.style.backgroundColor = qfig.background;
     [qvs.width, qvs.height] = qfig.dims;
 
     QQ(".title").forEach((n) => (n.textContent = qfig.title));
-    makeFooter();
+    Qfooter();
 
     return {
         qvs,
@@ -133,7 +137,6 @@ export function getQfig(
         dims,
         dimsScaled: dims.map((d) => Math.floor(d / numCells)),
         numCells,
-        delta: Math.floor(255 / numCells),
         background,
     };
 }

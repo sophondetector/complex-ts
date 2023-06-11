@@ -6,25 +6,25 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title class="title"></title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Qstyle.css">
 </head>
 
 <body>
 
     <div class="row-flex">
 
-        <div id="control-panel" class="col-flex">
-            <h2 id="main-title" class="title"></h2>
+        <div id="Qcontrols" class="col-flex">
+            <h2 class="title"></h2>
         </div>
         l
     </div>
 
-    <footer class="row-flex"></footer>
+    <footer id="Qfooter" class="row-flex"></footer>
 
     <script type="module">
-        import { makeFooter, QQ } from '../dist/mods/utils.js'
-        const TITLE = "ROOT DIR"
-        makeFooter()
+        import { Qfooter, QQ } from '../dist/mods/qutils.js'
+        const TITLE = "Q_ROOT DIR"
+        Qfooter()
         QQ('.title').forEach((e) => {
             e.textContent = TITLE
         })
