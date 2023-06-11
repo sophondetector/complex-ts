@@ -17,7 +17,7 @@ function anim() {
     const k = 500;
     const m = 800;
     const d = 200;
-    const s = m - d * Math.abs(Math.sin(Date.now() / k));
+    const s = m - d * Math.sin(Date.now() / k);
     const [x, y] = dims.map((n) => {
         return (n - s) / 2;
     });
