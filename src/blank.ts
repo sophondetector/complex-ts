@@ -4,26 +4,41 @@ const Q_FIG = getQfig("blank .app", [1500, 900], 8, "white");
 
 const Q_APP = initQapp(Q_FIG);
 
-anim();
+var TMP_ANIM = true;
+var ANIM = true;
+var K = 500;
+
+const toggleAnim = (val?: boolean) => {
+    ANIM = typeof val === "boolean" ? val : !ANIM;
+    if (ANIM) {
+        anim();
+    }
+    Q("#anim-display").innerHTML = `${ANIM ? "ON" : "OFF"}`;
+};
 
 function anim() {
+    if (!ANIM) {
+        return;
+    }
     requestAnimationFrame(anim);
+
     const { ctx } = Q_APP;
     const { dims, background } = Q_FIG;
 
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, ...dims);
 
-    const k = 500;
-    const m = 800;
+    const m = 500;
     const d = 200;
-    const s = m - d * Math.sin(Date.now() / k);
+    const s = m - d * Math.sin(Date.now() / K);
     const [x, y] = dims.map((n) => {
         return (n - s) / 2;
     });
 
     ctx.fillStyle = "red";
     ctx.fillRect(x, y, s, s);
+
+    Q("#S-display").innerText = `${s}`;
 }
 
 Q("#Qcontrols").append(
@@ -53,18 +68,33 @@ Q("#Qcontrols").append(
 
     Qtag("input", {
         type: "range",
-        min: 0,
-        max: 100,
-        value: 50,
-        id: "angle-slider",
-    }).evlQ("input", function () {
-        //@ts-ignore
-        Q("#angle-slider-display").textContent = this.value;
-    }),
-
-    Qtag("span", "50", {
-        id: "angle-slider-display",
+        min: 100,
+        max: 1000,
+        value: K,
+        id: "slider",
     })
+        .evlQ("input", function () {
+            //@ts-ignore
+            K = this.value;
+            Q("#slider-display").innerText = K;
+        })
+        .evlQ("mousedown", () => {
+            TMP_ANIM = ANIM;
+            toggleAnim(false);
+        })
+        .evlQ("mouseup", () => {
+            toggleAnim(TMP_ANIM);
+        }),
+
+    Qtag("p", "K: ").appQ(Qtag("span", `${K}`, { id: "slider-display" })),
+
+    Qtag("p", "Animation: ").appQ(
+        Qtag("span", `${ANIM ? "ON" : "OFF"}`, { id: "anim-display" })
+    ),
+
+    Qtag("div", "Side: ").appQ(Qtag("span", "", { id: "S-display" })),
+
+    Qbtn("Animation On/Off", toggleAnim)
 
     // Qbtn("click me!", () => {
     //     Q("#Qcontrols").append(Qtag("p", "clicked!"));
@@ -76,3 +106,5 @@ Q("#Qcontrols").append(
     //     });
     // }),
 );
+
+window.addEventListener("load", anim);

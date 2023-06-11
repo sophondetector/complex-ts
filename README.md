@@ -38,8 +38,12 @@ The same rules apply to function and variable names as they do to filenames with
 -   Capital `Q` should not appear in variable names except in the following format `Q_FOO` (e.g. if all caps).
 -   `classes` and `interfaces` should be name with the `Q_[A-Z][a-z]+` pattern
 
-#### Q 'magic' values
+### Qtils 'magic' selectors
 
 TODO
 
--   `.title`
+-   `.Qtitle`
+-   `#Qfooter`
+-   `#Qcontrols`
+-   `#Qcanvas`
+-   `#Qentry`

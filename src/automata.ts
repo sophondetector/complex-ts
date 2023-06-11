@@ -52,7 +52,7 @@ app.addEventListener("click", (e) => {
 });
 
 window.addEventListener("load", () => {
-    QQ(".title").forEach((n) => (n.textContent = TITLE));
+    QQ("Qtitle").forEach((n) => (n.textContent = TITLE));
     initQfooter();
     app.style.backgroundColor = BACKGROUND;
     console.log(`loading done`);

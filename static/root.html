@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title class="title"></title>
+    <title class="Qtitle">
+    </title>
     <link rel="stylesheet" href="Qstyle.css">
 </head>
 
@@ -14,7 +15,7 @@
     <div class="row-flex">
 
         <div id="Qcontrols" class="col-flex">
-            <h2 class="title"></h2>
+            <h1 class="Qtitle"></h1>
         </div>
         l
     </div>
@@ -25,7 +26,7 @@
         import { initQfooter, QQ } from '../dist/mods/Qtils.js'
         const TITLE = "Q_ROOT DIR"
         initQfooter()
-        QQ('.title').forEach((e) => {
+        QQ('Qtitle').forEach((e) => {
             e.textContent = TITLE
         })
     </script>

@@ -100,7 +100,7 @@ Q("#Qcontrols").appendChild(
 );
 
 window.addEventListener("load", () => {
-    QQ(".title").forEach((n) => (n.textContent = TITLE));
+    QQ("Qtitle").forEach((n) => (n.textContent = TITLE));
     initQfooter();
     app.style.backgroundColor = BACKGROUND;
     ctx.fillStyle = DEFAULT_COLOR;

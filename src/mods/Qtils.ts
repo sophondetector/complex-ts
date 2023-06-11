@@ -12,7 +12,7 @@ const Q_SITES: Record<string, string> = {
 
 // TODO refac to function(interface Q_Fig) => Q_App
 export type Q_Fig = {
-    title: string;
+    Qtitle: string;
     dims: number[];
     cellDims: number[];
     cellsPerSide: number; // TODO => number[]
@@ -26,7 +26,7 @@ export type Q_App = {
 
 type Q_Ele = HTMLElement & {
     evlQ: (eventType: string, cb: EventListener) => Q_Ele;
-    apdQ: (...eles: Array<HTMLElement | Q_Ele>) => Q_Ele;
+    appQ: (...eles: Array<HTMLElement | Q_Ele>) => Q_Ele;
     // TODO: parQ which returns element parent
     // TODO: clkQ, shortcut for evlQ("click", () => etc)
 };
@@ -96,7 +96,7 @@ export function Qtag(
         return this;
     };
 
-    ele.apdQ = function (...eles: Array<HTMLElement | Q_Ele>): Q_Ele {
+    ele.appQ = function (...eles: Array<HTMLElement | Q_Ele>): Q_Ele {
         this.append(...eles);
         return this;
     };
@@ -107,7 +107,7 @@ export function Qtag(
 export function initQfooter(): void {
     for (let site in Q_SITES) {
         Q("#Qfooter").appendChild(
-            Qtag("a", { href: Q_SITES[site] }).apdQ(Qtag("h2", site))
+            Qtag("a", { href: Q_SITES[site] }).appQ(Qtag("h1", site))
         );
     }
 }
@@ -119,7 +119,7 @@ export function initQapp(qfig: Q_Fig): Q_App {
     qvs.style.backgroundColor = qfig.background;
     [qvs.width, qvs.height] = qfig.dims;
 
-    QQ(".title").forEach((n) => (n.textContent = qfig.title));
+    QQ(".Qtitle").forEach((n) => (n.innerText = qfig.Qtitle));
     initQfooter();
 
     return {
@@ -129,13 +129,13 @@ export function initQapp(qfig: Q_Fig): Q_App {
 }
 
 export function getQfig(
-    title: string,
+    Qtitle: string,
     dims: number[],
     cellsPerSide: number,
     background: string
 ): Q_Fig {
     return {
-        title,
+        Qtitle,
         dims,
         cellDims: dims.map((d) => Math.floor(d / cellsPerSide)),
         cellsPerSide,

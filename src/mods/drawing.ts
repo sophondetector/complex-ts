@@ -74,6 +74,7 @@ export function drawManyCircles(
     scalex: number,
     scaley: number
 ) {
+    //@ts-ignore
     const getStyle = (r, g) => {
         const cv = [255 - delta * r, 255 - delta * g];
         return `rgb(0, ${cv[0]}, ${cv[1]})`;
