@@ -1,28 +1,28 @@
-import { Q, Qtag, Qbutton, getQfig, initQapp } from "./mods/Qtils.js";
+import { Q, Qtag, Qbtn, getQfig, initQapp } from "./mods/Qtils.js";
 
 const Q_FIG = getQfig("blank .app", [1500, 900], 8, "white");
 
 const Q_APP = initQapp(Q_FIG);
 
 Q("#Qcontrols").append(
-    Qbutton("f", () => {
-        const delta = Math.floor(255 / Q_FIG.numCells);
-        for (let i = 0; i < Q_FIG.numCells; i++) {
-            for (let j = 0; j < Q_FIG.numCells; j++) {
+    Qbtn("f", () => {
+        const delta = Math.floor(255 / Q_FIG.cellsPerSide);
+        for (let i = 0; i < Q_FIG.cellsPerSide; i++) {
+            for (let j = 0; j < Q_FIG.cellsPerSide; j++) {
                 Q_APP.ctx.fillStyle = `rgb(${Math.floor(
                     255 - delta * i
                 )}, ${Math.floor(255 - delta * j)}, 0)`;
                 Q_APP.ctx.fillRect(
-                    j * Q_FIG.dimsScaled[0],
-                    i * Q_FIG.dimsScaled[1],
-                    Q_FIG.dimsScaled[0],
-                    Q_FIG.dimsScaled[1]
+                    j * Q_FIG.cellDims[0],
+                    i * Q_FIG.cellDims[1],
+                    Q_FIG.cellDims[0],
+                    Q_FIG.cellDims[1]
                 );
             }
         }
     }),
 
-    Qbutton("reset", () => {
+    Qbtn("reset", () => {
         const tmp = Q_APP.ctx.fillStyle;
         Q_APP.ctx.fillStyle = Q_FIG.background;
         Q_APP.ctx.fillRect(0, 0, Q_FIG.dims[0], Q_FIG.dims[1]);
@@ -44,11 +44,11 @@ Q("#Qcontrols").append(
         id: "angle-slider-display",
     })
 
-    // Qbutton("click me!", () => {
+    // Qbtn("click me!", () => {
     //     Q("#Qcontrols").append(Qtag("p", "clicked!"));
     // }),
 
-    // Qbutton("reset-paras", () => {
+    // Qbtn("reset-paras", () => {
     //     QQ("#Qcontrols > p").forEach((e) => {
     //         e.remove();
     //     });

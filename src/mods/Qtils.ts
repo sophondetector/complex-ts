@@ -5,11 +5,17 @@ const Q_SITES: Record<string, string> = {
     blank: "blank.html",
 };
 
+// type Dims = {
+//     x: number,
+//     y: number
+// }
+
+// TODO refac to function(interface Q_Fig) => Q_App
 export type Q_Fig = {
     title: string;
     dims: number[];
-    dimsScaled: number[];
-    numCells: number;
+    cellDims: number[];
+    cellsPerSide: number; // TODO => number[]
     background: string;
 };
 
@@ -27,9 +33,6 @@ type Q_Ele = HTMLElement & {
 
 type Q_Opts = Record<string, any>;
 
-// TODO add make Q_Ele from Element factory function
-// TODO Q should return Q eles and Qtages should be able to call Q or QQ on themselves
-// TODO add reset to Q_App type
 // TODO make Q and QQ return a Q_Ele with the QtagFrom(HTMLElement) factory
 
 export function Q(s: string): Element {
@@ -48,8 +51,8 @@ export function QQ(s: string): Array<Element> {
     return Array.from(res);
 }
 
-// TODO: Qa, Qp, Qimg, Qinput, Qdiv
-export function Qbutton(label: string, cb: () => void, id?: string): Q_Ele {
+// TODO: Qa, Qp, Qimg, Qinp, Qdiv
+export function Qbtn(label: string, cb: () => void, id?: string): Q_Ele {
     return Qtag("button", label, { id: id ? id : `${label}-button` }).evlQ(
         "click",
         cb
@@ -128,14 +131,14 @@ export function initQapp(qfig: Q_Fig): Q_App {
 export function getQfig(
     title: string,
     dims: number[],
-    numCells: number,
+    cellsPerSide: number,
     background: string
 ): Q_Fig {
     return {
         title,
         dims,
-        dimsScaled: dims.map((d) => Math.floor(d / numCells)),
-        numCells,
+        cellDims: dims.map((d) => Math.floor(d / cellsPerSide)),
+        cellsPerSide,
         background,
     };
 }

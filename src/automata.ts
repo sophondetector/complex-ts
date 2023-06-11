@@ -1,7 +1,7 @@
 import { Board } from "./mods/board.js";
 import { abi } from "./mods/complex.js";
 import { resetCanvas } from "./mods/drawing.js";
-import { Q, QQ, Qbutton, initQfooter } from "./mods/Qtils.js";
+import { Q, QQ, Qbtn, initQfooter } from "./mods/Qtils.js";
 
 const TITLE = "automatamata";
 var CELL_FILL: string | CanvasGradient = "lightblue";
@@ -34,14 +34,14 @@ const board = new Board(
 );
 
 Q("#Qcontrols").appendChild(
-    Qbutton("reset", () => {
+    Qbtn("reset", () => {
         resetCanvas(ctx, BACKGROUND, CANVAS_RES);
         ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
     })
 );
 
 Q("#Qcontrols").appendChild(
-    Qbutton("grid", () => {
+    Qbtn("grid", () => {
         board.toggleGrid();
         ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
     })
