@@ -1,12 +1,10 @@
-# untitled-graphics project
+# untitled-graphics project and Qtils framework
 
-houses `complex-ts` and `board` modules. `complex-ts` implements complex numbers in javascript. `board` is a layer of abstraction around the `canvas api` for math-animation type projects and for housing cellular automata.
-
+`complex-ts` is an implementation of the complex numbers in typescript
+`Qtils` is my framework for making demo-type sites
 `automata` is intended to be a playground for defining cellular automata.
 `plot` is intended to be a graphing calculator playground.
 `blank` is for learning and experimenting with the canvas api.
-
-`utils` is a small library of convenience functions for projects in this framework.
 
 ## running
 

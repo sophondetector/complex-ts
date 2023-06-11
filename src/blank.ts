@@ -35,11 +35,11 @@ Q("#control-panel").append(
         value: 50,
         id: "angle-slider",
     }).evQ("input", function () {
-        Q("#slider-display").textContent = this.value;
+        Q("#angle-slider-display").textContent = this.value;
     }),
 
     Qtag("span", "50", {
-        id: "slider-display",
+        id: "angle-slider-display",
     })
 
     // Qbutton("click me!", () => {

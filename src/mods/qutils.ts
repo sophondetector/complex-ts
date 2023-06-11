@@ -1,8 +1,9 @@
-import { SITES } from "./sites.js";
+import { Q_SITES } from "./qsites.js";
 
-// TODO add make QEle from Element factory function
+// TODO add make Qele from Element factory function
 // TODO Q should return Q eles and Qtages should be able to call Q or QQ on themselves
 // TODO add reset to Qapp type
+// TODO make Q and QQ return a Qele with the qTagFrom(HTMLElement) factory
 
 export function Q(s: string): Element {
     const res = document.querySelector(s);
@@ -21,32 +22,32 @@ export function QQ(s: string): Array<Element> {
 }
 
 // TODO: Qa, Qp, Qimg, Qinput, Qdiv
-export function Qbutton(label: string, cb: () => void, id?: string): QEle {
+export function Qbutton(label: string, cb: () => void, id?: string): Qele {
     return Qtag("button", label, { id: id ? id : `${label}-button` }).evQ(
         "click",
         cb
     );
 }
 
-type QEle = HTMLElement & {
-    evQ: (eventType: string, cb: EventListener) => QEle;
-    apQ: (...eles: Array<HTMLElement | QEle>) => QEle;
+type Qele = HTMLElement & {
+    evQ: (eventType: string, cb: EventListener) => Qele;
+    apQ: (...eles: Array<HTMLElement | Qele>) => Qele;
     // TODO: parQ which returns element parent
     // TODO: clQ, shortcut for evQ("click", () => etc)
 };
 
-type QOpts = Record<string, any>;
+type Qopts = Record<string, any>;
 
-export function Qtag(name: string): QEle;
-export function Qtag(name: string, text: string): QEle;
-export function Qtag(name: string, opts: QOpts): QEle;
-export function Qtag(name: string, text: string, opts: QOpts): QEle;
+export function Qtag(name: string): Qele;
+export function Qtag(name: string, text: string): Qele;
+export function Qtag(name: string, opts: Qopts): Qele;
+export function Qtag(name: string, text: string, opts: Qopts): Qele;
 export function Qtag(
     name: string,
-    textOrOpts?: QOpts | string,
-    opts?: QOpts
-): QEle {
-    const ele = document.createElement(name) as QEle;
+    textOrOpts?: Qopts | string,
+    opts?: Qopts
+): Qele {
+    const ele = document.createElement(name) as Qele;
     switch (typeof textOrOpts) {
         case "string":
             ele.innerText = textOrOpts;
@@ -69,13 +70,13 @@ export function Qtag(
         }
     }
 
-    ele.evQ = function (type: string, cb: EventListener): QEle {
+    ele.evQ = function (type: string, cb: EventListener): Qele {
         cb.bind(this);
         this.addEventListener(type, cb);
         return this;
     };
 
-    ele.apQ = function (...eles: Array<HTMLElement | QEle>): QEle {
+    ele.apQ = function (...eles: Array<HTMLElement | Qele>): Qele {
         this.append(...eles);
         return this;
     };
@@ -84,9 +85,9 @@ export function Qtag(
 }
 
 export function makeFooter(): void {
-    for (let site in SITES) {
+    for (let site in Q_SITES) {
         Q("footer").appendChild(
-            Qtag("a", { href: SITES[site] }).apQ(Qtag("h2", site))
+            Qtag("a", { href: Q_SITES[site] }).apQ(Qtag("h2", site))
         );
     }
 }
