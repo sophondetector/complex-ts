@@ -28,41 +28,74 @@ export function resetCanvas(
 }
 
 /** if altId not passed, id prop defaults to label */
-export function button(
-    label: string,
-    callback: () => void,
-    id?: string
-): HTMLButtonElement {
-    const bEle = ele("button", {
+export function button(label: string, cb: () => void, id?: string): QEle {
+    const bEle = Qel("button", {
         text: label,
         id: id ? id : `${label}-button`,
-    }) as HTMLButtonElement;
-    bEle.addEventListener("click", callback);
+    });
+    bEle.evQ("click", cb);
     return bEle;
 }
 
-export function ele(name: string, opts?: object): HTMLElement {
-    const ele = document.createElement(name);
+type QEle = HTMLElement & {
+    evQ: (eventType: string, cb: EventListener) => QEle;
+    apQ: (...eles: Array<HTMLElement | QEle>) => QEle;
+    // TODO: parQ which returns element parent
+    // TODO: clQ, shortcut for evQ("click", () => etc)
+};
 
-    for (let k in opts) {
-        let v = opts[k];
+type QOpts = Record<string, any>;
 
-        if (k === "text") {
-            ele.innerText = v;
-            continue;
-        }
-
-        ele.setAttribute(k, v);
+export function Qel(name: string): QEle;
+export function Qel(name: string, text: string): QEle;
+export function Qel(name: string, opts: QOpts): QEle;
+export function Qel(name: string, text: string, opts: QOpts): QEle;
+export function Qel(
+    name: string,
+    textOrOpts?: QOpts | string,
+    opts?: QOpts
+): QEle {
+    const ele = document.createElement(name) as QEle;
+    switch (typeof textOrOpts) {
+        case "string":
+            ele.innerText = textOrOpts;
+            break;
+        case "object":
+            opts = textOrOpts;
+            break;
     }
+
+    if (typeof opts === "object") {
+        for (let k in opts) {
+            let v = opts[k];
+
+            if (k === "text") {
+                ele.innerText = v;
+                continue;
+            }
+
+            ele.setAttribute(k, v);
+        }
+    }
+
+    ele.evQ = function (type: string, cb: EventListener): QEle {
+        cb.bind(this);
+        this.addEventListener(type, cb);
+        return this;
+    };
+
+    ele.apQ = function (...eles: Array<HTMLElement | QEle>): QEle {
+        this.append(...eles);
+        return this;
+    };
 
     return ele;
 }
 
 export function makeFooter(): void {
     for (let site in SITES) {
-        const a = ele("a", { href: SITES[site] });
-        const h2 = ele("h2", { text: site });
-        a.appendChild(h2);
-        Q("footer").appendChild(a);
+        Q("footer").appendChild(
+            Qel("a", { href: SITES[site] }).apQ(Qel("h2", site))
+        );
     }
 }

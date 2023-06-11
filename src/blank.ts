@@ -1,4 +1,4 @@
-import { Q, QQ, ele, button, makeFooter } from "./mods/utils.js";
+import { Q, QQ, Qel, button, makeFooter } from "./mods/utils.js";
 
 type Vec2 = [number, number];
 
@@ -62,26 +62,29 @@ window.addEventListener("load", () => {
             ctx.fillStyle = BACKGROUND;
             ctx.fillRect(0, 0, ...DIMS);
             ctx.fillStyle = tmp;
+        }),
+        Qel("button", {
+            id: "mr-button",
+            text: "click me!",
+        }).evQ("click", function () {
+            Q("#control-panel").appendChild(Qel("p", "clicked!"));
+        }),
+        button("reset-paras", () => {
+            QQ("#control-panel > p").forEach((e) => {
+                e.remove();
+            });
+        }),
+        Qel("input", {
+            type: "range",
+            min: 0,
+            max: 100,
+            value: 50,
+            id: "angle-slider",
+        }).evQ("input", function () {
+            Q("#slider-display").textContent = this.value;
+        }),
+        Qel("span", "50", {
+            id: "slider-display",
         })
     );
-
-    const slider = ele("input", {
-        type: "range",
-        min: 0,
-        max: 100,
-        value: 50,
-        id: "theta",
-    });
-
-    const sliderValue = ele("span", {
-        text: slider.value,
-    });
-
-    slider.addEventListener("input", () => {
-        sliderValue.textContent = slider.value;
-    });
-
-    [slider, sliderValue].forEach((e) => {
-        Q("#control-panel").appendChild(e);
-    });
 });
