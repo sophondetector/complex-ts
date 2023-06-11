@@ -5,10 +5,32 @@ const Q_SITES: Record<string, string> = {
     blank: "blank.html",
 };
 
-// TODO add make Qele from Element factory function
+export type Q_Fig = {
+    title: string;
+    dims: number[];
+    dimsScaled: number[];
+    numCells: number;
+    background: string;
+};
+
+export type Q_App = {
+    qvs: HTMLCanvasElement;
+    ctx: CanvasRenderingContext2D;
+};
+
+type Q_Ele = HTMLElement & {
+    evlQ: (eventType: string, cb: EventListener) => Q_Ele;
+    apdQ: (...eles: Array<HTMLElement | Q_Ele>) => Q_Ele;
+    // TODO: parQ which returns element parent
+    // TODO: clQ, shortcut for evlQ("click", () => etc)
+};
+
+type Q_Opts = Record<string, any>;
+
+// TODO add make Q_Ele from Element factory function
 // TODO Q should return Q eles and Qtages should be able to call Q or QQ on themselves
-// TODO add reset to Qapp type
-// TODO make Q and QQ return a Qele with the qTagFrom(HTMLElement) factory
+// TODO add reset to Q_App type
+// TODO make Q and QQ return a Q_Ele with the QtagFrom(HTMLElement) factory
 
 export function Q(s: string): Element {
     const res = document.querySelector(s);
@@ -27,32 +49,22 @@ export function QQ(s: string): Array<Element> {
 }
 
 // TODO: Qa, Qp, Qimg, Qinput, Qdiv
-export function Qbutton(label: string, cb: () => void, id?: string): Qele {
-    return Qtag("button", label, { id: id ? id : `${label}-button` }).evQ(
+export function Qbutton(label: string, cb: () => void, id?: string): Q_Ele {
+    return Qtag("button", label, { id: id ? id : `${label}-button` }).evlQ(
         "click",
         cb
     );
 }
-
-type Qele = HTMLElement & {
-    evQ: (eventType: string, cb: EventListener) => Qele;
-    apQ: (...eles: Array<HTMLElement | Qele>) => Qele;
-    // TODO: parQ which returns element parent
-    // TODO: clQ, shortcut for evQ("click", () => etc)
-};
-
-type Qopts = Record<string, any>;
-
-export function Qtag(name: string): Qele;
-export function Qtag(name: string, text: string): Qele;
-export function Qtag(name: string, opts: Qopts): Qele;
-export function Qtag(name: string, text: string, opts: Qopts): Qele;
+export function Qtag(name: string): Q_Ele;
+export function Qtag(name: string, text: string): Q_Ele;
+export function Qtag(name: string, opts: Q_Opts): Q_Ele;
+export function Qtag(name: string, text: string, opts: Q_Opts): Q_Ele;
 export function Qtag(
     name: string,
-    textOrOpts?: Qopts | string,
-    opts?: Qopts
-): Qele {
-    const ele = document.createElement(name) as Qele;
+    textOrOpts?: Q_Opts | string,
+    opts?: Q_Opts
+): Q_Ele {
+    const ele = document.createElement(name) as Q_Ele;
     switch (typeof textOrOpts) {
         case "string":
             ele.innerText = textOrOpts;
@@ -75,13 +87,13 @@ export function Qtag(
         }
     }
 
-    ele.evQ = function (type: string, cb: EventListener): Qele {
+    ele.evlQ = function (type: string, cb: EventListener): Q_Ele {
         cb.bind(this);
         this.addEventListener(type, cb);
         return this;
     };
 
-    ele.apQ = function (...eles: Array<HTMLElement | Qele>): Qele {
+    ele.apdQ = function (...eles: Array<HTMLElement | Q_Ele>): Q_Ele {
         this.append(...eles);
         return this;
     };
@@ -89,28 +101,15 @@ export function Qtag(
     return ele;
 }
 
-export function Qfooter(): void {
+export function initQfooter(): void {
     for (let site in Q_SITES) {
         Q("#Qfooter").appendChild(
-            Qtag("a", { href: Q_SITES[site] }).apQ(Qtag("h2", site))
+            Qtag("a", { href: Q_SITES[site] }).apdQ(Qtag("h2", site))
         );
     }
 }
 
-export type Qfig = {
-    title: string;
-    dims: number[];
-    dimsScaled: number[];
-    numCells: number;
-    background: string;
-};
-
-export type Qapp = {
-    qvs: HTMLCanvasElement;
-    ctx: CanvasRenderingContext2D;
-};
-
-export function initQapp(qfig: Qfig): Qapp {
+export function initQapp(qfig: Q_Fig): Q_App {
     const qvs = Q("#Qcanvas") as HTMLCanvasElement;
     const ctx = qvs.getContext("2d") as CanvasRenderingContext2D;
 
@@ -118,7 +117,7 @@ export function initQapp(qfig: Qfig): Qapp {
     [qvs.width, qvs.height] = qfig.dims;
 
     QQ(".title").forEach((n) => (n.textContent = qfig.title));
-    Qfooter();
+    initQfooter();
 
     return {
         qvs,
@@ -131,7 +130,7 @@ export function getQfig(
     dims: number[],
     numCells: number,
     background: string
-): Qfig {
+): Q_Fig {
     return {
         title,
         dims,

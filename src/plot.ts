@@ -1,7 +1,7 @@
 import { Board } from "./mods/board.js";
 import { resetCanvas } from "./mods/drawing.js";
 import { abi, rcis, Complex } from "./mods/complex.js";
-import { Q, QQ, Qbutton, Qfooter } from "./mods/Qtils.js";
+import { Q, QQ, Qbutton, initQfooter } from "./mods/Qtils.js";
 
 const TWOPI = Math.PI * 2;
 
@@ -101,7 +101,7 @@ Q("#Qcontrols").appendChild(
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
-    Qfooter();
+    initQfooter();
     app.style.backgroundColor = BACKGROUND;
     ctx.fillStyle = DEFAULT_COLOR;
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);

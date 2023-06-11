@@ -33,9 +33,10 @@ Good: `Q_Foo.html` or `Qfoo.html`
 
 The same rules apply to function and variable names as they do to filenames with some additional rules:
 
--   _Chained methods_ should follow the format /[a-z]{,3}Q/ e.g. `Qtag("a", { href: "example.com" }).fooQ(...args)`
-
+-   _functions_ should follow the format `Q[a-z]+` or `[a-z]+Q[a-z]+` e.g. `Qtag("a", { href: "example.com" })` or `initQthing`
+-   _methods_ should follow the format /[a-z]{,3}Q/ e.g. `Qtag("a", { href: "example.com" }).fooQ(...args)`
 -   Capital `Q` should not appear in variable names except in the following format `Q_FOO` (e.g. if all caps).
+-   `classes` and `interfaces` should be name with the `Q_[A-Z][a-z]+` pattern
 
 #### Q 'magic' values
 

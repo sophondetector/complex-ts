@@ -22,9 +22,9 @@
     <footer id="Qfooter" class="row-flex"></footer>
 
     <script type="module">
-        import { Qfooter, QQ } from '../dist/mods/qutils.js'
+        import { initQfooter, QQ } from '../dist/mods/Qtils.js'
         const TITLE = "Q_ROOT DIR"
-        Qfooter()
+        initQfooter()
         QQ('.title').forEach((e) => {
             e.textContent = TITLE
         })

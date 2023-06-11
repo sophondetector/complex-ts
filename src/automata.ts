@@ -1,7 +1,7 @@
 import { Board } from "./mods/board.js";
 import { abi } from "./mods/complex.js";
 import { resetCanvas } from "./mods/drawing.js";
-import { Q, QQ, Qbutton, Qfooter } from "./mods/Qtils.js";
+import { Q, QQ, Qbutton, initQfooter } from "./mods/Qtils.js";
 
 const TITLE = "automatamata";
 var CELL_FILL: string | CanvasGradient = "lightblue";
@@ -53,7 +53,7 @@ app.addEventListener("click", (e) => {
 
 window.addEventListener("load", () => {
     QQ(".title").forEach((n) => (n.textContent = TITLE));
-    Qfooter();
+    initQfooter();
     app.style.backgroundColor = BACKGROUND;
     console.log(`loading done`);
 });

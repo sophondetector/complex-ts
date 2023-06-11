@@ -35,7 +35,7 @@ Q("#Qcontrols").append(
         max: 100,
         value: 50,
         id: "angle-slider",
-    }).evQ("input", function () {
+    }).evlQ("input", function () {
         Q("#angle-slider-display").textContent = this.value;
     }),
 
