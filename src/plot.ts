@@ -1,6 +1,7 @@
 import { Board } from "./mods/board.js";
+import { resetCanvas } from "./mods/drawing.js";
 import { abi, rcis, Complex } from "./mods/complex.js";
-import { Q, QQ, resetCanvas, button, makeFooter } from "./mods/utils.js";
+import { Q, QQ, Qbutton, makeFooter } from "./mods/qutils.js";
 
 const TWOPI = Math.PI * 2;
 
@@ -52,19 +53,19 @@ const polarPlot = (g: (th: number) => Complex) => {
 };
 
 Q("#control-panel").appendChild(
-    button("plotXy", () => {
+    Qbutton("plotXy", () => {
         plot((x: number) => (x * x) / 1000);
     })
 );
 
 Q("#control-panel").appendChild(
-    button("polarPlot", () => {
+    Qbutton("polarPlot", () => {
         polarPlot((th: number) => rcis(300, th));
     })
 );
 
 Q("#control-panel").appendChild(
-    button("plot nth roots", () => {
+    Qbutton("plot nth roots", () => {
         const tmp = ctx.fillStyle;
         ctx.fillStyle = "darkred";
 
@@ -82,14 +83,14 @@ Q("#control-panel").appendChild(
 );
 
 Q("#control-panel").appendChild(
-    button("grid", () => {
+    Qbutton("grid", () => {
         board.toggleGrid();
         ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
     })
 );
 
 Q("#control-panel").appendChild(
-    button("reset", () => {
+    Qbutton("reset", () => {
         resetCanvas(ctx, BACKGROUND, CANVAS_RES);
         const tmp = ctx.fillStyle;
         ctx.fillStyle = DEFAULT_COLOR;

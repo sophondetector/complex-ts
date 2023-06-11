@@ -1,7 +1,7 @@
 import { SITES } from "./sites.js";
 
 // TODO add make QEle from Element factory function
-// TODO Q should return Q eles and Qeles should be able to call Q or QQ on themselves
+// TODO Q should return Q eles and Qtages should be able to call Q or QQ on themselves
 // TODO add reset to Qapp type
 
 export function Q(s: string): Element {
@@ -20,21 +20,9 @@ export function QQ(s: string): Array<Element> {
     return Array.from(res);
 }
 
-// TODO remove this from codebase
-export function resetCanvas(
-    ctx: CanvasRenderingContext2D,
-    background: string,
-    canvasSize: number
-): void {
-    const tmp = ctx.fillStyle;
-    ctx.fillStyle = background;
-    ctx.fillRect(0, 0, canvasSize, canvasSize);
-    ctx.fillStyle = tmp;
-}
-
-// TODO: a, p, img, input, div
-export function button(label: string, cb: () => void, id?: string): QEle {
-    return Qel("button", label, { id: id ? id : `${label}-button` }).evQ(
+// TODO: Qa, Qp, Qimg, Qinput, Qdiv
+export function Qbutton(label: string, cb: () => void, id?: string): QEle {
+    return Qtag("button", label, { id: id ? id : `${label}-button` }).evQ(
         "click",
         cb
     );
@@ -49,11 +37,11 @@ type QEle = HTMLElement & {
 
 type QOpts = Record<string, any>;
 
-export function Qel(name: string): QEle;
-export function Qel(name: string, text: string): QEle;
-export function Qel(name: string, opts: QOpts): QEle;
-export function Qel(name: string, text: string, opts: QOpts): QEle;
-export function Qel(
+export function Qtag(name: string): QEle;
+export function Qtag(name: string, text: string): QEle;
+export function Qtag(name: string, opts: QOpts): QEle;
+export function Qtag(name: string, text: string, opts: QOpts): QEle;
+export function Qtag(
     name: string,
     textOrOpts?: QOpts | string,
     opts?: QOpts
@@ -98,7 +86,7 @@ export function Qel(
 export function makeFooter(): void {
     for (let site in SITES) {
         Q("footer").appendChild(
-            Qel("a", { href: SITES[site] }).apQ(Qel("h2", site))
+            Qtag("a", { href: SITES[site] }).apQ(Qtag("h2", site))
         );
     }
 }
