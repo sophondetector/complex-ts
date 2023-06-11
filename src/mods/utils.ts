@@ -27,7 +27,6 @@ export function resetCanvas(
     ctx.fillStyle = tmp;
 }
 
-/** if altId not passed, id prop defaults to label */
 export function button(label: string, cb: () => void, id?: string): QEle {
     const bEle = Qel("button", {
         text: label,
