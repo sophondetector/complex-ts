@@ -22,7 +22,7 @@ type Q_Ele = HTMLElement & {
     evlQ: (eventType: string, cb: EventListener) => Q_Ele;
     apdQ: (...eles: Array<HTMLElement | Q_Ele>) => Q_Ele;
     // TODO: parQ which returns element parent
-    // TODO: clQ, shortcut for evlQ("click", () => etc)
+    // TODO: clkQ, shortcut for evlQ("click", () => etc)
 };
 
 type Q_Opts = Record<string, any>;
