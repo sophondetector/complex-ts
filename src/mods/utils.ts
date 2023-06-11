@@ -1,5 +1,9 @@
 import { SITES } from "./sites.js";
 
+// TODO add make QEle from Element factory function
+// TODO Q should return Q eles and Qeles should be able to call Q or QQ on themselves
+// TODO add reset to Qapp type
+
 export function Q(s: string): Element {
     const res = document.querySelector(s);
     if (!res) {
@@ -16,6 +20,7 @@ export function QQ(s: string): Array<Element> {
     return Array.from(res);
 }
 
+// TODO remove this from codebase
 export function resetCanvas(
     ctx: CanvasRenderingContext2D,
     background: string,
@@ -27,13 +32,12 @@ export function resetCanvas(
     ctx.fillStyle = tmp;
 }
 
+// TODO: a, p, img, input, div
 export function button(label: string, cb: () => void, id?: string): QEle {
-    const bEle = Qel("button", {
-        text: label,
-        id: id ? id : `${label}-button`,
-    });
-    bEle.evQ("click", cb);
-    return bEle;
+    return Qel("button", label, { id: id ? id : `${label}-button` }).evQ(
+        "click",
+        cb
+    );
 }
 
 type QEle = HTMLElement & {
@@ -97,4 +101,50 @@ export function makeFooter(): void {
             Qel("a", { href: SITES[site] }).apQ(Qel("h2", site))
         );
     }
+}
+
+export type Qfig = {
+    title: string;
+    dims: number[];
+    dimsScaled: number[];
+    numCells: number;
+    delta: number;
+    background: string;
+};
+
+export type Qapp = {
+    qvs: HTMLCanvasElement;
+    ctx: CanvasRenderingContext2D;
+};
+
+export function initQapp(qfig: Qfig): Qapp {
+    const qvs = Q("#app") as HTMLCanvasElement;
+    const ctx = qvs.getContext("2d") as CanvasRenderingContext2D;
+
+    qvs.style.backgroundColor = qfig.background;
+    [qvs.width, qvs.height] = qfig.dims;
+
+    QQ(".title").forEach((n) => (n.textContent = qfig.title));
+    makeFooter();
+
+    return {
+        qvs,
+        ctx,
+    };
+}
+
+export function getQfig(
+    title: string,
+    dims: number[],
+    numCells: number,
+    background: string
+): Qfig {
+    return {
+        title,
+        dims,
+        dimsScaled: dims.map((d) => Math.floor(d / numCells)),
+        numCells,
+        delta: Math.floor(255 / numCells),
+        background,
+    };
 }

@@ -66,3 +66,32 @@ export function testDraw(ctx: CanvasRenderingContext2D) {
         }
     }
 }
+
+export function drawManyCircles(
+    ctx: CanvasRenderingContext2D,
+    num: number,
+    delta: number,
+    scalex: number,
+    scaley: number
+) {
+    const getStyle = (r, g) => {
+        const cv = [255 - delta * r, 255 - delta * g];
+        return `rgb(0, ${cv[0]}, ${cv[1]})`;
+    };
+
+    for (let i = 0; i < num; i++) {
+        for (let j = 0; j < num; j++) {
+            ctx.strokeStyle = getStyle(i, j);
+            ctx.beginPath();
+            ctx.arc(
+                scalex / 2 + j * scalex,
+                scaley / 2 + i * scaley,
+                scaley / 2,
+                0,
+                2 * Math.PI,
+                true
+            );
+            ctx.stroke();
+        }
+    }
+}
