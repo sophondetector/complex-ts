@@ -1,5 +1,5 @@
 import { Complex, abi } from "./mods/complex.js";
-import { Q, Qtag, Qbtn, getQfig, initQapp } from "./mods/Qtils.js";
+import { Q, Qbtn, getQfig, initQapp } from "./mods/Qtils.js";
 
 const Q_FIG = getQfig("mando", [1500, 900], 8, "white");
 const Q_APP = initQapp(Q_FIG);
