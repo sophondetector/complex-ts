@@ -17,17 +17,18 @@
         <div id="Qcontrols" class="col-flex">
             <h1 class="Qtitle"></h1>
         </div>
-        l
+
     </div>
 
     <footer id="Qfooter" class="row-flex"></footer>
 
     <script type="module">
+        // TODO: change to use initQapp
         import { initQfooter, QQ } from '../dist/mods/Qtils.js'
-        const TITLE = "Q_ROOT DIR"
+        const TITLE = 'Q_ROOT DIR'
         initQfooter()
-        QQ('Qtitle').forEach((e) => {
-            e.textContent = TITLE
+        QQ('.Qtitle').forEach((e) => {
+            e.innerText = TITLE
         })
     </script>
 
