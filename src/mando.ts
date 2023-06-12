@@ -47,7 +47,7 @@ Q("#Qcontrols").append(
         qs.textContent = "DONE";
     }),
 
-    Qtag("div", "STATE: ").appQ(Qtag("p", "NOT STARTED", { id: "state" })),
+    Qtag("span", "STATE: ").appQ(Qtag("span", "NOT STARTED", { id: "state" })),
 
     Qbtn("reset", () => {
         const { ctx } = Q_APP;
