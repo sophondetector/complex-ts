@@ -10,71 +10,54 @@ const PX_HEIGHT = cvs.height;
 ctx.translate(PX_WIDTH / 2, PX_HEIGHT / 2);
 
 // coordinate width/height
-const CXW = 1;
-const CXH = 1;
-
-// in pixels
-const CELL_WIDTH = 2;
-const CELL_HEIGHT = 2;
-
-// width/height in cells
-const GRID_WIDTH = PX_WIDTH / CELL_WIDTH;
-const GRID_HEIGHT = PX_HEIGHT / CELL_HEIGHT;
+const CXW = 10 / 3;
+const CXH = 2;
 
 // conversion factors for pixels
 const DW = CXW / PX_WIDTH;
 const DH = CXH / PX_HEIGHT;
 
-const MAX = 2;
-const ITER = 50;
+const THRESH = 2;
+const MAX_ITER = 30;
 const CONV_THRESH = 1e-5;
 
-function Z(c: Complex, iter: number, z?: Complex): Complex {
-    if (iter === 0) return z;
-    z = z ? z : c;
+function Z(c: Complex, iter: number = 0, z?: Complex): Complex {
+    if (iter === MAX_ITER) return z;
+    z = z || c;
     const zNext = z.Pow(2).Sum(c);
     const d = Math.abs(z.r - zNext.r);
     if (d < CONV_THRESH) {
         return zNext;
     }
-    return Z(zNext, --iter, c);
+    return Z(c, ++iter, zNext);
 }
 
 async function main(): Promise<void> {
     ctx.fillStyle = "red";
-    const GW2 = GRID_WIDTH / 2;
-    const GH2 = GRID_HEIGHT / 2;
-    for (var i = -GW2; i < GW2; i++) {
-        for (var j = -GH2; j < GH2; j++) {
-            const ip = CELL_WIDTH * (i - 1 / 2);
-            const jp = CELL_HEIGHT * (j - 1 / 2);
-            const ic = ip * DW;
-            const jc = jp * DH;
-            const iz = abi(ic, jc);
 
-            const res = Z(iz, ITER);
-            if (Math.abs(res.r - iz.r) < MAX) {
-                ctx.fillRect(ip, jp, CELL_WIDTH, CELL_HEIGHT);
+    const w2 = PX_WIDTH / 2;
+    const h2 = PX_HEIGHT / 2;
+
+    for (var i = -w2; i < w2; i++) {
+        for (var j = -h2; j < h2; j++) {
+            const ic = i * DW;
+            const jc = j * DH;
+            const iz = abi(ic, jc);
+            const res = Z(iz);
+            if (Math.abs(res.r - iz.r) < THRESH) {
+                ctx.fillRect(i, j, 1, 1);
             }
         }
     }
-    console.log("finished");
 
-    // for (var i = 0; i < WIDTH; i++) {
-    //     for (var j = 0; j < HEIGHT; j++) {
-    //         const iz = abi(i * DW, j * DH);
-    //         const res = Z(iz, ITER);
-    //         if (Math.abs(res.r - iz.r) < MAX) {
-    //             ctx.fillRect(i, j, 1, 1);
-    //         }
-    //     }
-    // }
+    console.log("finished");
 }
 
 Q("#Qcontrols").append(
     Qbtn("draw", main),
 
     Qbtn("reset", () => {
+        // TODO: untranslate retranslate
         const { ctx } = Q_APP;
         const { background, dims } = Q_FIG;
         const tmp = ctx.fillStyle;
@@ -86,4 +69,4 @@ Q("#Qcontrols").append(
     })
 );
 
-document.addEventListener("load", main);
+// document.addEventListener("DOMContentLoaded", main);
