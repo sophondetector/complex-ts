@@ -3,6 +3,7 @@ const Q_SITES: Record<string, string> = {
     automata: "automata.html",
     plot: "plot.html",
     blank: "blank.html",
+    mando: "mando.html",
 };
 
 // type Dims = {
@@ -31,7 +32,7 @@ type Q_Tag = HTMLElement & {
     // TODO: clkQ, shortcut for evlQ("click", () => etc)
 };
 
-type Q_Opts = Record<string, any>;
+type QtOpts = Record<string, any>;
 
 // TODO make Q and QQ return a Q_Tag with the QtagFrom(HTMLElement) factory
 
@@ -60,12 +61,12 @@ export function Qbtn(label: string, cb: () => void, id?: string): Q_Tag {
 }
 export function Qtag(name: string): Q_Tag;
 export function Qtag(name: string, text: string): Q_Tag;
-export function Qtag(name: string, opts: Q_Opts): Q_Tag;
-export function Qtag(name: string, text: string, opts: Q_Opts): Q_Tag;
+export function Qtag(name: string, opts: QtOpts): Q_Tag;
+export function Qtag(name: string, text: string, opts: QtOpts): Q_Tag;
 export function Qtag(
     name: string,
-    textOrOpts?: Q_Opts | string,
-    opts?: Q_Opts
+    textOrOpts?: QtOpts | string,
+    opts?: QtOpts
 ): Q_Tag {
     const ele = document.createElement(name) as Q_Tag;
     switch (typeof textOrOpts) {
