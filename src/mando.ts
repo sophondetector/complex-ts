@@ -55,7 +55,6 @@ Q("#Qcontrols").append(
         const tmp = ctx.fillStyle;
 
         ctx.fillStyle = background;
-        // ctx.fillRect(0, 0, dims[0], dims[1]);
         //@ts-ignore
         ctx.fillRect(0, 0, ...dims);
         ctx.fillStyle = tmp;
