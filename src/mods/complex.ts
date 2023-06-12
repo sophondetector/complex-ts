@@ -10,6 +10,7 @@ export interface Complex {
     r: number;
     th: number;
     Sum(z: Complex): Complex;
+    Neg(): Complex;
     Mul(z: Complex): Complex;
     Div(z: Complex): Complex;
     Exp(): Complex;
@@ -34,6 +35,10 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
 
         Sum(z: Complex): Complex {
             return abi(this.x + z.x, this.y + z.y);
+        },
+
+        Neg(): Complex {
+            return abi(-1 * this.x, -1 * this.y);
         },
 
         Mul(z: Complex): Complex {

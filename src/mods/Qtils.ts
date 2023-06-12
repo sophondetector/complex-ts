@@ -21,7 +21,7 @@ export type Q_Fig = {
 };
 
 export type Q_App = {
-    qvs: HTMLCanvasElement;
+    cvs: HTMLCanvasElement;
     ctx: CanvasRenderingContext2D;
 };
 
@@ -114,18 +114,18 @@ export function initQfooter(): void {
 }
 
 export function initQapp(qfig: Q_Fig): Q_App {
-    const qvs = Q("#Qcanvas") as HTMLCanvasElement;
-    const ctx = qvs.getContext("2d") as CanvasRenderingContext2D;
+    const cvs = Q("#Qcanvas") as HTMLCanvasElement;
+    const ctx = cvs.getContext("2d") as CanvasRenderingContext2D;
 
-    qvs.style.backgroundColor = qfig.background;
-    [qvs.width, qvs.height] = qfig.dims;
+    cvs.style.backgroundColor = qfig.background;
+    [cvs.width, cvs.height] = qfig.dims;
 
     //@ts-ignore
     QQ(".Qtitle").forEach((n) => (n.innerText = qfig.Qtitle));
     initQfooter();
 
     return {
-        qvs,
+        cvs,
         ctx,
     };
 }
