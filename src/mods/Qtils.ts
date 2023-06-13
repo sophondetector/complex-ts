@@ -105,9 +105,9 @@ export function Qtag(
     return ele;
 }
 
-export function initQfooter(): void {
+export function initQbar(): void {
     for (let site in Q_SITES) {
-        Q("#Qfooter").appendChild(
+        Q("#Qbar").appendChild(
             Qtag("a", { href: Q_SITES[site] }).appQ(Qtag("h1", site))
         );
     }
@@ -122,7 +122,7 @@ export function initQapp(qfig: Q_Fig): Q_App {
 
     //@ts-ignore
     QQ(".Qtitle").forEach((n) => (n.innerText = qfig.Qtitle));
-    initQfooter();
+    initQbar();
 
     return {
         cvs,

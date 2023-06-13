@@ -43,7 +43,7 @@ The same rules apply to function and variable names as they do to filenames with
 TODO
 
 -   `.Qtitle`
--   `#Qfooter`
--   `#Qcontrols`
+-   `#Qbar`
+-   `#Qtrolls`
 -   `#Qcanvas`
 -   `#Qentry`

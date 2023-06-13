@@ -11,11 +11,11 @@ body {
     margin: 0;
 }
 
-.row-flex {
+.Qrow {
     display: flex;
 }
 
-.col-flex {
+.Qcol {
     display: flex;
     flex-direction: column;
 }
@@ -26,10 +26,22 @@ body {
     border-color: black;
 }
 
-#Qcontrols {
+#Qbar>* {
+    font-size: 1rem;
+}
+
+#Qbar>a:visited {
+    color: black;
+}
+
+#Qtrolls {
     min-width: 20rem;
 }
 
-#Qcontrols>button|input {
+#Qtrolls>* {
     font-size: 2rem;
 }
+
+/* #Qtrolls>button|input {
+    font-size: 2rem;
+} */

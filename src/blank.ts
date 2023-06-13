@@ -43,7 +43,7 @@ function anim() {
     Q("#S-display").innerText = `${Math.round(s)}`;
 }
 
-Q("#Qcontrols").append(
+Q("#Qtrolls").append(
     Qbtn("f", () => {
         const delta = Math.floor(255 / Q_FIG.cellsPerSide);
         for (let i = 0; i < Q_FIG.cellsPerSide; i++) {
@@ -100,11 +100,11 @@ Q("#Qcontrols").append(
     Qbtn("Animation On/Off", toggleAnim)
 
     // Qbtn("click me!", () => {
-    //     Q("#Qcontrols").append(Qtag("p", "clicked!"));
+    //     Q("#Qtrolls").append(Qtag("p", "clicked!"));
     // }),
 
     // Qbtn("reset-paras", () => {
-    //     QQ("#Qcontrols > p").forEach((e) => {
+    //     QQ("#Qtrolls > p").forEach((e) => {
     //         e.remove();
     //     });
     // }),

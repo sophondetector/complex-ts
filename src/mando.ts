@@ -27,6 +27,7 @@ function Z(c: Complex, iter: number = 0, z?: Complex): Complex {
     const zNext = z.Pow(2).Sum(c);
     const d = Math.abs(z.r - zNext.r);
     if (d < CONV_THRESH) {
+        console.log("thresh reached");
         return zNext;
     }
     return Z(c, ++iter, zNext);
@@ -53,7 +54,7 @@ async function main(): Promise<void> {
     console.log("finished");
 }
 
-Q("#Qcontrols").append(
+Q("#Qtrolls").append(
     Qbtn("draw", main),
 
     Qbtn("reset", () => {

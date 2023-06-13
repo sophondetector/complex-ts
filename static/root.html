@@ -12,21 +12,21 @@
 
 <body>
 
-    <div class="row-flex">
+    <div class="Qrow">
 
-        <div id="Qcontrols" class="col-flex">
+        <div id="Qtrolls" class="Qcol">
             <h1 class="Qtitle"></h1>
         </div>
 
     </div>
 
-    <footer id="Qfooter" class="row-flex"></footer>
+    <footer id="Qbar" class="Qrow"></footer>
 
     <script type="module">
         // TODO: change to use initQapp
-        import { initQfooter, QQ } from '../dist/mods/Qtils.js'
+        import { initQbar, QQ } from '../dist/mods/Qtils.js'
         const TITLE = 'Q_ROOT DIR'
-        initQfooter()
+        initQbar()
         QQ('.Qtitle').forEach((e) => {
             e.innerText = TITLE
         })
