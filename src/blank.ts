@@ -89,13 +89,13 @@ Q("#Qtrolls").append(
             toggleAnim(TMP_ANIM);
         }),
 
-    Qtag("p", "K: ").appQ(Qtag("span", `${K}`, { id: "slider-display" })),
+    Qtag("p", "K: ").appQQ(Qtag("span", `${K}`, { id: "slider-display" })),
 
-    Qtag("p", "Animation: ").appQ(
+    Qtag("p", "Animation: ").appQQ(
         Qtag("span", `${ANIM ? "ON" : "OFF"}`, { id: "anim-display" })
     ),
 
-    Qtag("div", "Side: ").appQ(Qtag("span", "", { id: "S-display" })),
+    Qtag("div", "Side: ").appQQ(Qtag("span", "", { id: "S-display" })),
 
     Qbtn("Animation On/Off", toggleAnim)
 

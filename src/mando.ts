@@ -1,5 +1,5 @@
 import { Complex, abi } from "./mods/complex.js";
-import { Q, Qbtn, getQfig, initQapp } from "./mods/Qtils.js";
+import { Qtag, Q, Qbtn, getQfig, initQapp } from "./mods/Qtils.js";
 
 const Q_FIG = getQfig("mando", [1500, 900], 8, "white");
 const Q_APP = initQapp(Q_FIG);
@@ -67,7 +67,11 @@ Q("#Qtrolls").append(
         //@ts-ignore
         ctx.fillRect(0, 0, ...dims);
         ctx.fillStyle = tmp;
-    })
+    }),
+
+    Qtag("div", "this is text")
+        .appQ("p", "this is some more text")
+        .appQ("p", "yet more", { id: "some-id" })
 );
 
 // document.addEventListener("DOMContentLoaded", main);

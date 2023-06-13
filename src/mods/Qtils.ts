@@ -27,7 +27,12 @@ export type Q_App = {
 
 type Q_Tag = HTMLElement & {
     evlQ: (eventType: string, cb: EventListener) => Q_Tag;
-    appQ: (...eles: Array<HTMLElement | Q_Tag>) => Q_Tag;
+    appQQ: (...eles: Array<HTMLElement | Q_Tag>) => Q_Tag;
+    appQ: (
+        name: string,
+        textOrOpts?: QtOpts | string,
+        opts?: QtOpts | undefined
+    ) => Q_Tag;
     // TODO: parQ which returns element parent
     // TODO: clkQ, shortcut for evlQ("click", () => etc)
 };
@@ -59,6 +64,7 @@ export function Qbtn(label: string, cb: () => void, id?: string): Q_Tag {
         cb
     );
 }
+
 export function Qtag(name: string): Q_Tag;
 export function Qtag(name: string, text: string): Q_Tag;
 export function Qtag(name: string, opts: QtOpts): Q_Tag;
@@ -97,8 +103,18 @@ export function Qtag(
         return this;
     };
 
-    ele.appQ = function (...eles: Array<HTMLElement | Q_Tag>): Q_Tag {
+    ele.appQQ = function (...eles: Array<HTMLElement | Q_Tag>): Q_Tag {
         this.append(...eles);
+        return this;
+    };
+
+    ele.appQ = function (
+        name: string,
+        textOrOpts?: QtOpts | string,
+        opts?: QtOpts
+    ): Q_Tag {
+        //@ts-ignore
+        this.appendChild(Qtag(name, textOrOpts, opts));
         return this;
     };
 
@@ -111,7 +127,7 @@ export function initQbar(qfig: Q_Fig): void {
             continue;
         }
         Q("#Qbar").appendChild(
-            Qtag("a", { href: Q_SITES[site] }).appQ(Qtag("h1", site))
+            Qtag("a", { href: Q_SITES[site] }).appQQ(Qtag("h1", site))
         );
     }
 }
