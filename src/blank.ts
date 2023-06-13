@@ -96,7 +96,9 @@ Q("#Qtrolls").appQQ(
     }),
 
     Qtag("div", "Side: ").appQ("span", "", { id: "S-display" }),
+
     Qbtn("Animation On/Off", toggleAnim),
+
     Qtag("div", "this is text")
         .appQ("p", "this is some more text")
         .appQ("p", "yet more", { id: "some-id" })
