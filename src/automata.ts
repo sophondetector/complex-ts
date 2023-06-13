@@ -17,6 +17,10 @@ const app = Q("#Qcanvas") as unknown as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 
+QQ(".Qtitle").forEach((n) => (n.textContent = TITLE));
+initQbar(TITLE);
+app.style.backgroundColor = BACKGROUND;
+
 CELL_FILL = ctx.createLinearGradient(0, 0, CANVAS_RES, CANVAS_RES);
 CELL_FILL.addColorStop(0.0, "green");
 CELL_FILL.addColorStop(1.0, "blue");
@@ -50,8 +54,5 @@ app.addEventListener("click", (e) => {
 });
 
 window.addEventListener("load", () => {
-    QQ("Qtitle").forEach((n) => (n.textContent = TITLE));
-    initQbar(TITLE);
-    app.style.backgroundColor = BACKGROUND;
     console.log(`loading done`);
 });

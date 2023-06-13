@@ -27,6 +27,12 @@ const board = new Board(
     true
 );
 
+QQ(".Qtitle").forEach((n) => (n.textContent = TITLE));
+initQbar(TITLE);
+app.style.backgroundColor = BACKGROUND;
+ctx.fillStyle = DEFAULT_COLOR;
+ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+
 const plot = (f: (x: number) => number) => {
     const tmp = ctx.fillStyle;
     ctx.fillStyle = "red";
@@ -52,19 +58,20 @@ const polarPlot = (g: (th: number) => Complex) => {
     ctx.fillStyle = tmp;
 };
 
-Q("#Qtrolls").appendChild(
-    Qbtn("plotXy", () => {
-        plot((x: number) => (x * x) / 1000);
-    })
-);
+Q("#Qtrolls").appQQ(
+    Qbtn("grid", () => {
+        board.toggleGrid();
+        ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+    }),
 
-Q("#Qtrolls").appendChild(
-    Qbtn("polarPlot", () => {
-        polarPlot((th: number) => rcis(300, th));
-    })
-);
+    Qbtn("reset", () => {
+        resetCanvas(ctx, BACKGROUND, CANVAS_RES);
+        const tmp = ctx.fillStyle;
+        ctx.fillStyle = DEFAULT_COLOR;
+        ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
+        ctx.fillStyle = tmp;
+    }),
 
-Q("#Qtrolls").appendChild(
     Qbtn("plot nth roots", () => {
         const tmp = ctx.fillStyle;
         ctx.fillStyle = "darkred";
@@ -79,31 +86,17 @@ Q("#Qtrolls").appendChild(
         });
 
         ctx.fillStyle = tmp;
-    })
-);
+    }),
 
-Q("#Qtrolls").appendChild(
-    Qbtn("grid", () => {
-        board.toggleGrid();
-        ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
-    })
-);
+    Qbtn("polarPlot", () => {
+        polarPlot((th: number) => rcis(300, th));
+    }),
 
-Q("#Qtrolls").appendChild(
-    Qbtn("reset", () => {
-        resetCanvas(ctx, BACKGROUND, CANVAS_RES);
-        const tmp = ctx.fillStyle;
-        ctx.fillStyle = DEFAULT_COLOR;
-        ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
-        ctx.fillStyle = tmp;
+    Qbtn("plotXy", () => {
+        plot((x: number) => (x * x) / 1000);
     })
 );
 
 window.addEventListener("load", () => {
-    QQ(".Qtitle").forEach((n) => (n.textContent = TITLE));
-    initQbar(TITLE);
-    app.style.backgroundColor = BACKGROUND;
-    ctx.fillStyle = DEFAULT_COLOR;
-    ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
     console.log(`loading done`);
 });
