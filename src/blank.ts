@@ -43,7 +43,7 @@ function anim() {
     Q("#S-display").innerText = `${Math.round(s)}`;
 }
 
-Q("#Qtrolls").append(
+Q("#Qtrolls").appQQ(
     Qbtn("f", () => {
         const delta = Math.floor(255 / Q_FIG.cellsPerSide);
         for (let i = 0; i < Q_FIG.cellsPerSide; i++) {
@@ -75,29 +75,31 @@ Q("#Qtrolls").append(
         value: K,
         id: "slider",
     })
-        .evlQ("input", function () {
+        .lQ("input", function () {
             //@ts-ignore
             K = this.value;
             //@ts-ignore
             Q("#slider-display").innerText = K;
         })
-        .evlQ("mousedown", () => {
+        .lQ("mousedown", () => {
             TMP_ANIM = ANIM;
             toggleAnim(false);
         })
-        .evlQ("mouseup", () => {
+        .lQ("mouseup", () => {
             toggleAnim(TMP_ANIM);
         }),
 
-    Qtag("p", "K: ").appQQ(Qtag("span", `${K}`, { id: "slider-display" })),
+    Qtag("p", "K: ").appQ("span", `${K}`, { id: "slider-display" }),
 
-    Qtag("p", "Animation: ").appQQ(
-        Qtag("span", `${ANIM ? "ON" : "OFF"}`, { id: "anim-display" })
-    ),
+    Qtag("p", "Animation: ").appQ("span", `${ANIM ? "ON" : "OFF"}`, {
+        id: "anim-display",
+    }),
 
-    Qtag("div", "Side: ").appQQ(Qtag("span", "", { id: "S-display" })),
-
-    Qbtn("Animation On/Off", toggleAnim)
+    Qtag("div", "Side: ").appQ("span", "", { id: "S-display" }),
+    Qbtn("Animation On/Off", toggleAnim),
+    Qtag("div", "this is text")
+        .appQ("p", "this is some more text")
+        .appQ("p", "yet more", { id: "some-id" })
 
     // Qbtn("click me!", () => {
     //     Q("#Qtrolls").append(Qtag("p", "clicked!"));
@@ -108,6 +110,5 @@ Q("#Qtrolls").append(
     //         e.remove();
     //     });
     // }),
-);
-
-window.addEventListener("load", anim);
+),
+    window.addEventListener("load", anim);

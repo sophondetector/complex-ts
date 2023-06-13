@@ -1,5 +1,5 @@
 const Q_SITES: Record<string, string> = {
-    root: "root.html",
+    Qroot: "root.html",
     automata: "automata.html",
     plot: "plot.html",
     blank: "blank.html",
@@ -26,40 +26,89 @@ export type Q_App = {
 };
 
 type Q_Tag = HTMLElement & {
-    evlQ: (eventType: string, cb: EventListener) => Q_Tag;
+    lQ: (eventType: string, cb: EventListener) => Q_Tag;
     appQQ: (...eles: Array<HTMLElement | Q_Tag>) => Q_Tag;
     appQ: (
         name: string,
-        textOrOpts?: QtOpts | string,
-        opts?: QtOpts | undefined
+        textOrOpts?: Q_Opts | string,
+        opts?: Q_Opts | undefined
     ) => Q_Tag;
+    dappQ: (
+        name: string,
+        textOrOpts?: Q_Opts | string,
+        opts?: Q_Opts | undefined
+    ) => Q_Tag;
+
     // TODO: parQ which returns element parent
-    // TODO: clkQ, shortcut for evlQ("click", () => etc)
+    // TODO: clkQ, shortcut for lQ("click", () => etc)
 };
 
-type QtOpts = Record<string, any>;
+type Q_Opts = Record<string, any>;
 
 // TODO make Q and QQ return a Q_Tag with the QtagFrom(HTMLElement) factory
 
-export function Q(s: string): Element {
+function Qfactory(ele: Element): Q_Tag {
+    const res = ele as Q_Tag;
+
+    res.lQ = function (type: string, cb: EventListener): Q_Tag {
+        cb.bind(this);
+        this.addEventListener(type, cb);
+        return this as Q_Tag;
+    };
+
+    // TODO: consider option to return last element here
+    res.appQQ = function (...eles: Array<HTMLElement | Q_Tag>): Q_Tag {
+        this.append(...eles);
+        return this as Q_Tag;
+    };
+
+    // TODO: overload appQ so it can take an Element or a Q_Tag
+    res.appQ = function (
+        name: string,
+        textOrOpts?: Q_Opts | string,
+        opts?: Q_Opts
+    ): Q_Tag {
+        //@ts-ignore
+        this.appendChild(Qtag(name, textOrOpts, opts));
+        return this as Q_Tag;
+    };
+
+    // TODO: try dapp inside parenthesis and app in the chain
+    res.dappQ = function (
+        name: string,
+        textOrOpts?: Q_Opts | string,
+        opts?: Q_Opts
+    ): Q_Tag {
+        if (!this.lastChild) {
+            throw new Error("no element to append to!");
+        }
+        //@ts-ignore
+        this.lastChild.appendChild(Qtag(name, textOrOpts, opts));
+        return this.lastChild as Q_Tag;
+    };
+
+    return res;
+}
+
+export function Q(s: string): Q_Tag {
     const res = document.querySelector(s);
     if (!res) {
         throw new Error(`no selector ${s}`);
     }
-    return res;
+    return Qfactory(res);
 }
 
-export function QQ(s: string): Array<Element> {
+export function QQ(s: string): Array<Q_Tag> {
     const res = document.querySelectorAll(s);
     if (!res) {
         throw new Error(`no selector ${s}`);
     }
-    return Array.from(res);
+    return Array.from(res).map(Qfactory);
 }
 
 // TODO: Qa, Qp, Qimg, Qinp, Qdiv
 export function Qbtn(label: string, cb: () => void, id?: string): Q_Tag {
-    return Qtag("button", label, { id: id ? id : `${label}-button` }).evlQ(
+    return Qtag("button", label, { id: id ? id : `${label}-button` }).lQ(
         "click",
         cb
     );
@@ -67,12 +116,12 @@ export function Qbtn(label: string, cb: () => void, id?: string): Q_Tag {
 
 export function Qtag(name: string): Q_Tag;
 export function Qtag(name: string, text: string): Q_Tag;
-export function Qtag(name: string, opts: QtOpts): Q_Tag;
-export function Qtag(name: string, text: string, opts: QtOpts): Q_Tag;
+export function Qtag(name: string, opts: Q_Opts): Q_Tag;
+export function Qtag(name: string, text: string, opts: Q_Opts): Q_Tag;
 export function Qtag(
     name: string,
-    textOrOpts?: QtOpts | string,
-    opts?: QtOpts
+    textOrOpts?: Q_Opts | string,
+    opts?: Q_Opts
 ): Q_Tag {
     const ele = document.createElement(name) as Q_Tag;
     switch (typeof textOrOpts) {
@@ -97,43 +146,29 @@ export function Qtag(
         }
     }
 
-    ele.evlQ = function (type: string, cb: EventListener): Q_Tag {
-        cb.bind(this);
-        this.addEventListener(type, cb);
-        return this;
-    };
-
-    ele.appQQ = function (...eles: Array<HTMLElement | Q_Tag>): Q_Tag {
-        this.append(...eles);
-        return this;
-    };
-
-    ele.appQ = function (
-        name: string,
-        textOrOpts?: QtOpts | string,
-        opts?: QtOpts
-    ): Q_Tag {
-        //@ts-ignore
-        this.appendChild(Qtag(name, textOrOpts, opts));
-        return this;
-    };
-
-    return ele;
+    return Qfactory(ele);
 }
 
-export function initQbar(qfig: Q_Fig): void {
+export function initQbar(qfig: Q_Fig): void;
+export function initQbar(qtitle: string): void;
+export function initQbar(qfigOrQtitle: Q_Fig | string): void {
+    let qt;
+    if (typeof qfigOrQtitle === "object") {
+        qt = qfigOrQtitle.Qtitle;
+    } else {
+        qt = qfigOrQtitle;
+    }
+
     for (let site in Q_SITES) {
-        if (site === qfig.Qtitle) {
+        if (site === qt) {
             continue;
         }
-        Q("#Qbar").appendChild(
-            Qtag("a", { href: Q_SITES[site] }).appQQ(Qtag("h1", site))
-        );
+        Q("#Qbar").appQ("a", { href: Q_SITES[site] }).dappQ("h1", site);
     }
 }
 
 export function initQapp(qfig: Q_Fig): Q_App {
-    const cvs = Q("#Qcanvas") as HTMLCanvasElement;
+    const cvs = Q("#Qcanvas") as unknown as HTMLCanvasElement;
     const ctx = cvs.getContext("2d") as CanvasRenderingContext2D;
 
     cvs.style.backgroundColor = qfig.background;

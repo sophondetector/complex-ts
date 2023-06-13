@@ -67,11 +67,7 @@ Q("#Qtrolls").append(
         //@ts-ignore
         ctx.fillRect(0, 0, ...dims);
         ctx.fillStyle = tmp;
-    }),
-
-    Qtag("div", "this is text")
-        .appQ("p", "this is some more text")
-        .appQ("p", "yet more", { id: "some-id" })
+    })
 );
 
 // document.addEventListener("DOMContentLoaded", main);

@@ -1,7 +1,7 @@
 import { Board } from "./mods/board.js";
 import { abi } from "./mods/complex.js";
 import { resetCanvas } from "./mods/drawing.js";
-import { Q, QQ, Qbtn, Qtag } from "./mods/Qtils.js";
+import { initQbar, Q, QQ, Qbtn } from "./mods/Qtils.js";
 
 const TITLE = "automatamata";
 var CELL_FILL: string | CanvasGradient = "lightblue";
@@ -13,7 +13,7 @@ const GRID_WIDTH = 1;
 const GRID_MARGIN = true;
 const CENTER = abi(CANVAS_RES / 2, CANVAS_RES / 2);
 
-const app = Q("#Qcanvas") as HTMLCanvasElement;
+const app = Q("#Qcanvas") as unknown as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 
@@ -33,14 +33,12 @@ const board = new Board(
     false
 );
 
-Q("#Qtrolls").appendChild(
+Q("#Qtrolls").appQQ(
     Qbtn("reset", () => {
         resetCanvas(ctx, BACKGROUND, CANVAS_RES);
         ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
-    })
-);
+    }),
 
-Q("#Qtrolls").appendChild(
     Qbtn("grid", () => {
         board.toggleGrid();
         ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);
@@ -53,8 +51,7 @@ app.addEventListener("click", (e) => {
 
 window.addEventListener("load", () => {
     QQ("Qtitle").forEach((n) => (n.textContent = TITLE));
-    // initQbar();
-    Q("#Qtrolls").appendChild(Qtag("div", "TODO: fix Qbar!"));
+    initQbar(TITLE);
     app.style.backgroundColor = BACKGROUND;
     console.log(`loading done`);
 });

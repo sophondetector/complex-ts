@@ -12,7 +12,7 @@ const CANVAS_RES = 900;
 const CENTER = abi(CANVAS_RES / 2, CANVAS_RES / 2);
 const DEFAULT_COLOR = "white";
 
-const app = Q("#Qcanvas") as HTMLCanvasElement;
+const app = Q("#Qcanvas") as unknown as HTMLCanvasElement;
 app.width = app.height = CANVAS_RES;
 const ctx = app.getContext("2d") as CanvasRenderingContext2D;
 const board = new Board(
@@ -100,8 +100,8 @@ Q("#Qtrolls").appendChild(
 );
 
 window.addEventListener("load", () => {
-    QQ("Qtitle").forEach((n) => (n.textContent = TITLE));
-    initQbar();
+    QQ(".Qtitle").forEach((n) => (n.textContent = TITLE));
+    initQbar(TITLE);
     app.style.backgroundColor = BACKGROUND;
     ctx.fillStyle = DEFAULT_COLOR;
     ctx.fillRect(CENTER.x - 1, CENTER.y - 1, 2, 2);

@@ -5,31 +5,25 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title class="Qtitle">
-    </title>
+    <title class="Qtitle"></title>
     <link rel="stylesheet" href="Qstyle.css">
 </head>
 
 <body>
 
     <div class="Qrow">
-
-        <div id="Qtrolls" class="Qcol">
-            <h1 class="Qtitle"></h1>
-        </div>
-
+        <h1 class="Qtitle"></h1>
     </div>
 
-    <footer id="Qbar" class="Qrow"></footer>
+    <div id="Qbar" class="Qrow"></div>
 
     <script type="module">
-        // TODO: change to use initQapp
         import { initQbar, QQ } from '../dist/mods/Qtils.js'
-        const TITLE = 'Q_ROOT DIR'
-        initQbar()
+        const TITLE = 'Qroot'
         QQ('.Qtitle').forEach((e) => {
             e.innerText = TITLE
         })
+        initQbar(TITLE)
     </script>
 
 </body>
