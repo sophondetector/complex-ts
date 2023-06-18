@@ -38,22 +38,30 @@ type Q_Tag = HTMLElement & {
         textOrOpts?: Q_Opts | string,
         opts?: Q_Opts | undefined
     ) => Q_Tag;
-
-    // TODO: parQ which returns element parent
-    // TODO: clkQ, shortcut for lQ("click", () => etc)
+    txt: (text: string) => Q_Tag;
+    clQ: (cb: EventListener) => Q_Tag;
 };
 
 type Q_Opts = Record<string, any>;
 
-// TODO make Q and QQ return a Q_Tag with the QtagFrom(HTMLElement) factory
-
 function Qfactory(ele: Element): Q_Tag {
     const res = ele as Q_Tag;
+
+    res.clQ = function (cb: EventListener): Q_Tag {
+        cb.bind(this);
+        this.onclick = cb;
+        return this;
+    };
+
+    res.txt = function (text: string): Q_Tag {
+        this.innerText = text;
+        return this;
+    };
 
     res.lQ = function (type: string, cb: EventListener): Q_Tag {
         cb.bind(this);
         this.addEventListener(type, cb);
-        return this as Q_Tag;
+        return this;
     };
 
     // TODO: consider option to return last element here
@@ -79,12 +87,12 @@ function Qfactory(ele: Element): Q_Tag {
         textOrOpts?: Q_Opts | string,
         opts?: Q_Opts
     ): Q_Tag {
-        if (!this.lastChild) {
+        if (!this.lastElementChild) {
             throw new Error("no element to append to!");
         }
         //@ts-ignore
-        this.lastChild.appendChild(Qtag(name, textOrOpts, opts));
-        return this.lastChild as Q_Tag;
+        this.lastElementChild.appendChild(Qtag(name, textOrOpts, opts));
+        return this.lastElementChild as Q_Tag;
     };
 
     return res;
@@ -106,7 +114,7 @@ export function QQ(s: string): Array<Q_Tag> {
     return Array.from(res).map(Qfactory);
 }
 
-// TODO: Qa, Qp, Qimg, Qinp, Qdiv
+// TODO: Qa, Qp, Qimg, Qdiv
 export function Qbtn(label: string, cb: () => void, id?: string): Q_Tag {
     return Qtag("button", label, { id: id ? id : `${label}-button` }).lQ(
         "click",
@@ -114,10 +122,19 @@ export function Qbtn(label: string, cb: () => void, id?: string): Q_Tag {
     );
 }
 
+export function Qin(label: string, cb: () => void, opts?: Q_Opts): Q_Tag {
+    return Qtag("div", `${label}`)
+        .appQ("input", {
+            type: "text",
+            ...opts,
+        })
+        .lQ("input", cb);
+}
+
 export function Qtag(name: string): Q_Tag;
 export function Qtag(name: string, text: string): Q_Tag;
 export function Qtag(name: string, opts: Q_Opts): Q_Tag;
-export function Qtag(name: string, text: string, opts: Q_Opts): Q_Tag;
+export function Qtag(name: string, text: string, opts?: Q_Opts): Q_Tag;
 export function Qtag(
     name: string,
     textOrOpts?: Q_Opts | string,
@@ -152,17 +169,17 @@ export function Qtag(
 export function initQbar(qfig: Q_Fig): void;
 export function initQbar(qtitle: string): void;
 export function initQbar(qfigOrQtitle: Q_Fig | string): void {
-    let qt;
-    if (typeof qfigOrQtitle === "object") {
-        qt = qfigOrQtitle.Qtitle;
-    } else {
-        qt = qfigOrQtitle;
-    }
+    // if (typeof qfigOrQtitle === "object") {
+    //     qt = qfigOrQtitle.Qtitle;
+    // } else {
+    //     qt = qfigOrQtitle;
+    // }
+
+    const qt =
+        typeof qfigOrQtitle === "object" ? qfigOrQtitle.Qtitle : qfigOrQtitle;
 
     for (let site in Q_SITES) {
-        if (site === qt) {
-            continue;
-        }
+        if (site === qt) continue;
         Q("#Qbar").appQ("a", { href: Q_SITES[site] }).dappQ("h1", site);
     }
 }

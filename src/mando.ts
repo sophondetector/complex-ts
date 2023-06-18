@@ -1,5 +1,5 @@
 import { Complex, abi } from "./mods/complex.js";
-import { Qtag, Q, Qbtn, getQfig, initQapp } from "./mods/Qtils.js";
+import { Qin, Q, Qbtn, getQfig, initQapp, Qtag } from "./mods/Qtils.js";
 
 const Q_FIG = getQfig("mando", [1500, 900], 8, "white");
 const Q_APP = initQapp(Q_FIG);
@@ -19,7 +19,7 @@ const DH = CXH / PX_HEIGHT;
 
 const THRESH = 2;
 const MAX_ITER = 30;
-const CONV_THRESH = 1e-5;
+var CONV_THRESH = 1e-4;
 
 function Z(c: Complex, iter: number = 0, z?: Complex): Complex {
     if (iter === MAX_ITER) return z;
@@ -54,7 +54,7 @@ async function main(): Promise<void> {
     console.log("finished");
 }
 
-Q("#Qtrolls").append(
+Q("#Qtrolls").appQQ(
     Qbtn("draw", main),
 
     Qbtn("reset", () => {
