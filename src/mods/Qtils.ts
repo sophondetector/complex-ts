@@ -4,9 +4,9 @@ const Q_SITES: Record<string, string> = {
     plot: "plot.html",
     blank: "blank.html",
     mando: "mando.html",
+    phyzzy: "phys.html",
 };
 
-// type Dims = {
 //     x: number,
 //     y: number
 // }
@@ -26,6 +26,7 @@ export type Q_App = {
 };
 
 type Q_Tag = HTMLElement & {
+    ap: (qt: Q_Tag) => Q_Tag;
     lQ: (eventType: string, cb: EventListener) => Q_Tag;
     appQQ: (...eles: Array<HTMLElement | Q_Tag>) => Q_Tag;
     appQ: (
@@ -70,7 +71,11 @@ function Qfactory(ele: Element): Q_Tag {
         return this as Q_Tag;
     };
 
-    // TODO: overload appQ so it can take an Element or a Q_Tag
+    res.ap = function (qt: Q_Tag): Q_Tag {
+        this.appendChild(qt);
+        return this;
+    };
+
     res.appQ = function (
         name: string,
         textOrOpts?: Q_Opts | string,
@@ -115,21 +120,42 @@ export function QQ(s: string): Array<Q_Tag> {
 }
 
 // TODO: Qa, Qp, Qimg, Qdiv
-export function Qbtn(label: string, cb: () => void, id?: string): Q_Tag {
+export function Qa(
+    href: string,
+    text?: string,
+    id?: string,
+    opts?: Q_Opts
+): Q_Tag {
+    return Qtag("a", { id, href, innerText: text, ...opts });
+}
+
+export function Qdiv(text: string, id?: string, opts?: Q_Opts): Q_Tag {
+    return Qtag("div", { id, innerText: text, ...opts });
+}
+
+export function Qspan(text: string, id?: string, opts?: Q_Opts): Q_Tag {
+    return Qtag("span", { id, innerText: text, ...opts });
+}
+
+export function Qp(text: string, id?: string, opts?: Q_Opts): Q_Tag {
+    return Qtag("p", { id, innerText: text, ...opts });
+}
+
+export function Qbutton(label: string, cb: () => void, id?: string): Q_Tag {
     return Qtag("button", label, { id: id ? id : `${label}-button` }).lQ(
         "click",
         cb
     );
 }
 
-export function Qin(label: string, cb: () => void, opts?: Q_Opts): Q_Tag {
-    return Qtag("div", `${label}`)
-        .appQ("input", {
-            type: "text",
-            ...opts,
-        })
-        .lQ("input", cb);
-}
+// export function Qinput(label: string, cb: () => void, opts?: Q_Opts): Q_Tag {
+//     return Qtag("div", `${label}`)
+//         .appQ("input", {
+//             type: "text",
+//             ...opts,
+//         })
+//         .lQ("input", cb);
+// }
 
 export function Qtag(name: string): Q_Tag;
 export function Qtag(name: string, text: string): Q_Tag;
@@ -169,12 +195,6 @@ export function Qtag(
 export function initQbar(qfig: Q_Fig): void;
 export function initQbar(qtitle: string): void;
 export function initQbar(qfigOrQtitle: Q_Fig | string): void {
-    // if (typeof qfigOrQtitle === "object") {
-    //     qt = qfigOrQtitle.Qtitle;
-    // } else {
-    //     qt = qfigOrQtitle;
-    // }
-
     const qt =
         typeof qfigOrQtitle === "object" ? qfigOrQtitle.Qtitle : qfigOrQtitle;
 
