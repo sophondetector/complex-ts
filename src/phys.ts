@@ -1,13 +1,25 @@
-import { Qspan, Q, Qp, Qbutton, getQfig, initQapp } from "./mods/Qtils.js";
+import {
+    Qspan,
+    Q,
+    Qp,
+    Qbutton,
+    initQbar,
+    initQtitles,
+    initQcanvas,
+    getCtx,
+} from "./mods/Qtils.js";
 import { circle } from "./mods/drawing.js";
 
 const TITLE = "phyzzy";
-const Q_FIG = getQfig(TITLE, [1500, 900], 8, "white");
-const Q_APP = initQapp(Q_FIG);
+const BACKGROUND = "white";
+const DIMS = [1500, 900];
+const ctx = getCtx();
 
-const { ctx } = Q_APP;
-const { dims, background } = Q_FIG;
+initQcanvas(BACKGROUND, DIMS);
+initQtitles(TITLE);
+initQbar(TITLE);
 
+var COUNT = 0;
 var ANIM = true;
 var R = 10;
 
@@ -20,7 +32,7 @@ const C = {
     R: 10,
     POS: {
         x: R,
-        y: dims[1] / 2,
+        y: DIMS[1] / 2,
     },
 
     printV: function () {
@@ -49,23 +61,14 @@ const C = {
     },
 };
 
-const toggleAnim = (val?: boolean) => {
-    ANIM = typeof val === "boolean" ? val : !ANIM;
-    Q("#ANIMd").innerHTML = `${ANIM ? "ON" : "OFF"}`;
-    if (ANIM) {
-        anim();
-    }
-};
-
 const resetCanvas = () => {
     const tmp = ctx.fillStyle;
-    ctx.fillStyle = background;
+    ctx.fillStyle = BACKGROUND;
     //@ts-ignore
-    ctx.fillRect(0, 0, ...dims);
+    ctx.fillRect(0, 0, ...DIMS);
     ctx.fillStyle = tmp;
 };
 
-var COUNT = 0;
 function anim() {
     if (!ANIM) return;
 
@@ -86,10 +89,18 @@ const onOff = (b: boolean) => {
     return `${b ? "ON" : "OFF"}`;
 };
 
-Q("#Qtrolls").append(
+const toggleAnim = (val?: boolean) => {
+    ANIM = typeof val === "boolean" ? val : !ANIM;
+    Q("#ANIMd").innerHTML = `${ANIM ? "ON" : "OFF"}`;
+    if (ANIM) {
+        anim();
+    }
+};
+
+Q("#Qtrolls").app(
     Qbutton("ANIMATION", toggleAnim, "ANIMb"),
 
-    Qp("ON/OFF: ", onOff(ANIM)).ap(Qspan(onOff(ANIM), "ANIMd")),
+    Qp("ON/OFF: ").ap(Qspan(onOff(ANIM), "ANIMd")),
 
     Qp("V: ").ap(Qspan(C.printV(), "Vd")),
 
