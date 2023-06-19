@@ -7,26 +7,11 @@ const Q_SITES: Record<string, string> = {
     phyzzy: "phys.html",
 };
 
-//     x: number,
-//     y: number
-// }
-
 type Q_Tag = HTMLElement & {
-    ap: (qt: Q_Tag) => Q_Tag;
     lQ: (eventType: string, cb: EventListener) => Q_Tag;
-    app: (...eles: Array<HTMLElement | Q_Tag>) => Q_Tag;
-    // appQ: (
-    //     name: string,
-    //     textOrOpts?: Q_Opts | string,
-    //     opts?: Q_Opts | undefined
-    // ) => Q_Tag;
-    // dappQ: (
-    //     name: string,
-    //     textOrOpts?: Q_Opts | string,
-    //     opts?: Q_Opts | undefined
-    // ) => Q_Tag;
-    // txt: (text: string) => Q_Tag;
     clQ: (cb: EventListener) => Q_Tag;
+    ap: (qt: Q_Tag) => Q_Tag;
+    app: (...eles: Array<HTMLElement | Q_Tag>) => Q_Tag;
     txt: (text: string) => Q_Tag;
 };
 
@@ -34,6 +19,12 @@ type Q_Opts = Record<string, any>;
 
 function Qfactory(ele: Element): Q_Tag {
     const res = ele as Q_Tag;
+
+    res.lQ = function (type: string, cb: EventListener): Q_Tag {
+        cb.bind(this);
+        this.addEventListener(type, cb);
+        return this;
+    };
 
     res.clQ = function (cb: EventListener): Q_Tag {
         cb.bind(this);
@@ -46,46 +37,15 @@ function Qfactory(ele: Element): Q_Tag {
         return this;
     };
 
-    res.lQ = function (type: string, cb: EventListener): Q_Tag {
-        cb.bind(this);
-        this.addEventListener(type, cb);
-        return this;
-    };
-
-    // TODO: consider option to return last element here
-    res.app = function (...eles: Array<HTMLElement | Q_Tag>): Q_Tag {
-        this.append(...eles);
-        return this;
-    };
-
     res.ap = function (qt: Q_Tag): Q_Tag {
         this.appendChild(qt);
         return this;
     };
 
-    // res.appQ = function (
-    //     name: string,
-    //     textOrOpts?: Q_Opts | string,
-    //     opts?: Q_Opts
-    // ): Q_Tag {
-    //     //@ts-ignore
-    //     this.appendChild(Qtag(name, textOrOpts, opts));
-    //     return this as Q_Tag;
-    // };
-
-    // // TODO: try dapp inside parenthesis and app in the chain
-    // res.dappQ = function (
-    //     name: string,
-    //     textOrOpts?: Q_Opts | string,
-    //     opts?: Q_Opts
-    // ): Q_Tag {
-    //     if (!this.lastElementChild) {
-    //         throw new Error("no element to append to!");
-    //     }
-    //     //@ts-ignore
-    //     this.lastElementChild.appendChild(Qtag(name, textOrOpts, opts));
-    //     return this.lastElementChild as Q_Tag;
-    // };
+    res.app = function (...eles: Array<HTMLElement | Q_Tag>): Q_Tag {
+        this.append(...eles);
+        return this;
+    };
 
     return res;
 }
@@ -106,7 +66,8 @@ export function QQ(s: string): Array<Q_Tag> {
     return Array.from(res).map(Qfactory);
 }
 
-// TODO: Qimg,Qinput
+// TODO: Qimg, Qinput, Qslider
+// TODO: Qdisp(var) => Qp(varName).ap(Qspan(var), id)).lQ(varListener)
 export function Qa(
     href: string,
     text?: string,
@@ -116,7 +77,7 @@ export function Qa(
     return Qtag("a", { id, href, text, ...opts });
 }
 
-export function Qdiv(text: string, id?: string, opts?: Q_Opts): Q_Tag {
+export function Qdiv(text?: string, id?: string, opts?: Q_Opts): Q_Tag {
     return Qtag("div", { id, text, ...opts });
 }
 
@@ -136,7 +97,7 @@ export function Qbutton(label: string, cb: () => void, id?: string): Q_Tag {
 }
 
 export function Qtag(name: string, opts: Q_Opts = {}): Q_Tag {
-    const ele = document.createElement(name) as Q_Tag;
+    const ele = document.createElement(name);
 
     for (let k in opts) {
         let v = opts[k];
@@ -153,8 +114,19 @@ export function Qtag(name: string, opts: Q_Opts = {}): Q_Tag {
     return Qfactory(ele);
 }
 
+// TODO: Qcanvas
+// TODO: Qbar
+// TODO: Qroot
+// TODO: Qtrolls
+
 export function getCtx(): CanvasRenderingContext2D {
     return Q("#Qcanvas").getContext("2d");
+}
+
+export interface Q_Fig {
+    qtitle: string;
+    background: string;
+    dims: number[];
 }
 
 export function initQbar(qtitle: string): void {
@@ -174,3 +146,13 @@ export function initQcanvas(background: string, dims: number[]): void {
     [cvs.width, cvs.height] = dims;
     cvs.style.backgroundColor = background;
 }
+
+export function initQ(opts: Q_Fig): void {
+    const { qtitle, background, dims } = opts;
+    initQtitles(qtitle);
+    initQbar(qtitle);
+    initQcanvas(background, dims);
+}
+
+// TODO: add default exports
+// TODO: learn variadic arguments
