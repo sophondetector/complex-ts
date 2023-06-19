@@ -1,36 +1,23 @@
-import {
-    Qspan,
-    Q,
-    Qp,
-    Qdiv,
-    Qbutton,
-    initQbar,
-    initQtitles,
-    initQcanvas,
-    getCtx,
-} from "./mods/Qtils.js";
+import { Qspan, Q, Qp, Qbutton, initQ, getCtx } from "./mods/Qtils.js";
 
-import { VecFac, ObjFac } from "./mods/phys.js";
+import { ObjFac } from "./mods/phys.js";
 
 const TITLE = "phyzzy";
 const BACKGROUND = "white";
 const DIMS = [1500, 900];
 const ctx = getCtx();
 
-initQcanvas(BACKGROUND, DIMS);
-initQtitles(TITLE);
-initQbar(TITLE);
-
 var COUNT = 0;
 var ANIM = true;
 var R = 10;
-// var V = 10;
+
+initQ({ qtitle: TITLE, background: BACKGROUND, dims: DIMS });
 
 const C = ObjFac({
     v: { x: 4, y: 0 },
     r: R,
     m: 1,
-    pos: VecFac(0, DIMS[0] / 2),
+    pos: { x: 0, y: DIMS[1] / 2 },
     id: "C",
 });
 
@@ -38,7 +25,7 @@ const D = ObjFac({
     v: { x: 5, y: 0 },
     r: R,
     m: 1,
-    pos: VecFac(0, DIMS[0] / 2),
+    pos: { x: 0, y: DIMS[1] / 2 },
     id: "D",
 });
 
@@ -78,7 +65,7 @@ const onOff = (b: boolean) => {
 
 const toggleAnim = (val?: boolean) => {
     ANIM = typeof val === "boolean" ? val : !ANIM;
-    Q("#ANIMd").innerHTML = onOff(ANIM);
+    Q("#ANIMd").txt(onOff(ANIM));
     if (ANIM) {
         anim();
     }
