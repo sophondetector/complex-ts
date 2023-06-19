@@ -12,7 +12,7 @@ export interface Bounds {
 
 function pushId(id: string | number): void {
     if (IDS.includes(id)) {
-        throw new Error("dupe id");
+        throw new Error(`dupe id: ${id}`);
     }
     IDS.push(id);
 }
@@ -100,32 +100,34 @@ export function ObjFac(opts: ObjInput): Obj {
         v0,
         pos0,
 
-        uKe(): void {
-            this.ke = 0.5 * this.m * this.v.h * this.v.h;
-        },
-
         printId: function () {
             return `${this.id}`;
         },
 
         printV: function () {
-            return `x: ${this.v.x} m/s\ty: ${this.v.y} m/s`;
+            return `x: ${this.v.x.toFixed(2)} m/s\ty: ${this.v.y.toFixed(
+                2
+            )} m/s`;
         },
 
         printVmag: function () {
-            return `${this.v.h}m/s`;
+            return `${this.v.h.toFixed(2)}`;
         },
 
         printPos: function () {
-            return `x: ${this.pos.x}\ty: ${this.pos.y}`;
+            return `x: ${this.pos.x.toFixed(2)}\ty: ${this.pos.y.toFixed(2)}`;
         },
 
         printKe: function () {
-            return `${this.ke}J`;
+            return `${this.ke.toFixed(2)}J`;
         },
 
         printM: function () {
-            return `${this.m}Kg`;
+            return `${this.m.toFixed(2)}Kg`;
+        },
+
+        uKe(): void {
+            this.ke = 0.5 * this.m * this.v.h * this.v.h;
         },
 
         uPos: function (): void {

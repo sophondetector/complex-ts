@@ -1,6 +1,6 @@
 import { Qspan, Q, Qp, Qbutton, initQ, getCtx } from "./mods/Qtils.js";
 
-import { ObjFac, Bounds } from "./mods/phys.js";
+import { Obj, ObjFac, Bounds } from "./mods/phys.js";
 
 const TITLE = "phyzzy";
 const BACKGROUND = "white";
@@ -20,23 +20,24 @@ const BOUNDS: Bounds = {
 
 initQ({ qtitle: TITLE, background: BACKGROUND, dims: DIMS });
 
-const C = ObjFac({
-    v: { x: 4, y: 0 },
-    r: R,
-    m: 9,
-    pos: { x: 0, y: DIMS[1] / 2 },
-    id: "C",
-});
+const allObjs: Obj[] = [];
+allObjs.push(
+    ObjFac({
+        v: { x: 4, y: -1 },
+        r: R,
+        m: 9,
+        pos: { x: 0, y: DIMS[1] / 2 },
+        id: "C",
+    }),
+    ObjFac({
+        v: { x: 5, y: 0 },
+        r: R,
+        m: 1,
+        pos: { x: 0, y: DIMS[1] / 3 },
+        id: "D",
+    })
+);
 
-const D = ObjFac({
-    v: { x: 5, y: 0 },
-    r: R,
-    m: 1,
-    pos: { x: 0, y: DIMS[1] / 2 },
-    id: "D",
-});
-
-const allObjs = [C, D];
 var DISPLAY_OBJ = allObjs[0];
 
 const resetCanvas = () => {
@@ -96,7 +97,7 @@ Q("#Qtrolls").app(
     Qp("ON/OFF: ").ap(Qspan(onOff(ANIM), "ANIMd")),
     Qp("OBJECT DISPLAY ID: ").ap(Qspan(DISPLAY_OBJ.printId(), "IDd")),
     Qp("V: ").ap(Qspan(DISPLAY_OBJ.printV(), "Vd")),
-    Qp("|V|: ").ap(Qspan(DISPLAY_OBJ.printV(), "VMAGd")),
+    Qp("|V|: ").ap(Qspan(DISPLAY_OBJ.printVmag(), "VMAGd")),
     Qp("POS: ").ap(Qspan(DISPLAY_OBJ.printPos(), "POSd")),
     Qp("KE: ").ap(Qspan(DISPLAY_OBJ.printKe(), "KEd")),
     Qp("M: ").ap(Qspan(DISPLAY_OBJ.printM(), "Md")),
