@@ -3,6 +3,13 @@ import { circle } from "./drawing.js";
 const IDS: Array<number | string> = [];
 var ID_NUM = 1;
 
+export interface Bounds {
+    top: number;
+    bot: number;
+    left: number;
+    right: number;
+}
+
 function pushId(id: string | number): void {
     if (IDS.includes(id)) {
         throw new Error("dupe id");
@@ -33,21 +40,26 @@ export function VecFac(x: number, y: number): vec {
 
 export interface Obj {
     v: vec;
+    v0: vec;
     ke: number;
     r: number;
     pos: vec;
+    pos0: vec;
     m: number;
     id: number | string;
-    v0: vec;
-    pos0: vec;
+    printVmag(): string;
     printId(): string;
     printV(): string;
     printPos(): string;
+    printKe(): string;
+    printM(): string;
     uPos(): void;
     uVel(x: number, y: number): void;
     uKe(): void;
     update(): void;
     draw(ctx: CanvasRenderingContext2D): void;
+    boundsCheck(b: Bounds): void;
+    reset(): void;
 }
 
 export interface ObjInput {
@@ -97,11 +109,23 @@ export function ObjFac(opts: ObjInput): Obj {
         },
 
         printV: function () {
-            return `x: ${this.v.x}\ty: ${this.v.y}`;
+            return `x: ${this.v.x} m/s\ty: ${this.v.y} m/s`;
+        },
+
+        printVmag: function () {
+            return `${this.v.h}m/s`;
         },
 
         printPos: function () {
             return `x: ${this.pos.x}\ty: ${this.pos.y}`;
+        },
+
+        printKe: function () {
+            return `${this.ke}J`;
+        },
+
+        printM: function () {
+            return `${this.m}Kg`;
         },
 
         uPos: function (): void {
@@ -118,6 +142,18 @@ export function ObjFac(opts: ObjInput): Obj {
 
         draw: function (ctx: CanvasRenderingContext2D) {
             circle(ctx, this.r, this.pos.x, this.pos.y);
+        },
+
+        boundsCheck: function (b: Bounds) {
+            if (this.pos.x < b.left) this.pos.x = b.right;
+            if (this.pos.x >= b.right) this.pos.x = b.left;
+            if (this.pos.y < b.top) this.pos.y = b.bot;
+            if (this.pos.y > b.bot) this.pos.y = b.top;
+        },
+
+        reset: function () {
+            this.pos = this.pos0;
+            this.v = this.v0;
         },
     };
 }
