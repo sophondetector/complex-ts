@@ -147,8 +147,8 @@ export function ObjFac(opts: ObjInput): Obj {
         },
 
         boundsCheck: function (b: Bounds) {
-            if (this.pos.x < b.left) this.pos.x = b.right;
-            if (this.pos.x >= b.right) this.pos.x = b.left;
+            if (this.pos.x < b.left) this.pos.x = b.right - 1;
+            if (this.pos.x > b.right) this.pos.x = b.left + 1;
             if (this.pos.y < b.top) this.pos.y = b.bot;
             if (this.pos.y > b.bot) this.pos.y = b.top;
         },
