@@ -3,7 +3,6 @@ import { rcis } from "./mods/complex.js";
 
 import { Obj, ObjFac, Bounds } from "./mods/phys.js";
 
-var DISPLAY_OBJ: Obj;
 const BUFF = 20;
 const TITLE = "phyzzy";
 const BACKGROUND = "white";
@@ -17,6 +16,7 @@ const BOUNDS: Bounds = {
 
 const ctx = getCtx();
 
+var DISPLAY_OBJ: Obj;
 var COUNT = 0;
 var ANIM = true;
 
@@ -53,6 +53,7 @@ const updateDisplays = () => {
     Q("#VMAGd").txt(DISPLAY_OBJ.printVmag());
     Q("#KEd").txt(DISPLAY_OBJ.printKe());
     Q("#IDd").txt(DISPLAY_OBJ.printId());
+    Q("#Md").txt(DISPLAY_OBJ.printM());
 };
 
 const initObjs = () => {
@@ -114,8 +115,21 @@ Q("#Qtrolls").app(
     Qp("POS: ").ap(Qspan("not started", "POSd")),
     Qp("KE: ").ap(Qspan("not started", "KEd")),
     Qp("M: ").ap(Qspan("not started", "Md")),
-    Qp("FRAME COUNT: ").ap(Qspan(`${COUNT}`, "COUNTd"))
+    Qp("FRAME COUNT: ").ap(Qspan(`${COUNT}`, "COUNTd")),
+
+    Qp("MOUSE COORDS: ").ap(Qp("x: none\ty: none", "MOUSEd"))
 );
+
+const MOUSE_COORDS = {
+    x: 0,
+    y: 0,
+};
+
+Q("#Qcanvas").lQ("mousemove", (e: MouseEvent) => {
+    MOUSE_COORDS.x = e.offsetX;
+    MOUSE_COORDS.y = e.offsetY;
+    Q("#MOUSEd").txt(`x: ${MOUSE_COORDS.x}\ty: ${MOUSE_COORDS.y}`);
+});
 
 window.addEventListener("load", () => {
     initObjs();
