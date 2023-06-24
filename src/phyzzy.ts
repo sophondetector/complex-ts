@@ -53,9 +53,6 @@ const updateDisplays = () => {
     Q("#VMAGd").txt(DISPLAY_OBJ.printVmag());
     Q("#KEd").txt(DISPLAY_OBJ.printKe());
     Q("#IDd").txt(DISPLAY_OBJ.printId());
-
-    COUNT++;
-    Q("#COUNTd").txt(`${COUNT}`);
 };
 
 const initObjs = () => {
@@ -91,6 +88,9 @@ const anim = () => {
     });
 
     updateDisplays();
+
+    COUNT++;
+    Q("#COUNTd").txt(`${COUNT}`);
 
     requestAnimationFrame(anim);
 };
