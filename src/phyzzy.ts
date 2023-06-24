@@ -64,6 +64,7 @@ const initObjs = () => {
     for (let i = 0; i < objNum; i++) {
         if (i === ids.length) {
             console.log("WARNING: ran out of ids");
+            break;
         }
 
         allObjs.push(
