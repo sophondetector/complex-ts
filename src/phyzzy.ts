@@ -2,7 +2,7 @@ import { rcis } from "./mods/complex.js";
 import { Obj, ObjFac, Bounds } from "./mods/phys.js";
 import { Qspan, Q, Qp, Qbutton, initQ, getCtx } from "./mods/Qtils.js";
 
-const BUFF = 20;
+const BUFF = 30;
 const TITLE = "phyzzy";
 const BACKGROUND = "white";
 const DIMS = [1500, 900];
@@ -17,13 +17,13 @@ const ctx = getCtx();
 
 var DISPLAY_OBJ: Obj;
 var COUNT = 0;
-var ANIM = true;
+var ANIM = false;
 
 initQ({ qtitle: TITLE, background: BACKGROUND, dims: DIMS });
 
 const allObjs: Obj[] = [];
-const objNum = 10;
-const rMinMax = [5, 20];
+const objNum = 30;
+const rMinMax = [10, 30];
 const vMax = 5;
 const mMinMax = [1, 20];
 
@@ -76,11 +76,24 @@ const initObjs = () => {
     }
 };
 
+const collide = (objs: Obj[]) => {
+    var j;
+    var i;
+    for (i = 0; i < objs.length - 1; i++) {
+        for (j = i + 1; j < objs.length; j++) {
+            const io = objs[i];
+            const jo = objs[j];
+            io.collide(jo);
+        }
+    }
+};
+
 const anim = () => {
     if (!ANIM) return;
 
     resetCanvas();
 
+    collide(allObjs);
     allObjs.forEach((o) => {
         o.update();
         o.boundsCheck(BOUNDS);
@@ -124,6 +137,7 @@ const MOUSE_COORDS = {
     y: 0,
 };
 
+//@ts-ignore
 Q("#Qcanvas").lQ("mousemove", (e: MouseEvent) => {
     MOUSE_COORDS.x = e.offsetX;
     MOUSE_COORDS.y = e.offsetY;
@@ -134,4 +148,5 @@ window.addEventListener("load", () => {
     initObjs();
     DISPLAY_OBJ = allObjs[0];
     anim();
+    collide(allObjs);
 });

@@ -57,9 +57,14 @@ export interface Obj {
     uVel(x: number, y: number): void;
     uKe(): void;
     update(): void;
-    draw(ctx: CanvasRenderingContext2D): void;
+    draw(
+        ctx: CanvasRenderingContext2D,
+        strokeStyle?: string,
+        fillStyle?: string
+    ): void;
     boundsCheck(b: Bounds): void;
     reset(): void;
+    collide(o: Obj): void;
 }
 
 export interface ObjInput {
@@ -142,8 +147,12 @@ export function ObjFac(opts: ObjInput): Obj {
             this.uPos();
         },
 
-        draw: function (ctx: CanvasRenderingContext2D) {
-            circle(ctx, this.r, this.pos.x, this.pos.y);
+        draw: function (
+            ctx: CanvasRenderingContext2D,
+            strokeStyle = "black",
+            fillStyle = "black"
+        ) {
+            circle(ctx, this.r, this.pos.x, this.pos.y, strokeStyle, fillStyle);
         },
 
         boundsCheck: function (b: Bounds) {
@@ -156,6 +165,13 @@ export function ObjFac(opts: ObjInput): Obj {
         reset: function () {
             this.pos = this.pos0;
             this.v = this.v0;
+        },
+
+        collide: function (o: Obj): void {
+            const v: vec = VecFac(this.pos.x - o.pos.x, this.pos.y - o.pos.y);
+            if (this.r + o.r >= v.h) {
+                console.log(`${this.id} and ${o.id} collide!`);
+            }
         },
     };
 }
