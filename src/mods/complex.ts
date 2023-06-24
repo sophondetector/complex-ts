@@ -24,6 +24,7 @@ export interface Complex {
     print(asPolar?: boolean): string;
     _printPolar(): string;
     _printCoord(): string;
+    asVec(): { x: number; y: number };
 }
 
 function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
@@ -107,6 +108,10 @@ function _complexFactory(a: number, b: number, isPolar: boolean): Complex {
 
         Conj(): Complex {
             return abi(this.x, -this.y);
+        },
+
+        asVec(): { x: number; y: number } {
+            return { x: this.x, y: this.y };
         },
 
         print(asPolar: boolean = false): string {

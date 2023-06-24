@@ -1,44 +1,42 @@
 import { Qspan, Q, Qp, Qbutton, initQ, getCtx } from "./mods/Qtils.js";
+import { rcis } from "./mods/complex.js";
 
 import { Obj, ObjFac, Bounds } from "./mods/phys.js";
 
+var DISPLAY_OBJ: Obj;
+const BUFF = 20;
 const TITLE = "phyzzy";
 const BACKGROUND = "white";
 const DIMS = [1500, 900];
+const BOUNDS: Bounds = {
+    top: 0 - BUFF,
+    bot: DIMS[1] + BUFF,
+    left: 0 - BUFF,
+    right: DIMS[0] + BUFF,
+};
 
 const ctx = getCtx();
 
 var COUNT = 0;
 var ANIM = true;
-var R = 10;
-const BOUNDS: Bounds = {
-    top: 0 - R,
-    bot: DIMS[1] + R,
-    left: 0 - R,
-    right: DIMS[0],
-};
 
 initQ({ qtitle: TITLE, background: BACKGROUND, dims: DIMS });
 
 const allObjs: Obj[] = [];
-allObjs.push(
-    ObjFac({
-        v: { x: 4, y: -1 },
-        r: R,
-        m: 9,
-        pos: { x: 0, y: DIMS[1] / 2 },
-        id: "C",
-    }),
-    ObjFac({
-        v: { x: 5, y: 0 },
-        r: R,
-        m: 1,
-        pos: { x: 0, y: DIMS[1] / 3 },
-        id: "D",
-    })
-);
+const objNum = 10;
+const rMinMax = [5, 20];
+const vMax = 5;
+const mMinMax = [1, 20];
 
-var DISPLAY_OBJ = allObjs[0];
+const toggleAnim = (val?: boolean) => {
+    ANIM = typeof val === "boolean" ? val : !ANIM;
+    Q("#ANIMb").txt(`${ANIM ? "pause" : "unpause"}`);
+    anim();
+};
+
+const randVec = () => {
+    return rcis(Math.random() * vMax, Math.random() * Math.PI * 2).asVec();
+};
 
 const resetCanvas = () => {
     const tmp = ctx.fillStyle;
@@ -48,16 +46,7 @@ const resetCanvas = () => {
     ctx.fillStyle = tmp;
 };
 
-function anim() {
-    if (!ANIM) return;
-
-    resetCanvas();
-    allObjs.forEach((o) => {
-        o.update();
-        o.boundsCheck(BOUNDS);
-        o.draw(ctx);
-    });
-
+const updateDisplays = () => {
     Q("#Vd").txt(DISPLAY_OBJ.printV());
     Q("#POSd").txt(DISPLAY_OBJ.printPos());
     Q("#IDd").txt(DISPLAY_OBJ.printId());
@@ -67,26 +56,50 @@ function anim() {
 
     COUNT++;
     Q("#COUNTd").txt(`${COUNT}`);
-
-    requestAnimationFrame(anim);
-}
-
-const onOff = (b: boolean) => {
-    return `${b ? "unpaused" : "paused"}`;
 };
 
-const toggleAnim = (val?: boolean) => {
-    ANIM = typeof val === "boolean" ? val : !ANIM;
-    Q("#ANIMd").txt(onOff(ANIM));
-    if (ANIM) {
-        anim();
+const initObjs = () => {
+    const ids = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+
+    for (let i = 0; i < objNum; i++) {
+        if (i === ids.length) {
+            console.log("WARNING: ran out of ids");
+        }
+
+        allObjs.push(
+            ObjFac({
+                v: randVec(),
+                r: rMinMax[0] + Math.random() * (rMinMax[1] - rMinMax[0]),
+                m: mMinMax[0] + Math.random() * (mMinMax[1] - mMinMax[0]),
+                pos: { x: DIMS[0] * Math.random(), y: DIMS[1] / 2 },
+                id: `${ids[i]}`,
+            })
+        );
     }
 };
 
+const anim = () => {
+    if (!ANIM) return;
+
+    resetCanvas();
+
+    allObjs.forEach((o) => {
+        o.update();
+        o.boundsCheck(BOUNDS);
+        o.draw(ctx);
+    });
+
+    updateDisplays();
+
+    requestAnimationFrame(anim);
+};
+
 Q("#Qtrolls").app(
-    Qbutton("pause", toggleAnim, "ANIMb"),
+    Qbutton(`${ANIM ? "pause" : "unpause"}`, toggleAnim, "ANIMb"),
+
     Qbutton("reset", () => {
         toggleAnim(false);
+        Q("#ANIMb").txt("unpause");
         resetCanvas();
         allObjs.forEach((o) => {
             o.reset();
@@ -94,14 +107,17 @@ Q("#Qtrolls").app(
         });
     }),
 
-    Qp("ON/OFF: ").ap(Qspan(onOff(ANIM), "ANIMd")),
-    Qp("OBJECT DISPLAY ID: ").ap(Qspan(DISPLAY_OBJ.printId(), "IDd")),
-    Qp("V: ").ap(Qspan(DISPLAY_OBJ.printV(), "Vd")),
-    Qp("|V|: ").ap(Qspan(DISPLAY_OBJ.printVmag(), "VMAGd")),
-    Qp("POS: ").ap(Qspan(DISPLAY_OBJ.printPos(), "POSd")),
-    Qp("KE: ").ap(Qspan(DISPLAY_OBJ.printKe(), "KEd")),
-    Qp("M: ").ap(Qspan(DISPLAY_OBJ.printM(), "Md")),
+    Qp("OBJECT DISPLAY ID: ").ap(Qspan("not started", "IDd")),
+    Qp("V: ").ap(Qspan("not started", "Vd")),
+    Qp("|V|: ").ap(Qspan("not started", "VMAGd")),
+    Qp("POS: ").ap(Qspan("not started", "POSd")),
+    Qp("KE: ").ap(Qspan("not started", "KEd")),
+    Qp("M: ").ap(Qspan("not started", "Md")),
     Qp("FRAME COUNT: ").ap(Qspan(`${COUNT}`, "COUNTd"))
 );
 
-window.addEventListener("load", anim);
+window.addEventListener("load", () => {
+    initObjs();
+    DISPLAY_OBJ = allObjs[0];
+    anim();
+});
