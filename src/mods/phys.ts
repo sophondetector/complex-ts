@@ -47,6 +47,7 @@ export interface Obj {
     pos0: vec;
     m: number;
     id: number | string;
+    collision: boolean;
     printVmag(): string;
     printId(): string;
     printV(): string;
@@ -65,6 +66,7 @@ export interface Obj {
     boundsCheck(b: Bounds): void;
     reset(): void;
     collide(o: Obj): void;
+    getTheta(): number;
 }
 
 export interface ObjInput {
@@ -104,6 +106,7 @@ export function ObjFac(opts: ObjInput): Obj {
         id: opts.id,
         v0,
         pos0,
+        collision: false,
 
         printId: function () {
             return `${this.id}`;
@@ -169,9 +172,14 @@ export function ObjFac(opts: ObjInput): Obj {
 
         collide: function (o: Obj): void {
             const v: vec = VecFac(this.pos.x - o.pos.x, this.pos.y - o.pos.y);
-            if (this.r + o.r >= v.h) {
-                console.log(`${this.id} and ${o.id} collide!`);
-            }
+            if (!(this.r + o.r >= v.h)) return;
+
+            this.collision = true;
+            o.collision = true;
+        },
+
+        getTheta: function (): number {
+            return Math.atan(this.v.y / this.v.x);
         },
     };
 }

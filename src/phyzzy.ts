@@ -16,7 +16,7 @@ const BOUNDS: Bounds = {
 const ctx = getCtx();
 
 var DISPLAY_OBJ: Obj;
-var COUNT = 0;
+var FRAME_COUNT = 0;
 var ANIM = false;
 
 initQ({ qtitle: TITLE, background: BACKGROUND, dims: DIMS });
@@ -56,21 +56,13 @@ const updateDisplays = () => {
 };
 
 const initObjs = () => {
-    const ids = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
-
     for (let i = 0; i < objNum; i++) {
-        if (i === ids.length) {
-            console.log("WARNING: ran out of ids");
-            break;
-        }
-
         allObjs.push(
             ObjFac({
                 v: randVec(),
                 r: rMinMax[0] + Math.random() * (rMinMax[1] - rMinMax[0]),
                 m: mMinMax[0] + Math.random() * (mMinMax[1] - mMinMax[0]),
                 pos: { x: DIMS[0] * Math.random(), y: DIMS[1] / 2 },
-                id: `${ids[i]}`,
             })
         );
     }
@@ -93,17 +85,18 @@ const anim = () => {
 
     resetCanvas();
 
+    allObjs.forEach((o) => (o.collision = false));
     collide(allObjs);
     allObjs.forEach((o) => {
         o.update();
         o.boundsCheck(BOUNDS);
-        o.draw(ctx);
+        o.draw(ctx, "black", o.collision ? "red" : "black");
     });
 
     updateDisplays();
 
-    COUNT++;
-    Q("#COUNTd").txt(`${COUNT}`);
+    FRAME_COUNT++;
+    Q("#COUNTd").txt(`${FRAME_COUNT}`);
 
     requestAnimationFrame(anim);
 };
@@ -127,7 +120,7 @@ Q("#Qtrolls").app(
     Qp("POS: ").ap(Qspan("not started", "POSd")),
     Qp("KE: ").ap(Qspan("not started", "KEd")),
     Qp("M: ").ap(Qspan("not started", "Md")),
-    Qp("FRAME COUNT: ").ap(Qspan(`${COUNT}`, "COUNTd")),
+    Qp("FRAME COUNT: ").ap(Qspan(`${FRAME_COUNT}`, "COUNTd")),
 
     Qp("MOUSE COORDS: ").ap(Qp("x: none\ty: none", "MOUSEd"))
 );
