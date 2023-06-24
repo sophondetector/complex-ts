@@ -1,7 +1,6 @@
-import { Qspan, Q, Qp, Qbutton, initQ, getCtx } from "./mods/Qtils.js";
 import { rcis } from "./mods/complex.js";
-
 import { Obj, ObjFac, Bounds } from "./mods/phys.js";
+import { Qspan, Q, Qp, Qbutton, initQ, getCtx } from "./mods/Qtils.js";
 
 const BUFF = 20;
 const TITLE = "phyzzy";
