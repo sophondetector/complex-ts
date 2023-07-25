@@ -6,7 +6,7 @@
   "main": "dist/appPlot.js",
   "scripts": {
     "test": "vitest",
-    "test-data": "python create-test-data.py"
+    "complex-test-data": "python create-test-data.py"
   },
   "author": "sophondetector",
   "license": "ISC",
@@ -17,3 +17,4 @@
     "vitest": "^0.31.1"
   }
 }
+
